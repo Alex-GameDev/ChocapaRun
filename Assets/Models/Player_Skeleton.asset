@@ -1,0 +1,114 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec8da9418a6bf493e93ef4c7b7575847, type: 3}
+  m_Name: Player_Skeleton
+  m_EditorClassIdentifier: Unity.2D.Animation.Runtime::UnityEngine.U2D.Animation.SkeletonAsset
+  m_SpriteBones:
+  - m_Name: bone_1
+    m_Guid: c5b13a744da3a9f4cbffc34aafd5ed67
+    m_Position: {x: 131.07031, y: 148.31906, z: 0}
+    m_Rotation: {x: 0, y: 0, z: 0.71046597, w: 0.7037316}
+    m_Length: 46.057007
+    m_ParentId: -1
+    m_Color:
+      serializedVersion: 2
+      rgba: 4278190335
+  - m_Name: bone_2
+    m_Guid: 716a4b1125753924ea5fc3bd31c0b9ba
+    m_Position: {x: 46.05699, y: -0.000005633762, z: 0}
+    m_Rotation: {x: 0, y: 0, z: -0.0008457279, w: 0.99999964}
+    m_Length: 56.145
+    m_ParentId: 0
+    m_Color:
+      serializedVersion: 2
+      rgba: 4278255615
+  - m_Name: bone_3
+    m_Guid: 658bb9038686c2f429fcec10066825b3
+    m_Position: {x: 34.18832, y: 52.80672, z: 0}
+    m_Rotation: {x: 0, y: -0, z: 0.9628909, w: 0.2698909}
+    m_Length: 44.45661
+    m_ParentId: 1
+    m_Color:
+      serializedVersion: 2
+      rgba: 4278255360
+  - m_Name: bone_4
+    m_Guid: 8b39f5bfba321c14188c07baabbd487c
+    m_Position: {x: 44.456608, y: 0.000014323224, z: 0}
+    m_Rotation: {x: 0, y: 0, z: 0.00803628, w: 0.9999677}
+    m_Length: 46.570065
+    m_ParentId: 2
+    m_Color:
+      serializedVersion: 2
+      rgba: 4294967040
+  - m_Name: bone_5
+    m_Guid: b566894b29ab8214da2e440eb5a4d736
+    m_Position: {x: 51.06264, y: -32.85872, z: 0}
+    m_Rotation: {x: 0, y: -0, z: -0.9477715, w: 0.3189502}
+    m_Length: 38.77745
+    m_ParentId: 1
+    m_Color:
+      serializedVersion: 2
+      rgba: 4294901760
+  - m_Name: bone_6
+    m_Guid: f6d4bf43a32b10445b8f319ebfcf258a
+    m_Position: {x: 38.777424, y: -0.000011481879, z: 0}
+    m_Rotation: {x: 0, y: 0, z: 0.012398419, w: 0.99992317}
+    m_Length: 48.020226
+    m_ParentId: 4
+    m_Color:
+      serializedVersion: 2
+      rgba: 4294902015
+  - m_Name: bone_7
+    m_Guid: e65dfcf5e98407c4e95718d79b9d27d0
+    m_Position: {x: 13.90985, y: 32.765427, z: 0}
+    m_Rotation: {x: 0, y: -0, z: 0.9998279, w: 0.018550599}
+    m_Length: 63.62391
+    m_ParentId: 0
+    m_Color:
+      serializedVersion: 2
+      rgba: 4278223103
+  - m_Name: bone_8
+    m_Guid: ef835677153c43542b23da22bc79f7ff
+    m_Position: {x: 63.623913, y: 0.0000046643886, z: 0}
+    m_Rotation: {x: 0, y: 0, z: 0.0072547053, w: 0.9999737}
+    m_Length: 67.11441
+    m_ParentId: 6
+    m_Color:
+      serializedVersion: 2
+      rgba: 4278255488
+  - m_Name: bone_9
+    m_Guid: 7996362c3c230094b9de74a0c5ea54a4
+    m_Position: {x: 32.272507, y: -19.607468, z: 0}
+    m_Rotation: {x: 0, y: -0, z: 0.99968976, w: 0.024908783}
+    m_Length: 54.433014
+    m_ParentId: 0
+    m_Color:
+      serializedVersion: 2
+      rgba: 4286578432
+  - m_Name: bone_10
+    m_Guid: 99b3e4e6cd1a0a949b092fb3c3da7c4f
+    m_Position: {x: 54.433014, y: -0.000055212313, z: 0}
+    m_Rotation: {x: 0, y: 0, z: 0.020244977, w: 0.9997951}
+    m_Length: 73.688194
+    m_ParentId: 8
+    m_Color:
+      serializedVersion: 2
+      rgba: 4294934528
+  - m_Name: bone_11
+    m_Guid: 821e406505b4e6440a223e81daf323a8
+    m_Position: {x: 56.145008, y: -0.000006110381, z: 0}
+    m_Rotation: {x: 0, y: 0, z: -0.008288358, w: 0.99996567}
+    m_Length: 100.44754
+    m_ParentId: 1
+    m_Color:
+      serializedVersion: 2
+      rgba: 4294901888
