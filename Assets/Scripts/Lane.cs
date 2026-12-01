@@ -7,6 +7,7 @@ public class Lane : MonoBehaviour
     [SerializeField] Transform spawn_point;
     
     public Vector3 PlayerPosition => player_point.position;
+    public Vector3 SpawnPosition => spawn_point.position;
 
     private List<Transform> items = new List<Transform>();
 
@@ -19,7 +20,7 @@ public class Lane : MonoBehaviour
     {
         foreach(var item in items)
         {
-            item.position -= new Vector3(6f * Time.deltaTime, 0, 0);
+            item.position -= new Vector3(30f * Time.deltaTime, 0, 0);
         }
     }
 }

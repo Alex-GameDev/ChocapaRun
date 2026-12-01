@@ -1,4 +1,4 @@
-using System;
+
 using UnityEngine;
 
 public class ObstacleSpawner : MonoBehaviour
@@ -6,6 +6,10 @@ public class ObstacleSpawner : MonoBehaviour
     [SerializeField] float spawnInterval = 1.0f;
 
     [SerializeField] Transform obstaclePrefab;
+
+    [SerializeField] Lanes lanes;
+
+    float time = 0f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -16,11 +20,18 @@ public class ObstacleSpawner : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        time += Time.deltaTime;
+        if (time > 1f) {
+            InstantiateObstacle();
+            time = 0f;
+        }
     }
 
     private void InstantiateObstacle()
     {
-        var obj = Instantiate(obstaclePrefab);
+        int rand = Random.Range(0, 3);
+        var lane = lanes.GetLane(rand);
+        var obj = Instantiate(obstaclePrefab, lane.SpawnPosition, Quaternion.identity);
+        lane.AddElement(obj);
     }
 }

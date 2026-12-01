@@ -1,7 +1,8 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class Lanes : MonoBehaviour, InputSystem_Actions.IPlayerActions
+public class Lanes : MonoBehaviour
 {
     [SerializeField] Lane topLane;
     [SerializeField] Lane midLane;
@@ -9,19 +10,70 @@ public class Lanes : MonoBehaviour, InputSystem_Actions.IPlayerActions
     
     [SerializeField] Player player;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    PlayerController actions;
+
+    private Lane[] lanes;
+    private int currentLane = 1;
+
+    void Awake()
     {
-        player.transform.position = botLane.PlayerPosition;
+        lanes = new Lane[] { topLane, midLane, botLane };
+
+        actions = new PlayerController();
+        //actions.Player.Move.performed += Move;
+
+        actions.Player.Move.started += Move;
+
+        actions.Player.Move.performed +=
+            ctx => Debug.Log("JUMP PERFORMED");
+
+        actions.Player.Move.canceled +=
+            ctx => Debug.Log("JUMP CANCELED");
     }
 
-    // Update is called once per frame
-    void Update()
+    private void Start()
     {
+        currentLane = 1;
+        player.transform.position = lanes[currentLane].PlayerPosition;
     }
 
-    public void OnMove(InputAction.CallbackContext context)
+    private void OnDestroy()
     {
-        Debug.Log("MOVE");
+        actions.Player.Move.performed -= Move;
     }
+
+    private void OnEnable()
+    {
+        actions.Player.Enable();
+    }
+
+
+    private void OnDisable()
+    {
+        actions.Player.Disable();
+    }
+
+    public Lane GetLane(int id)
+    {
+        return lanes[currentLane];
+    }
+
+    private void Move(InputAction.CallbackContext context)
+    {
+        float dir = context.ReadValue<float>();
+        if (dir > 0)
+        {
+            if (currentLane >= lanes.Length - 1) return;
+            currentLane++;
+        } 
+        else
+        {
+            if (currentLane <= 0) return;
+            currentLane--;
+
+        }
+
+        player.transform.position = lanes[currentLane].PlayerPosition;
+    }
+
 }
