@@ -15,6 +15,16 @@
                     "interactions": "",
                     "initialStateCheck": false,
                     "priority": 0
+                },
+                {
+                    "name": "Jump",
+                    "type": "Button",
+                    "id": "0ab697d2-7457-4573-b551-24fb9e6eb87a",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
                 }
             ],
             "bindings": [
@@ -53,12 +63,12 @@
                 },
                 {
                     "name": "",
-                    "id": "08ea4ffe-56c7-474e-9afb-1856517df18f",
+                    "id": "09d82f18-0e96-4633-8ff4-e5a82386d59e",
                     "path": "<Keyboard>/space",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Move",
+                    "action": "Jump",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
