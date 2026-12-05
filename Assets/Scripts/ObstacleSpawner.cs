@@ -29,7 +29,7 @@ public class ObstacleSpawner : MonoBehaviour
 
     private void InstantiateObstacle()
     {
-        int rand = Random.Range(0, 3);
+        int rand = Random.Range(0, 2);
         var lane = lanes.GetLane(rand);
         var obj = Instantiate(obstaclePrefab, lane.SpawnPosition, Quaternion.identity);
         lane.AddElement(obj);
