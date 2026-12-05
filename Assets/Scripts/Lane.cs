@@ -8,19 +8,47 @@ public class Lane : MonoBehaviour
     
     public Vector3 PlayerPosition => player_point.position;
     public Vector3 SpawnPosition => spawn_point.position;
+    public float Depth => transform.position.z;
+    internal int ObstacleLayer { get; set; }
 
-    private List<Transform> items = new List<Transform>();
+    private readonly List<(Transform root, SpriteRenderer sprite)> items = new();
+    private Lanes lanes;
+
+    private void Awake()
+    {
+        lanes = GetComponentInParent<Lanes>();
+    }
 
     public void AddElement(Transform worlditem)
     {
-        items.Add(worlditem);
+        var sprite = worlditem.GetComponentInChildren<SpriteRenderer>();
+        items.Add((worlditem, sprite));
+        foreach (var collider in worlditem.GetComponentsInChildren<Collider2D>(true))
+            collider.gameObject.layer = ObstacleLayer;
+
+        Vector3 position = worlditem.position;
+        position.z = Depth;
+        worlditem.position = position;
+        if (sprite != null) sprite.sortingOrder = lanes.GetObstacleSortingOrder(this);
     }
 
     public void Update()
     {
-        foreach(var item in items)
+        int sortingOrder = lanes.GetObstacleSortingOrder(this);
+        for (int i = items.Count - 1; i >= 0; i--)
         {
-            item.position -= new Vector3(30f * Time.deltaTime, 0, 0);
+            var (root, sprite) = items[i];
+            if (root == null)
+            {
+                items.RemoveAt(i);
+                continue;
+            }
+
+            Vector3 position = root.position;
+            position.x -= 30f * Time.deltaTime;
+            position.z = Depth;
+            root.position = position;
+            if (sprite != null) sprite.sortingOrder = sortingOrder;
         }
     }
 }

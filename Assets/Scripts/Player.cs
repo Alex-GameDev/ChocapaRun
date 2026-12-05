@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
 
 public class Player : MonoBehaviour
 {
@@ -20,16 +21,25 @@ public class Player : MonoBehaviour
 
     private PlayerController actions;
     private Animator animator;
+    private SortingGroup sortingGroup;
+    private Rigidbody2D body;
+    private int originalExcludedLayers;
+    private Lane collisionLane;
     private int currentLaneIndex = 1;
+    private int previousLaneIndex;
 
     public int CurrentHealth { get; private set; }
 
-    private Vector3? targetPos;
+    private Vector2? targetPos;
+    private Vector2 laneChangeOrigin;
     private float groundedLocalHeight;
 
     void Awake()
     {
         animator = GetComponentInChildren<Animator>(true);
+        sortingGroup = GetComponent<SortingGroup>();
+        body = GetComponent<Rigidbody2D>();
+        originalExcludedLayers = body != null ? body.excludeLayers.value : 0;
         if (jumpPivot != null) groundedLocalHeight = jumpPivot.localPosition.y;
         actions = new PlayerController();
         actions.Player.Move.performed += Move;
@@ -39,6 +49,7 @@ public class Player : MonoBehaviour
     void Start()
     {
         CurrentHealth = initial_health;
+        UpdateLanePosition(0f);
     }
 
     void OnEnable()
@@ -54,7 +65,7 @@ public class Player : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.CompareTag("Obstacle"))
+        if (collisionLane != null && other.gameObject.layer == collisionLane.ObstacleLayer && other.CompareTag("Obstacle"))
         {
             Debug.Log($"Player ha colisionado con el obstáculo {other.name}.", this);
             CurrentHealth--;
@@ -68,19 +79,45 @@ public class Player : MonoBehaviour
 
     void LateUpdate()
     {
+        UpdateLanePosition(Time.deltaTime);
+        SetJumpOffset(GetJumpOffset());
+    }
+
+    private void UpdateLanePosition(float deltaTime)
+    {
+        if (lanes == null) return;
+
+        Lane lane = lanes.GetLane(currentLaneIndex);
+        Vector2 position = transform.position;
+        float depth = lane.Depth;
         if (targetPos.HasValue)
         {
-            Vector3 destination = targetPos.Value;
-            Vector3 lanePosition = Vector3.MoveTowards(transform.position, destination, swap_lane_speed * Time.deltaTime);
-            if (Vector3.Distance(lanePosition, destination) <= 0.005f)
+            Vector2 destination = targetPos.Value;
+            position = Vector2.MoveTowards(position, destination, swap_lane_speed * deltaTime);
+            float remaining = Vector2.Distance(position, destination);
+            if (remaining <= 0.005f)
             {
-                lanePosition = destination;
+                position = destination;
                 targetPos = null;
             }
-            transform.position = lanePosition;
+            else
+            {
+                Lane previousLane = lanes.GetLane(previousLaneIndex);
+                float distance = Vector2.Distance(laneChangeOrigin, destination);
+                float progress = distance > 0f ? 1f - remaining / distance : 1f;
+                depth = Mathf.Lerp(previousLane.Depth, depth, progress);
+                if (progress < .5f) lane = previousLane;
+            }
         }
 
-        SetJumpOffset(GetJumpOffset());
+        Vector3 lanePosition = new Vector3(position.x, position.y, depth);
+        if (transform.position != lanePosition) transform.position = lanePosition;
+        if (sortingGroup != null) sortingGroup.sortingOrder = lanes.GetObstacleSortingOrder(lane) + 1;
+        if (collisionLane != lane)
+        {
+            collisionLane = lane;
+            if (body != null) body.excludeLayers = originalExcludedLayers | lanes.GetOtherObstacleLayers(lane);
+        }
     }
 
     private void SetJumpOffset(float offset)
@@ -111,6 +148,7 @@ public class Player : MonoBehaviour
         if (targetPos != null) return;
 
         float dir = context.ReadValue<float>();
+        int fromLane = currentLaneIndex;
         if (dir > 0)
         {
             if (currentLaneIndex >= 2) return;
@@ -122,7 +160,9 @@ public class Player : MonoBehaviour
             currentLaneIndex--;
         }
 
-        this.targetPos = lanes.GetLane(currentLaneIndex).PlayerPosition;
+        previousLaneIndex = fromLane;
+        laneChangeOrigin = transform.position;
+        targetPos = lanes.GetLane(currentLaneIndex).PlayerPosition;
     }
 
     private void Jump(InputAction.CallbackContext context)
