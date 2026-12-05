@@ -5,7 +5,7 @@ public class ObstacleSpawner : MonoBehaviour
 {
     [SerializeField] float spawnInterval = 1.0f;
 
-    [SerializeField] Transform obstaclePrefab;
+    [SerializeField] Transform[] obstaclePrefabs;
 
     [SerializeField] Lanes lanes;
 
@@ -29,9 +29,12 @@ public class ObstacleSpawner : MonoBehaviour
 
     private void InstantiateObstacle()
     {
-        int rand = Random.Range(0, 2);
+        int rand = Random.Range(0, 3);
         var lane = lanes.GetLane(rand);
-        var obj = Instantiate(obstaclePrefab, lane.SpawnPosition, Quaternion.identity);
+
+        int prefabId = Random.Range(0, obstaclePrefabs.Length);
+        var prefab = obstaclePrefabs[prefabId];
+        var obj = Instantiate(prefab, lane.SpawnPosition, Quaternion.identity);
         lane.AddElement(obj);
     }
 }
