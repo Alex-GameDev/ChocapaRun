@@ -1692,7 +1692,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ee603c88ca394e8189f8613582983004, type: 2}
   - {fileID: 11400000, guid: ee439efeb82f48e28ac2c29ee6b3eb54, type: 2}
   - {fileID: 11400000, guid: c3ff751147c84026805badb01496a920, type: 2}
-  x_despawn_position: -20
+  x_despawn_position: -25
   pool: {fileID: 1769781954}
 --- !u!114 &1769781954
 MonoBehaviour:
