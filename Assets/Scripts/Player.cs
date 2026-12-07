@@ -2,9 +2,18 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
+using UnityEngine.U2D.Animation;
 
 public class Player : MonoBehaviour
 {
+    internal static SpriteLibraryAsset RunSkin { private get; set; }
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetRunSkin()
+    {
+        RunSkin = null;
+    }
+
     private static readonly int RunState = Animator.StringToHash("Base Layer.Run");
     private static readonly int LaneChangeState = Animator.StringToHash("Base Layer.LaneChange");
     private static readonly int JumpState = Animator.StringToHash("Base Layer.Jump");
@@ -45,6 +54,9 @@ public class Player : MonoBehaviour
 
     void Start()
     {
+        if (RunSkin != null)
+            PlayerAppearance.ApplySkin(GetComponentInChildren<SpriteLibrary>(), RunSkin);
+
         CurrentHealth = initial_health;
         UpdateLanePosition(0f);
     }

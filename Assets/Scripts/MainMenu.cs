@@ -11,6 +11,7 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private Button quitButton;
     [SerializeField] private Button cancelQuitButton;
     [SerializeField] private Button confirmQuitButton;
+    [SerializeField] private CharacterSelectionMenu characterSelection;
     [SerializeField] private SceneCurtain curtain;
 
     private void Awake()
@@ -19,12 +20,30 @@ public class MainMenu : MonoBehaviour
         quitButton.onClick.AddListener(ShowQuitDialog);
         cancelQuitButton.onClick.AddListener(HideQuitDialog);
         confirmQuitButton.onClick.AddListener(Quit);
+        characterSelection.BeginButton.onClick.AddListener(BeginRun);
+        characterSelection.BackButton.onClick.AddListener(ReturnToMenu);
     }
 
     private void Play()
     {
-        if (menuButtons.interactable && curtain.TryLoadScene(gameScene))
-            menuButtons.interactable = false;
+        menuButtons.gameObject.SetActive(false);
+        characterSelection.Show();
+    }
+
+    private void BeginRun()
+    {
+        var skin = characterSelection.SelectedSkin;
+        if (skin == null || !curtain.TryLoadScene(gameScene)) return;
+
+        Player.RunSkin = skin;
+        characterSelection.LockInput();
+    }
+
+    private void ReturnToMenu()
+    {
+        characterSelection.gameObject.SetActive(false);
+        menuButtons.gameObject.SetActive(true);
+        playButton.Select();
     }
 
     private void ShowQuitDialog()
