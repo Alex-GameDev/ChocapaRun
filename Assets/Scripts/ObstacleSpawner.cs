@@ -1,40 +1,96 @@
 
+using Assets.Scripts;
+using NUnit.Framework;
 using UnityEngine;
+using System.Collections.Generic;
 
 public class ObstacleSpawner : MonoBehaviour
 {
-    [SerializeField] float spawnInterval = 1.0f;
 
-    [SerializeField] Transform[] obstaclePrefabs;
+    [SerializeField] private Game game;
+    [SerializeField] private Lanes lanes;
+    [SerializeField] private ObstaclePattern[] patterns;
+    [SerializeField] private float x_despawn_position = -20f;
 
-    [SerializeField] Lanes lanes;
+    [Header("Seed")]
+    [SerializeField] private ItemPoolManager pool;
 
-    float time = 0f;
+    public int RunSeed { get; private set; }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private System.Random random;
+    private ObstaclePattern currentPattern;
+
+    private List<RunElement> elements = new List<RunElement>();
+
+    private void OnEnable()
     {
-        
+        RunSeed = System.Guid.NewGuid().GetHashCode();
+        random = new System.Random(RunSeed);
     }
 
-    // Update is called once per frame
-    void Update()
+    private float time = 0f;
+
+    private void Update()
     {
-        time += Time.deltaTime;
-        if (time > 1f) {
-            InstantiateObstacle();
-            time = 0f;
+        for (int i = 0; i < elements.Count; i++)
+        {
+            elements[i].transform.position += Vector3.left * 15f * Time.deltaTime;
         }
     }
 
-    private void InstantiateObstacle()
+    private void LateUpdate()
     {
-        int rand = Random.Range(0, 3);
-        var lane = lanes.GetLane(rand);
+        // Generate pattern
+        double score = game.Score;
+        if (currentPattern == null) {
+            currentPattern = SelectPattern(score);
+            var newPatternItems = currentPattern.Generate(lanes, pool, random);
+            elements.AddRange(newPatternItems);
+        }
 
-        int prefabId = Random.Range(0, obstaclePrefabs.Length);
-        var prefab = obstaclePrefabs[prefabId];
-        var obj = Instantiate(prefab, lane.SpawnPosition, Quaternion.identity);
-        lane.AddElement(obj);
+        time += Time.deltaTime;
+        if (time > 1f)
+        {
+            time = 0f;
+            currentPattern = null;
+        }
+
+        // Recycle items
+        RecycleRunElements();
+    }
+
+    private void RecycleRunElements()
+    {
+        for(int i = elements.Count - 1; i >= 0; i--)
+        {
+            if (elements[i].transform.position.x < x_despawn_position)
+            {
+                pool.ReleaseItem(elements[i]);
+                elements.RemoveAt(i);
+            }
+        }
+    }
+
+    private ObstaclePattern SelectPattern(double score)
+    {
+        double totalWeight = 0;
+        foreach (ObstaclePattern pattern in patterns)
+        {
+            if (pattern != null)
+                totalWeight += pattern.GetWeight(score);
+        }
+
+        double roll = random.NextDouble() * totalWeight;
+        foreach (ObstaclePattern pattern in patterns)
+        {
+            if (pattern == null)
+                continue;
+
+            roll -= pattern.GetWeight(score);
+            if (roll < 0)
+                return pattern;
+        }
+
+        return patterns[0];
     }
 }

@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 1992755718120038058}
   - component: {fileID: 8797233526227481109}
   - component: {fileID: 8136246521377315565}
+  - component: {fileID: 8282789000700817497}
   m_Layer: 0
   m_Name: Obstacle_high
   m_TagString: Obstacle
@@ -107,6 +108,19 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
+--- !u!114 &8282789000700817497
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 136466889451435470}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4d6cb28f9d0d0044a068bd285da4f01, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Assets.Scripts.RunElement
+  item_tag: obstacle_lamp
 --- !u!1 &7472323674597145224
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
@@ -21,9 +22,7 @@ public class Player : MonoBehaviour
 
     private PlayerController actions;
     private Animator animator;
-    private SortingGroup sortingGroup;
     private Rigidbody2D body;
-    private int originalExcludedLayers;
     private Lane collisionLane;
     private int currentLaneIndex = 1;
     private int previousLaneIndex;
@@ -37,9 +36,7 @@ public class Player : MonoBehaviour
     void Awake()
     {
         animator = GetComponentInChildren<Animator>(true);
-        sortingGroup = GetComponent<SortingGroup>();
         body = GetComponent<Rigidbody2D>();
-        originalExcludedLayers = body != null ? body.excludeLayers.value : 0;
         if (jumpPivot != null) groundedLocalHeight = jumpPivot.localPosition.y;
         actions = new PlayerController();
         actions.Player.Move.performed += Move;
@@ -85,11 +82,11 @@ public class Player : MonoBehaviour
 
     private void UpdateLanePosition(float deltaTime)
     {
-        if (lanes == null) return;
-
         Lane lane = lanes.GetLane(currentLaneIndex);
+
         Vector2 position = transform.position;
         float depth = lane.Depth;
+
         if (targetPos.HasValue)
         {
             Vector2 destination = targetPos.Value;
@@ -112,11 +109,11 @@ public class Player : MonoBehaviour
 
         Vector3 lanePosition = new Vector3(position.x, position.y, depth);
         if (transform.position != lanePosition) transform.position = lanePosition;
-        if (sortingGroup != null) sortingGroup.sortingOrder = lanes.GetObstacleSortingOrder(lane) + 1;
+
         if (collisionLane != lane)
         {
             collisionLane = lane;
-            if (body != null) body.excludeLayers = originalExcludedLayers | lanes.GetOtherObstacleLayers(lane);
+            body.includeLayers = lane.ObstacleLayer;
         }
     }
 

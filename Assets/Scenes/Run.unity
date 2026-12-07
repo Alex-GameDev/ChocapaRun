@@ -314,7 +314,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2404498612152669897, guid: ab1b1bd61fd8f2d448b5ace5fe7afbd6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 844964783}
   m_SourcePrefab: {fileID: 100100000, guid: ab1b1bd61fd8f2d448b5ace5fe7afbd6, type: 3}
 --- !u!1 &236307643
 GameObject:
@@ -479,7 +482,7 @@ GameObject:
   m_Layer: 0
   m_Name: Player_Point
   m_TagString: Untagged
-  m_Icon: {fileID: 0}
+  m_Icon: {fileID: -964228994112308473, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
@@ -510,7 +513,7 @@ GameObject:
   m_Layer: 0
   m_Name: Player_Point
   m_TagString: Untagged
-  m_Icon: {fileID: 0}
+  m_Icon: {fileID: -964228994112308473, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
@@ -541,7 +544,7 @@ GameObject:
   m_Layer: 0
   m_Name: Spawn_Point
   m_TagString: Untagged
-  m_Icon: {fileID: 0}
+  m_Icon: {fileID: -964228994112308473, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
@@ -764,6 +767,24 @@ MonoBehaviour:
   master_points: 2480
   grandmaster_points: 3480
   passive_score_speed: 5
+--- !u!1 &844964778 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2404498612152669897, guid: ab1b1bd61fd8f2d448b5ace5fe7afbd6, type: 3}
+  m_PrefabInstance: {fileID: 207627770}
+  m_PrefabAsset: {fileID: 0}
+--- !u!210 &844964783
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 844964778}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_SortAtRoot: 0
+  m_Sort3DAs2D: 0
 --- !u!1 &934458770
 GameObject:
   m_ObjectHideFlags: 0
@@ -1067,7 +1088,7 @@ Transform:
   m_GameObject: {fileID: 1144534940}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 10}
+  m_LocalPosition: {x: 0.05, y: 0, z: 10}
   m_LocalScale: {x: 100, y: 50, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1099,7 +1120,7 @@ Transform:
   m_GameObject: {fileID: 1248267298}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -11, y: -2, z: -4}
+  m_LocalPosition: {x: -11, y: -2, z: -2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1121,6 +1142,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Lane
   player_point: {fileID: 266447072}
   spawn_point: {fileID: 1259407676}
+  collision_layer: 7
 --- !u!1 &1259407675
 GameObject:
   m_ObjectHideFlags: 0
@@ -1133,7 +1155,7 @@ GameObject:
   m_Layer: 0
   m_Name: Spawn_Point
   m_TagString: Untagged
-  m_Icon: {fileID: 0}
+  m_Icon: {fileID: -964228994112308473, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
@@ -1360,7 +1382,7 @@ Transform:
   m_GameObject: {fileID: 1606491395}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -12, y: -8, z: -8}
+  m_LocalPosition: {x: -12, y: -8, z: -4}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1382,6 +1404,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Lane
   player_point: {fileID: 1774653527}
   spawn_point: {fileID: 1763875958}
+  collision_layer: 8
 --- !u!1 &1719265494
 GameObject:
   m_ObjectHideFlags: 0
@@ -1430,6 +1453,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Lane
   player_point: {fileID: 254564479}
   spawn_point: {fileID: 268788826}
+  collision_layer: 6
 --- !u!1 &1762717686
 GameObject:
   m_ObjectHideFlags: 0
@@ -1490,7 +1514,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 60
+  field of view: 20
   orthographic: 0
   orthographic size: 5
   m_Depth: -1
@@ -1517,7 +1541,7 @@ Transform:
   m_GameObject: {fileID: 1762717686}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -25}
+  m_LocalPosition: {x: 0, y: 0, z: -60}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1579,7 +1603,7 @@ GameObject:
   m_Layer: 0
   m_Name: Spawn_Point
   m_TagString: Untagged
-  m_Icon: {fileID: 0}
+  m_Icon: {fileID: -964228994112308473, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
@@ -1609,6 +1633,7 @@ GameObject:
   - component: {fileID: 1769781951}
   - component: {fileID: 1769781952}
   - component: {fileID: 1769781953}
+  - component: {fileID: 1769781954}
   m_Layer: 0
   m_Name: Lanes
   m_TagString: Untagged
@@ -1660,12 +1685,27 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f801c23ddb57cf249a82a4e56e4b66a6, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: '::'
-  spawnInterval: 1
-  obstaclePrefabs:
-  - {fileID: 1992755718120038058, guid: 81686f0be987c884082cbe70a731b329, type: 3}
-  - {fileID: 1992755718120038058, guid: ab1ee881e0bb081478d83418d864ad2c, type: 3}
+  m_EditorClassIdentifier: Assembly-CSharp::ObstacleSpawner
+  game: {fileID: 610890339}
   lanes: {fileID: 1769781952}
+  patterns:
+  - {fileID: 11400000, guid: ee603c88ca394e8189f8613582983004, type: 2}
+  - {fileID: 11400000, guid: ee439efeb82f48e28ac2c29ee6b3eb54, type: 2}
+  - {fileID: 11400000, guid: c3ff751147c84026805badb01496a920, type: 2}
+  x_despawn_position: -20
+  pool: {fileID: 1769781954}
+--- !u!114 &1769781954
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1769781950}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8ef3018de2e6194fa15c996b076292b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ItemPoolManager
 --- !u!1 &1774653526
 GameObject:
   m_ObjectHideFlags: 0
@@ -1678,7 +1718,7 @@ GameObject:
   m_Layer: 0
   m_Name: Player_Point
   m_TagString: Untagged
-  m_Icon: {fileID: 0}
+  m_Icon: {fileID: -964228994112308473, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
