@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 5845623707624203945}
   - component: {fileID: 8998451536491286362}
   m_Layer: 0
-  m_Name: Obstacle_low 1
+  m_Name: Obstacle_wall
   m_TagString: Obstacle
   m_Icon: {fileID: 5132851093641282708, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0

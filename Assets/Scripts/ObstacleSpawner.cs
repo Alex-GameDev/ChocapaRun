@@ -21,7 +21,7 @@ public class ObstacleSpawner : MonoBehaviour
     public int RunSeed { get; private set; }
 
     private System.Random random;
-    private ObstaclePattern currentPattern;
+    private ObstacleSet currentPattern;
 
     private List<RunElement> elements = new List<RunElement>();
 
@@ -52,15 +52,14 @@ public class ObstacleSpawner : MonoBehaviour
         // Generate pattern
         double score = game.Score;
         if (currentPattern == null) {
-            currentPattern = SelectPattern(score);
-            var newPatternItems = currentPattern.Generate(lanes, pool, random);
-            elements.AddRange(newPatternItems);
+            var pattern = SelectPattern(score);
+            currentPattern = pattern.Generate(lanes, pool, random);
+            elements.AddRange(currentPattern.elements);
         }
 
-        time += Time.deltaTime;
-        if (time > 1f)
+        //time += Time.deltaTime;
+        if (currentPattern.IsCompleted())
         {
-            time = 0f;
             currentPattern = null;
         }
 

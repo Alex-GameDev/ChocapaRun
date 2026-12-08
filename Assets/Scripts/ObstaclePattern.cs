@@ -1,6 +1,7 @@
 using Assets.Scripts;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 [Serializable]
@@ -10,6 +11,28 @@ public class ObstacleSlot
     public RunElement mid;
     public RunElement bot;
 }
+
+public class ObstacleSet
+{
+    public List<RunElement> elements;
+
+    private float init_x;
+    private int size;
+
+    public ObstacleSet(List<RunElement> elements, int size)
+    {
+        this.elements = elements;
+        init_x = elements.FirstOrDefault().transform.position.x;
+        this.size = size;
+    }
+
+    public bool IsCompleted()
+    {
+        var offset = elements.FirstOrDefault().transform.position.x;
+        return Mathf.Abs(offset - init_x) >= size * 5f;
+    }
+}
+
 
 [CreateAssetMenu(fileName = "ObstaclePattern", menuName = "Scriptable Objects/ObstaclePattern")]
 public class ObstaclePattern : ScriptableObject
@@ -23,7 +46,8 @@ public class ObstaclePattern : ScriptableObject
 
     public float GetWeight(double score) => RowCount > 0 && score >= minimumScore ? weight : 0f;
 
-    public List<RunElement> Generate(Lanes lanes, ItemPoolManager poolManager, System.Random random)
+
+    public ObstacleSet Generate(Lanes lanes, ItemPoolManager poolManager, System.Random random)
     {
         var laneIndexMap = switchable ? this.GetRandomLanes(random) : new int[] { 0, 1, 2 };
         var elements = new List<RunElement>();
@@ -33,23 +57,23 @@ public class ObstaclePattern : ScriptableObject
             if (slot.bot != null)
             {
                 var item1 = poolManager.GetItem(slot.bot);
-                lanes.GetLane(laneIndexMap[0]).AddElement(item1);
+                lanes.GetLane(laneIndexMap[0]).AddElement(item1, i);
                 elements.Add(item1);
             }
             if (slot.mid != null)
             {
                 var item2 = poolManager.GetItem(slot.mid);
-                lanes.GetLane(laneIndexMap[1]).AddElement(item2);
+                lanes.GetLane(laneIndexMap[1]).AddElement(item2, i);
                 elements.Add(item2);
             }
             if (slot.top != null)
             {
                 var item3 = poolManager.GetItem(slot.top);
-                lanes.GetLane(laneIndexMap[2]).AddElement(item3);
+                lanes.GetLane(laneIndexMap[2]).AddElement(item3, i);
                 elements.Add(item3);
             }
         }
-        return elements;
+        return new ObstacleSet(elements, RowCount);
     }
 
     private int[] GetRandomLanes(System.Random random)

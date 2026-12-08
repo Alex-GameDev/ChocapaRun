@@ -16,12 +16,12 @@ public class Lane : MonoBehaviour
 
     private readonly List<RunElement> items = new();
 
-    public void AddElement(RunElement worlditem)
+    public void AddElement(RunElement worlditem, int x_offset)
     {
         foreach (var collider in worlditem.GetComponentsInChildren<Collider2D>(true))
             collider.gameObject.layer = ObstacleLayer;
 
-        worlditem.transform.position = SpawnPosition;
+        worlditem.transform.position = SpawnPosition + (5f * x_offset * Vector3.right);
         items.Add(worlditem);
     }
 
