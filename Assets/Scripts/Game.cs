@@ -1,5 +1,7 @@
 using System;
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class Game : MonoBehaviour
 {
@@ -17,7 +19,16 @@ public class Game : MonoBehaviour
 
     [SerializeField] double passive_score_speed = 10f;
 
+    [Header("Game Over")]
+    [SerializeField] private Player player;
+    [SerializeField] private GameObject gameOverMenu;
+    [SerializeField] private Button restartButton;
+    [SerializeField] private Button mainMenuButton;
+
     private double score = 0f;
+    private bool gameOver;
+    private float previousTimeScale;
+    private AsyncOperation sceneLoad;
 
     public double Score => score;
     internal double PointsSinceChallenger => score - challenger_points;
@@ -42,10 +53,46 @@ public class Game : MonoBehaviour
         return ((ScoreRank)rank, progress);
     }
 
-    // Update is called once per frame
+    private void Start()
+    {
+        player.HealthChanged += OnHealthChanged;
+        restartButton.onClick.AddListener(Restart);
+        mainMenuButton.onClick.AddListener(ReturnToMainMenu);
+    }
+
     void Update()
     {
-        score += Time.deltaTime * passive_score_speed;
+        if (!gameOver)
+            score += Time.deltaTime * passive_score_speed;
+    }
+
+    private void OnHealthChanged(int health)
+    {
+        if (health > 0 || gameOver) return;
+
+        gameOver = true;
+        previousTimeScale = Time.timeScale;
+        Time.timeScale = 0f;
+        gameOverMenu.SetActive(true);
+        restartButton.Select();
+    }
+
+    private void Restart() => LoadScene(gameObject.scene.name);
+    private void ReturnToMainMenu() => LoadScene("MainMenu");
+
+    private void LoadScene(string sceneName)
+    {
+        if (sceneLoad != null) return;
+
+        sceneLoad = SceneManager.LoadSceneAsync(sceneName);
+        restartButton.interactable = false;
+        mainMenuButton.interactable = false;
+    }
+
+    private void OnDestroy()
+    {
+        if (player != null) player.HealthChanged -= OnHealthChanged;
+        if (gameOver) Time.timeScale = previousTimeScale;
     }
 }
 

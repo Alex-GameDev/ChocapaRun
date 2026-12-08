@@ -1,7 +1,6 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.Rendering;
 using UnityEngine.U2D.Animation;
 
 public class Player : MonoBehaviour
@@ -20,9 +19,9 @@ public class Player : MonoBehaviour
     private static readonly int JumpTrigger = Animator.StringToHash("Jump");
 
     [Header("Stats")]
-    [SerializeField] int initial_health = 3;
+    [SerializeField, Min(1)] int initial_health = 3;
     [SerializeField] float swap_lane_speed = 30f; 
-    [SerializeField] float invincibility_frame_time = 1f;
+    [SerializeField, Min(0f)] float invincibility_frame_time = 1f;
     [SerializeField, Min(0f)] private float jumpHeight = 1.75f;
 
     [Header("References")]
@@ -32,11 +31,20 @@ public class Player : MonoBehaviour
     private PlayerController actions;
     private Animator animator;
     private Rigidbody2D body;
+    private SpriteLibrary spriteLibrary;
+    private SpriteRenderer[] characterRenderers;
+    private float[] originalAlphas;
+    private double invulnerabilityStartedAt;
+    private double invulnerabilityEndsAt;
     private Lane collisionLane;
     private int currentLaneIndex = 1;
     private int previousLaneIndex;
 
     public int CurrentHealth { get; private set; }
+    internal Sprite HeadIcon => RunSkin != null
+        ? RunSkin.GetSprite("Head", "Default")
+        : spriteLibrary.GetSprite("Head", "Default");
+    internal event Action<int> HealthChanged;
 
     private Vector2? targetPos;
     private Vector2 laneChangeOrigin;
@@ -46,6 +54,10 @@ public class Player : MonoBehaviour
     {
         animator = GetComponentInChildren<Animator>(true);
         body = GetComponent<Rigidbody2D>();
+        spriteLibrary = GetComponentInChildren<SpriteLibrary>();
+        characterRenderers = spriteLibrary.GetComponentsInChildren<SpriteRenderer>(true);
+        originalAlphas = new float[characterRenderers.Length];
+        CurrentHealth = Mathf.Max(1, initial_health);
         if (jumpPivot != null) groundedLocalHeight = jumpPivot.localPosition.y;
         actions = new PlayerController();
         actions.Player.Move.performed += Move;
@@ -55,41 +67,90 @@ public class Player : MonoBehaviour
     void Start()
     {
         if (RunSkin != null)
-            PlayerAppearance.ApplySkin(GetComponentInChildren<SpriteLibrary>(), RunSkin);
+            PlayerAppearance.ApplySkin(spriteLibrary, RunSkin);
 
-        CurrentHealth = initial_health;
         UpdateLanePosition(0f);
     }
 
     void OnEnable()
     {
-        actions.Player.Enable();
+        if (CurrentHealth > 0) actions.Player.Enable();
     }
 
     void OnDisable()
     {
         actions.Player.Disable();
+        EndInvulnerability();
         SetJumpOffset(0f);
     }
 
+    void OnDestroy() => actions.Dispose();
+
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (collisionLane != null && other.gameObject.layer == collisionLane.ObstacleLayer && other.CompareTag("Obstacle"))
-        {
-            Debug.Log($"Player ha colisionado con el obstáculo {other.name}.", this);
-            CurrentHealth--;
+        double now = Time.timeAsDouble;
+        if (!isActiveAndEnabled || CurrentHealth == 0 || now < invulnerabilityEndsAt ||
+            collisionLane == null || other.gameObject.layer != collisionLane.ObstacleLayer || !other.CompareTag("Obstacle"))
+            return;
 
-            if (CurrentHealth <= 0)
-            {
-                Debug.Log("Muelto");
-            }
+        CurrentHealth--;
+        if (CurrentHealth == 0)
+        {
+            EndInvulnerability();
+            actions.Player.Disable();
         }
+        else if (invincibility_frame_time > 0f)
+        {
+            EndInvulnerability();
+            for (int i = 0; i < characterRenderers.Length; i++)
+                originalAlphas[i] = characterRenderers[i].color.a;
+
+            invulnerabilityStartedAt = now;
+            invulnerabilityEndsAt = now + invincibility_frame_time;
+        }
+
+        HealthChanged?.Invoke(CurrentHealth);
     }
 
     void LateUpdate()
     {
+        if (CurrentHealth == 0) return;
+
         UpdateLanePosition(Time.deltaTime);
         SetJumpOffset(GetJumpOffset());
+        UpdateInvulnerabilityVisual();
+    }
+
+    private void UpdateInvulnerabilityVisual()
+    {
+        if (invulnerabilityEndsAt == 0) return;
+        if (Time.timeAsDouble >= invulnerabilityEndsAt)
+        {
+            EndInvulnerability();
+            return;
+        }
+
+        float elapsed = (float)(Time.timeAsDouble - invulnerabilityStartedAt);
+        float opacity = Mathf.Lerp(.35f, .85f, .5f - .5f * Mathf.Cos(elapsed * 6f * Mathf.PI));
+        SetCharacterOpacity(opacity);
+    }
+
+    private void EndInvulnerability()
+    {
+        if (invulnerabilityEndsAt == 0) return;
+
+        invulnerabilityEndsAt = 0;
+        SetCharacterOpacity(1f);
+    }
+
+    private void SetCharacterOpacity(float opacity)
+    {
+        for (int i = 0; i < characterRenderers.Length; i++)
+        {
+            Color color = characterRenderers[i].color;
+            color.a = originalAlphas[i] * opacity;
+            characterRenderers[i].color = color;
+        }
     }
 
     private void UpdateLanePosition(float deltaTime)
