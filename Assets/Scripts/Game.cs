@@ -1,5 +1,7 @@
 using System;
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -19,18 +21,25 @@ public class Game : MonoBehaviour
 
     [SerializeField] double passive_score_speed = 10f;
 
-    [Header("Game Over")]
+    [Header("Run Menus")]
     [SerializeField] private Player player;
-    [SerializeField] private GameObject gameOverMenu;
+    [SerializeField] private CanvasGroup gameOverMenu;
     [SerializeField] private Button restartButton;
     [SerializeField] private Button mainMenuButton;
+    [SerializeField] private CanvasGroup pauseMenu;
+    [SerializeField] private Button openPauseButton;
+    [SerializeField] private Button resumeButton;
+    [SerializeField] private Button pauseRestartButton;
+    [SerializeField] private Button pauseMainMenuButton;
 
     private double score = 0f;
-    private bool gameOver;
+    private InputAction pauseAction;
+    private CanvasGroup activeMenu;
     private float previousTimeScale;
     private AsyncOperation sceneLoad;
 
     public double Score => score;
+    internal bool IsRunSuspended => activeMenu is not null;
     internal double PointsSinceChallenger => score - challenger_points;
 
     internal (ScoreRank Rank, float Progress) GetRankProgress()
@@ -53,28 +62,70 @@ public class Game : MonoBehaviour
         return ((ScoreRank)rank, progress);
     }
 
-    private void Start()
+    private void Awake()
     {
+        pauseAction = new InputAction("Pause", InputActionType.Button);
+        pauseAction.AddBinding("<Keyboard>/escape");
+        pauseAction.AddBinding("<Gamepad>/start");
+        pauseAction.performed += OnPausePressed;
+
         player.HealthChanged += OnHealthChanged;
         restartButton.onClick.AddListener(Restart);
         mainMenuButton.onClick.AddListener(ReturnToMainMenu);
+        openPauseButton.onClick.AddListener(TogglePause);
+        resumeButton.onClick.AddListener(Resume);
+        pauseRestartButton.onClick.AddListener(Restart);
+        pauseMainMenuButton.onClick.AddListener(ReturnToMainMenu);
     }
+
+    private void OnEnable() => pauseAction.Enable();
+    private void OnDisable() => pauseAction.Disable();
 
     void Update()
     {
-        if (!gameOver)
+        if (!IsRunSuspended)
             score += Time.deltaTime * passive_score_speed;
+    }
+
+    private void OnPausePressed(InputAction.CallbackContext context) => TogglePause();
+
+    private void TogglePause()
+    {
+        if (sceneLoad != null) return;
+
+        if (activeMenu == pauseMenu)
+            Resume();
+        else if (!IsRunSuspended)
+            ShowMenu(pauseMenu, resumeButton);
+    }
+
+    private void Resume()
+    {
+        if (activeMenu != pauseMenu || sceneLoad != null) return;
+
+        activeMenu.gameObject.SetActive(false);
+        activeMenu = null;
+        openPauseButton.interactable = true;
+        EventSystem.current.SetSelectedGameObject(null);
+        player.SetGameplayPaused(false);
+        Time.timeScale = previousTimeScale;
     }
 
     private void OnHealthChanged(int health)
     {
-        if (health > 0 || gameOver) return;
+        if (health == 0 && !IsRunSuspended)
+            ShowMenu(gameOverMenu, restartButton);
+    }
 
-        gameOver = true;
+    private void ShowMenu(CanvasGroup menu, Button firstButton)
+    {
+        activeMenu = menu;
         previousTimeScale = Time.timeScale;
         Time.timeScale = 0f;
-        gameOverMenu.SetActive(true);
-        restartButton.Select();
+        player.SetGameplayPaused(true);
+        openPauseButton.interactable = false;
+        menu.gameObject.SetActive(true);
+        firstButton.Select();
     }
 
     private void Restart() => LoadScene(gameObject.scene.name);
@@ -82,17 +133,17 @@ public class Game : MonoBehaviour
 
     private void LoadScene(string sceneName)
     {
-        if (sceneLoad != null) return;
+        if (!IsRunSuspended || sceneLoad != null) return;
 
         sceneLoad = SceneManager.LoadSceneAsync(sceneName);
-        restartButton.interactable = false;
-        mainMenuButton.interactable = false;
+        activeMenu.interactable = false;
     }
 
     private void OnDestroy()
     {
         if (player != null) player.HealthChanged -= OnHealthChanged;
-        if (gameOver) Time.timeScale = previousTimeScale;
+        pauseAction.Dispose();
+        if (IsRunSuspended) Time.timeScale = previousTimeScale;
     }
 }
 

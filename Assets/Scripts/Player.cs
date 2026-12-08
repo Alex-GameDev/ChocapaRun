@@ -36,6 +36,7 @@ public class Player : MonoBehaviour
     private float[] originalAlphas;
     private double invulnerabilityStartedAt;
     private double invulnerabilityEndsAt;
+    private bool gameplayPaused;
     private Lane collisionLane;
     private int currentLaneIndex = 1;
     private int previousLaneIndex;
@@ -74,7 +75,7 @@ public class Player : MonoBehaviour
 
     void OnEnable()
     {
-        if (CurrentHealth > 0) actions.Player.Enable();
+        if (CurrentHealth > 0 && !gameplayPaused) actions.Player.Enable();
     }
 
     void OnDisable()
@@ -86,10 +87,19 @@ public class Player : MonoBehaviour
 
     void OnDestroy() => actions.Dispose();
 
+    internal void SetGameplayPaused(bool paused)
+    {
+        gameplayPaused = paused;
+        if (paused)
+            actions.Player.Disable();
+        else if (isActiveAndEnabled && CurrentHealth > 0)
+            actions.Player.Enable();
+    }
+
     void OnTriggerEnter2D(Collider2D other)
     {
         double now = Time.timeAsDouble;
-        if (!isActiveAndEnabled || CurrentHealth == 0 || now < invulnerabilityEndsAt ||
+        if (!isActiveAndEnabled || gameplayPaused || CurrentHealth == 0 || now < invulnerabilityEndsAt ||
             collisionLane == null || other.gameObject.layer != collisionLane.ObstacleLayer || !other.CompareTag("Obstacle"))
             return;
 
@@ -114,7 +124,7 @@ public class Player : MonoBehaviour
 
     void LateUpdate()
     {
-        if (CurrentHealth == 0) return;
+        if (gameplayPaused || CurrentHealth == 0) return;
 
         UpdateLanePosition(Time.deltaTime);
         SetJumpOffset(GetJumpOffset());

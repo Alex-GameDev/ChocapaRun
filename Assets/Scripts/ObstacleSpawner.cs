@@ -35,6 +35,8 @@ public class ObstacleSpawner : MonoBehaviour
 
     private void Update()
     {
+        if (game.IsRunSuspended) return;
+
         for (int i = 0; i < elements.Count; i++)
         {
             var rate = Mathf.Clamp01((float)game.Score / 2000f);
@@ -45,6 +47,8 @@ public class ObstacleSpawner : MonoBehaviour
 
     private void LateUpdate()
     {
+        if (game.IsRunSuspended) return;
+
         // Generate pattern
         double score = game.Score;
         if (currentPattern == null) {
