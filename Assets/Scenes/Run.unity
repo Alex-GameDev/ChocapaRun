@@ -145,7 +145,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 828548588043414687, guid: ab1b1bd61fd8f2d448b5ace5fe7afbd6, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -14
+      value: -11
       objectReference: {fileID: 0}
     - target: {fileID: 828548588043414687, guid: ab1b1bd61fd8f2d448b5ace5fe7afbd6, type: 3}
       propertyPath: m_LocalPosition.y
@@ -250,6 +250,10 @@ PrefabInstance:
     - target: {fileID: 3390679360060715279, guid: ab1b1bd61fd8f2d448b5ace5fe7afbd6, type: 3}
       propertyPath: jumpHeight
       value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3390679360060715279, guid: ab1b1bd61fd8f2d448b5ace5fe7afbd6, type: 3}
+      propertyPath: initial_health
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 4896549263404803435, guid: ab1b1bd61fd8f2d448b5ace5fe7afbd6, type: 3}
       propertyPath: m_Sprite
@@ -1264,7 +1268,7 @@ MonoBehaviour:
     color: {r: 0.96862745, g: 0.3764706, b: 0.45490196, a: 1}
     icon: {fileID: 999340453, guid: 6f8afbe7a64bcbe40a1d972333369b93, type: 3}
   - name: Challenger
-    color: {r: 0.5294118, g: 0.8901961, b: 0.972549, a: 1}
+    color: {r: 0.8679245, g: 0.85249627, b: 0.741011, a: 1}
     icon: {fileID: 21300000, guid: 817fbc1fdc2c48e19cfa34cb9f295553, type: 3}
 --- !u!1 &946781446
 GameObject:
@@ -2318,8 +2322,10 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ee603c88ca394e8189f8613582983004, type: 2}
   - {fileID: 11400000, guid: ee439efeb82f48e28ac2c29ee6b3eb54, type: 2}
   - {fileID: 11400000, guid: c3ff751147c84026805badb01496a920, type: 2}
-  x_despawn_position: -25
   pool: {fileID: 1769781954}
+  x_despawn_position: -25
+  min_speed: 15
+  max_speed: 40
 --- !u!114 &1769781954
 MonoBehaviour:
   m_ObjectHideFlags: 0

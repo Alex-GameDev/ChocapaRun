@@ -6,14 +6,17 @@ using System.Collections.Generic;
 
 public class ObstacleSpawner : MonoBehaviour
 {
-
+    [Header("References")]
     [SerializeField] private Game game;
     [SerializeField] private Lanes lanes;
     [SerializeField] private ObstaclePattern[] patterns;
-    [SerializeField] private float x_despawn_position = -20f;
-
-    [Header("Seed")]
     [SerializeField] private ItemPoolManager pool;
+
+    [Header("Gameplay")]
+    [SerializeField] private float x_despawn_position = -20f;
+    [SerializeField] private float min_speed = 15f;
+    [SerializeField] private float max_speed = 40f;
+
 
     public int RunSeed { get; private set; }
 
@@ -34,7 +37,9 @@ public class ObstacleSpawner : MonoBehaviour
     {
         for (int i = 0; i < elements.Count; i++)
         {
-            elements[i].transform.position += Vector3.left * 15f * Time.deltaTime;
+            var rate = Mathf.Clamp01((float)game.Score / 2000f);
+            var speed = Mathf.Lerp(min_speed, max_speed, rate);
+            elements[i].transform.position += speed * Time.deltaTime * Vector3.left;
         }
     }
 
