@@ -351,10 +351,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 934458771}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0.25}
-  m_AnchorMax: {x: 1, y: 0.75}
+  m_AnchorMin: {x: 0, y: 0.5}
+  m_AnchorMax: {x: 1, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: -0, y: 22}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &236307645
 MonoBehaviour:
@@ -369,14 +369,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_Color: {r: 0.09411765, g: 0.12941177, b: 0.19215687, a: 1}
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -575,7 +575,7 @@ GameObject:
   - component: {fileID: 451920664}
   - component: {fileID: 451920663}
   m_Layer: 5
-  m_Name: Handle
+  m_Name: Rank Badge
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -598,7 +598,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 20, y: 0}
+  m_SizeDelta: {x: 70, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &451920663
 MonoBehaviour:
@@ -613,16 +613,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_Color: {r: 0.5294118, g: 0.5921569, b: 0.68235296, a: 1}
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: 1527007797, guid: 6f8afbe7a64bcbe40a1d972333369b93, type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -673,7 +673,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 10, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &461657247
 MonoBehaviour:
@@ -688,8 +688,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_Color: {r: 0.5294118, g: 0.5921569, b: 0.68235296, a: 1}
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -758,15 +758,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game
   iron_points: 100
-  bronze_points: 220
-  silver_points: 370
-  gold_points: 500
-  platinum_points: 780
-  emmerald_points: 1180
-  diamond_points: 1730
-  master_points: 2480
-  grandmaster_points: 3480
-  passive_score_speed: 5
+  bronze_points: 210
+  silver_points: 325
+  gold_points: 450
+  platinum_points: 600
+  emmerald_points: 780
+  diamond_points: 980
+  master_points: 1200
+  grandmaster_points: 1450
+  challenger_points: 2000
+  passive_score_speed: 20
 --- !u!1 &844964778 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2404498612152669897, guid: ab1b1bd61fd8f2d448b5ace5fe7afbd6, type: 3}
@@ -795,8 +796,9 @@ GameObject:
   m_Component:
   - component: {fileID: 934458771}
   - component: {fileID: 934458772}
+  - component: {fileID: 934458773}
   m_Layer: 5
-  m_Name: Slider
+  m_Name: Rank Progress
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -811,18 +813,19 @@ RectTransform:
   m_GameObject: {fileID: 934458770}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 3, y: 3, z: 3}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 236307644}
   - {fileID: 1778800006}
   - {fileID: 1873467030}
+  - {fileID: 1962299757}
   m_Father: {fileID: 246099782}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 1}
-  m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0, y: -45}
-  m_SizeDelta: {x: 400, y: 20}
+  m_AnchorMin: {x: 0.185, y: 1}
+  m_AnchorMax: {x: 0.815, y: 1}
+  m_AnchoredPosition: {x: 0, y: -48}
+  m_SizeDelta: {x: 0, y: 44}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &934458772
 MonoBehaviour:
@@ -837,13 +840,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
   m_Navigation:
-    m_Mode: 3
+    m_Mode: 0
     m_WrapAround: 0
     m_SelectOnUp: {fileID: 0}
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 0
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
@@ -863,18 +866,69 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 1
-  m_TargetGraphic: {fileID: 451920663}
+  m_Interactable: 0
+  m_TargetGraphic: {fileID: 0}
   m_FillRect: {fileID: 461657246}
   m_HandleRect: {fileID: 451920662}
   m_Direction: 0
   m_MinValue: 0
-  m_MaxValue: 3
-  m_WholeNumbers: 1
-  m_Value: 3
+  m_MaxValue: 1
+  m_WholeNumbers: 0
+  m_Value: 0
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &934458773
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 934458770}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27958aab3443427a8a7f8d9f79293909, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RankProgressBar
+  game: {fileID: 610890339}
+  slider: {fileID: 934458772}
+  fill: {fileID: 461657247}
+  badge: {fileID: 451920663}
+  scoreLabel: {fileID: 1962299759}
+  styles:
+  - name: Sin clasificar
+    color: {r: 0.5294118, g: 0.5921569, b: 0.68235296, a: 1}
+    icon: {fileID: 1527007797, guid: 6f8afbe7a64bcbe40a1d972333369b93, type: 3}
+  - name: Hierro
+    color: {r: 0.6784314, g: 0.5803922, b: 0.5411765, a: 1}
+    icon: {fileID: -948493739, guid: 6f8afbe7a64bcbe40a1d972333369b93, type: 3}
+  - name: Bronce
+    color: {r: 0.827451, g: 0.49019608, b: 0.30980393, a: 1}
+    icon: {fileID: -75159201, guid: 6f8afbe7a64bcbe40a1d972333369b93, type: 3}
+  - name: Plata
+    color: {r: 0.83137256, g: 0.8980392, b: 0.95686275, a: 1}
+    icon: {fileID: -134595647, guid: 6f8afbe7a64bcbe40a1d972333369b93, type: 3}
+  - name: Oro
+    color: {r: 0.9647059, g: 0.7490196, b: 0.31764707, a: 1}
+    icon: {fileID: 572097621, guid: 6f8afbe7a64bcbe40a1d972333369b93, type: 3}
+  - name: Platino
+    color: {r: 0.3254902, g: 0.78431374, b: 0.7921569, a: 1}
+    icon: {fileID: -1046747138, guid: 6f8afbe7a64bcbe40a1d972333369b93, type: 3}
+  - name: Esmeralda
+    color: {r: 0.26666668, g: 0.87058824, b: 0.56078434, a: 1}
+    icon: {fileID: -463781654, guid: 6f8afbe7a64bcbe40a1d972333369b93, type: 3}
+  - name: Diamante
+    color: {r: 0.4627451, g: 0.654902, b: 1, a: 1}
+    icon: {fileID: -2066025175, guid: 6f8afbe7a64bcbe40a1d972333369b93, type: 3}
+  - name: Maestro
+    color: {r: 0.7372549, g: 0.50980395, b: 0.9843137, a: 1}
+    icon: {fileID: -1095183936, guid: 6f8afbe7a64bcbe40a1d972333369b93, type: 3}
+  - name: Gran Maestro
+    color: {r: 0.96862745, g: 0.3764706, b: 0.45490196, a: 1}
+    icon: {fileID: 999340453, guid: 6f8afbe7a64bcbe40a1d972333369b93, type: 3}
+  - name: Challenger
+    color: {r: 0.5294118, g: 0.8901961, b: 0.972549, a: 1}
+    icon: {fileID: 21300000, guid: 817fbc1fdc2c48e19cfa34cb9f295553, type: 3}
 --- !u!1 &990954239
 GameObject:
   m_ObjectHideFlags: 0
@@ -1768,10 +1822,10 @@ RectTransform:
   - {fileID: 461657246}
   m_Father: {fileID: 934458771}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0.25}
-  m_AnchorMax: {x: 1, y: 0.75}
+  m_AnchorMin: {x: 0, y: 0.5}
+  m_AnchorMax: {x: 1, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: -10, y: 0}
+  m_SizeDelta: {x: -6, y: 16}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1873467029
 GameObject:
@@ -1804,11 +1858,106 @@ RectTransform:
   - {fileID: 451920662}
   m_Father: {fileID: 934458771}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMin: {x: 0, y: 0.5}
+  m_AnchorMax: {x: 1, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: -6, y: 70}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &1962299756
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1962299757}
+  - component: {fileID: 1962299760}
+  - component: {fileID: 1962299759}
+  - component: {fileID: 1962299758}
+  m_Layer: 5
+  m_Name: Score Label
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1962299757
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1962299756}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 934458771}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: -48}
+  m_SizeDelta: {x: 480, y: 38}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1962299758
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1962299756}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0.06666667, g: 0.09411765, b: 0.14509805, a: 0.9607843}
+  m_EffectDistance: {x: 2, y: -2}
+  m_UseGraphicAlpha: 1
+--- !u!114 &1962299759
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1962299756}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.95686275, g: 0.9647059, b: 0.98039216, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FontData:
+    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_FontSize: 25
+    m_FontStyle: 1
+    m_BestFit: 0
+    m_MinSize: 10
+    m_MaxSize: 40
+    m_Alignment: 4
+    m_AlignByGeometry: 0
+    m_RichText: 1
+    m_HorizontalOverflow: 0
+    m_VerticalOverflow: 0
+    m_LineSpacing: 1
+  m_Text: "Sin clasificar  \xB7  0 %"
+--- !u!222 &1962299760
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1962299756}
+  m_CullTransparentMesh: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
