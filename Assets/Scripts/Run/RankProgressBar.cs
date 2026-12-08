@@ -45,7 +45,7 @@ public class RankProgressBar : MonoBehaviour
         if (rankChanged || displayedValue != value)
         {
             displayedValue = value;
-            string unit = isFinalRank ? "pts" : "%";
+            string unit = "LP";
             scoreLabel.text = $"{style.name}  ·  {value:0} {unit}";
         }
     }
