@@ -1,10 +1,14 @@
 using System;
+using Assets.Scripts;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.U2D.Animation;
 
 public class Player : MonoBehaviour
 {
+    internal const int MaxHealth = 3;
+    internal const int CoinsPerLife = 30;
+
     internal static SpriteLibraryAsset RunSkin { private get; set; }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -19,7 +23,7 @@ public class Player : MonoBehaviour
     private static readonly int JumpTrigger = Animator.StringToHash("Jump");
 
     [Header("Stats")]
-    [SerializeField, Min(1)] int initial_health = 3;
+    [SerializeField, Range(1, MaxHealth)] int initial_health = MaxHealth;
     [SerializeField] float swap_lane_speed = 30f; 
     [SerializeField, Min(0f)] float invincibility_frame_time = 1f;
     [SerializeField, Min(0f)] private float jumpHeight = 1.75f;
@@ -42,10 +46,12 @@ public class Player : MonoBehaviour
     private int previousLaneIndex;
 
     public int CurrentHealth { get; private set; }
+    internal int Coins { get; private set; }
     internal Sprite HeadIcon => RunSkin != null
         ? RunSkin.GetSprite("Head", "Default")
         : spriteLibrary.GetSprite("Head", "Default");
     internal event Action<int> HealthChanged;
+    internal event Action<int> CoinsChanged;
 
     private Vector2? targetPos;
     private Vector2 laneChangeOrigin;
@@ -58,7 +64,7 @@ public class Player : MonoBehaviour
         spriteLibrary = GetComponentInChildren<SpriteLibrary>();
         characterRenderers = spriteLibrary.GetComponentsInChildren<SpriteRenderer>(true);
         originalAlphas = new float[characterRenderers.Length];
-        CurrentHealth = Mathf.Max(1, initial_health);
+        CurrentHealth = Mathf.Clamp(initial_health, 1, MaxHealth);
         if (jumpPivot != null) groundedLocalHeight = jumpPivot.localPosition.y;
         actions = new PlayerController();
         actions.Player.Move.performed += Move;
@@ -98,12 +104,28 @@ public class Player : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
+        if (!isActiveAndEnabled || gameplayPaused || CurrentHealth == 0 ||
+            collisionLane == null || other.gameObject.layer != collisionLane.ObstacleLayer)
+            return;
+
+        if (other.TryGetComponent(out RunElement item) && item.Kind != RunElementKind.Obstacle)
+        {
+            if (item.gameObject.activeSelf)
+            {
+                item.gameObject.SetActive(false);
+                Collect(item.Kind);
+            }
+            return;
+        }
+
         double now = Time.timeAsDouble;
-        if (!isActiveAndEnabled || gameplayPaused || CurrentHealth == 0 || now < invulnerabilityEndsAt ||
-            collisionLane == null || other.gameObject.layer != collisionLane.ObstacleLayer || !other.CompareTag("Obstacle"))
+        if (now < invulnerabilityEndsAt || !other.CompareTag("Obstacle"))
             return;
 
         CurrentHealth--;
+        if (RedeemCoins())
+            CoinsChanged?.Invoke(Coins);
+
         if (CurrentHealth == 0)
         {
             EndInvulnerability();
@@ -120,6 +142,34 @@ public class Player : MonoBehaviour
         }
 
         HealthChanged?.Invoke(CurrentHealth);
+    }
+
+    private void Collect(RunElementKind kind)
+    {
+        if (kind == RunElementKind.Coin)
+        {
+            if (Coins == CoinsPerLife) return;
+
+            Coins++;
+            if (RedeemCoins())
+                HealthChanged?.Invoke(CurrentHealth);
+
+            CoinsChanged?.Invoke(Coins);
+        }
+        else if (CurrentHealth < MaxHealth)
+        {
+            CurrentHealth++;
+            HealthChanged?.Invoke(CurrentHealth);
+        }
+    }
+
+    private bool RedeemCoins()
+    {
+        if (Coins < CoinsPerLife || CurrentHealth == MaxHealth) return false;
+
+        Coins -= CoinsPerLife;
+        CurrentHealth++;
+        return true;
     }
 
     void LateUpdate()

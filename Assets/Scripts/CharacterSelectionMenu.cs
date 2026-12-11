@@ -9,7 +9,7 @@ public class CharacterSelectionMenu : MonoBehaviour
     private const int Rows = 2;
     private const int PreviewPixels = 256;
     private const float PreviewDepth = 10f;
-    private static readonly int WalkState = Animator.StringToHash("Base Layer.Walk");
+    private static readonly int WalkState = Animator.StringToHash("Base Layer.Run");
 
     [SerializeField] private CharacterSlot[] slots;
     [SerializeField] private Button beginButton;
@@ -19,6 +19,7 @@ public class CharacterSelectionMenu : MonoBehaviour
 
     private RenderTexture atlas;
     private CharacterSlot selectedSlot;
+    private AudioSource selectionAudio;
 
     internal Button BeginButton => beginButton;
     internal Button BackButton => backButton;
@@ -26,6 +27,10 @@ public class CharacterSelectionMenu : MonoBehaviour
 
     private void Awake()
     {
+        selectionAudio = gameObject.AddComponent<AudioSource>();
+        selectionAudio.playOnAwake = false;
+        selectionAudio.spatialBlend = 0f;
+
         atlas = new RenderTexture(PreviewPixels * Columns, PreviewPixels * Rows, 24)
         {
             name = "Character Previews",
@@ -44,7 +49,7 @@ public class CharacterSelectionMenu : MonoBehaviour
             CharacterSlot slot = slots[i];
             Animator model = CreatePreview(slot.Skin, column, row);
             slot.Initialize(model, atlas, region, () => FocusColumn(column));
-            slot.Button.onClick.AddListener(() => Select(slot));
+            slot.Button.onClick.AddListener(() => ConfirmSelection(slot));
             SetNavigation(slot.Button,
                 column > 0 ? slots[i - 1].Button : null,
                 column < Columns - 1 ? slots[i + 1].Button : null,
@@ -74,6 +79,14 @@ public class CharacterSelectionMenu : MonoBehaviour
     }
 
     internal void LockInput() => GetComponent<CanvasGroup>().interactable = false;
+
+    private void ConfirmSelection(CharacterSlot slot)
+    {
+        Select(slot);
+        selectionAudio.Stop();
+        selectionAudio.clip = slot.SelectionClip;
+        if (selectionAudio.clip != null) selectionAudio.Play();
+    }
 
     private void FocusColumn(int column)
     {

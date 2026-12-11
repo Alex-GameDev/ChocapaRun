@@ -5,13 +5,14 @@ public class HealthBar : MonoBehaviour
 {
     [SerializeField] private Player player;
     [SerializeField] private Image iconTemplate;
+    [SerializeField] private Text coinCounter;
 
     private Image[] icons;
 
     private void Start()
     {
         Sprite head = player.HeadIcon;
-        icons = new Image[player.CurrentHealth];
+        icons = new Image[Player.MaxHealth];
         for (int i = 0; i < icons.Length; i++)
         {
             Image icon = Instantiate(iconTemplate, transform);
@@ -20,7 +21,14 @@ public class HealthBar : MonoBehaviour
         }
 
         player.HealthChanged += ShowHealth;
+        player.CoinsChanged += ShowCoins;
         ShowHealth(player.CurrentHealth);
+        ShowCoins(player.Coins);
+    }
+
+    private void ShowCoins(int coins)
+    {
+        coinCounter.text = $"Monedas  {coins}/{Player.CoinsPerLife}";
     }
 
     private void ShowHealth(int health)
@@ -31,6 +39,9 @@ public class HealthBar : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (player != null) player.HealthChanged -= ShowHealth;
+        if (player == null) return;
+
+        player.HealthChanged -= ShowHealth;
+        player.CoinsChanged -= ShowCoins;
     }
 }

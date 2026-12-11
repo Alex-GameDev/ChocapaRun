@@ -10,6 +10,7 @@ public class CharacterSlot : MonoBehaviour, ISelectHandler, IDeselectHandler, IP
     private static readonly Color FocusBorderColor = new(.55f, .76f, 1f);
 
     [SerializeField] private SpriteLibraryAsset skin;
+    [SerializeField] private AudioClip selectionClip;
     [SerializeField] private RawImage preview;
     [SerializeField] private Image selectionBorder;
 
@@ -20,6 +21,7 @@ public class CharacterSlot : MonoBehaviour, ISelectHandler, IDeselectHandler, IP
     private bool selected;
 
     internal SpriteLibraryAsset Skin => skin;
+    internal AudioClip SelectionClip => selectionClip;
     internal Button Button => GetComponent<Button>();
 
     internal void Initialize(Animator model, RenderTexture atlas, Rect region, Action onFocused)

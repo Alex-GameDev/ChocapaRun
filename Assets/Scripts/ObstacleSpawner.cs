@@ -1,6 +1,5 @@
 
 using Assets.Scripts;
-using NUnit.Framework;
 using UnityEngine;
 using System.Collections.Generic;
 
@@ -12,6 +11,11 @@ public class ObstacleSpawner : MonoBehaviour
     [SerializeField] private ObstaclePattern[] patterns;
     [SerializeField] private ItemPoolManager pool;
 
+    [Header("Pickups")]
+    [SerializeField] private RunElement coin;
+    [SerializeField] private RunElement heart;
+    [SerializeField, Range(0f, 1f)] private float heartChance = .04f;
+
     [Header("Gameplay")]
     [SerializeField] private float x_despawn_position = -20f;
     [SerializeField] private float min_speed = 15f;
@@ -21,9 +25,9 @@ public class ObstacleSpawner : MonoBehaviour
     public int RunSeed { get; private set; }
 
     private System.Random random;
-    private ObstacleSet currentPattern;
+    private float distanceUntilNextPattern;
 
-    private List<RunElement> elements = new List<RunElement>();
+    private readonly List<RunElement> elements = new List<RunElement>();
 
     private void OnEnable()
     {
@@ -31,47 +35,35 @@ public class ObstacleSpawner : MonoBehaviour
         random = new System.Random(RunSeed);
     }
 
-    private float time = 0f;
-
     private void Update()
     {
         if (game.IsRunSuspended) return;
 
-        for (int i = 0; i < elements.Count; i++)
-        {
-            var rate = Mathf.Clamp01((float)game.Score / 2000f);
-            var speed = Mathf.Lerp(min_speed, max_speed, rate);
-            elements[i].transform.position += speed * Time.deltaTime * Vector3.left;
-        }
+        float rate = Mathf.Clamp01((float)game.Score / 2000f);
+        float distance = Mathf.Lerp(min_speed, max_speed, rate) * Time.deltaTime;
+        distanceUntilNextPattern -= distance;
+        foreach (var element in elements)
+            element.transform.position += distance * Vector3.left;
     }
 
     private void LateUpdate()
     {
         if (game.IsRunSuspended) return;
 
-        // Generate pattern
-        double score = game.Score;
-        if (currentPattern == null) {
-            var pattern = SelectPattern(score);
-            currentPattern = pattern.Generate(lanes, pool, random);
-            elements.AddRange(currentPattern.elements);
-        }
-
-        //time += Time.deltaTime;
-        if (currentPattern.IsCompleted())
-        {
-            currentPattern = null;
-        }
-
-        // Recycle items
         RecycleRunElements();
+        if (distanceUntilNextPattern <= 0f)
+        {
+            var pattern = SelectPattern(game.Score);
+            pattern.Generate(lanes, pool, random, elements, coin, heart, heartChance);
+            distanceUntilNextPattern = pattern.RowCount * Lane.RowSpacing;
+        }
     }
 
     private void RecycleRunElements()
     {
         for(int i = elements.Count - 1; i >= 0; i--)
         {
-            if (elements[i].transform.position.x < x_despawn_position)
+            if (!elements[i].gameObject.activeSelf || elements[i].transform.position.x < x_despawn_position)
             {
                 pool.ReleaseItem(elements[i]);
                 elements.RemoveAt(i);

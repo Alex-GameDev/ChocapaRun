@@ -289,7 +289,11 @@ PrefabInstance:
     - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
       propertyPath: skin
       value: 
-      objectReference: {fileID: 7108339969198208228, guid: 286488136adad4d4ca3089b2138c9987, type: 3}
+      objectReference: {fileID: 7108339969198208228, guid: 85ff18cadd95f6546b52f6eb8d3f947f, type: 3}
+    - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
+      propertyPath: selectionClip
+      value: 
+      objectReference: {fileID: 8300000, guid: b3b7940b8396ba04a974f0317c64164a, type: 3}
     - target: {fileID: 7470974693124860834, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
       propertyPath: m_Text
       value: Durioel
@@ -410,7 +414,11 @@ PrefabInstance:
     - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
       propertyPath: skin
       value: 
-      objectReference: {fileID: 7108339969198208228, guid: 3233436846290464fbfd89f8d0538aec, type: 3}
+      objectReference: {fileID: 7108339969198208228, guid: 85ff18cadd95f6546b52f6eb8d3f947f, type: 3}
+    - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
+      propertyPath: selectionClip
+      value: 
+      objectReference: {fileID: 8300000, guid: b3b7940b8396ba04a974f0317c64164a, type: 3}
     - target: {fileID: 7470974693124860834, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
       propertyPath: m_Text
       value: Personaje 8
@@ -531,7 +539,11 @@ PrefabInstance:
     - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
       propertyPath: skin
       value: 
-      objectReference: {fileID: 7108339969198208228, guid: 3233436846290464fbfd89f8d0538aec, type: 3}
+      objectReference: {fileID: 7108339969198208228, guid: 85ff18cadd95f6546b52f6eb8d3f947f, type: 3}
+    - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
+      propertyPath: selectionClip
+      value: 
+      objectReference: {fileID: 8300000, guid: b3b7940b8396ba04a974f0317c64164a, type: 3}
     - target: {fileID: 7470974693124860834, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
       propertyPath: m_Text
       value: Personaje 7
@@ -1749,7 +1761,7 @@ MonoBehaviour:
   beginButton: {fileID: 449447033}
   backButton: {fileID: 1206782035}
   previewCamera: {fileID: 511467329}
-  modelPrefab: {fileID: 543925075157700018, guid: ab1b1bd61fd8f2d448b5ace5fe7afbd6, type: 3}
+  modelPrefab: {fileID: 6690549511803566054, guid: b9aa4c0f3c877654ca127c4adff91e56, type: 3}
 --- !u!225 &698563887
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -1853,7 +1865,11 @@ PrefabInstance:
     - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
       propertyPath: skin
       value: 
-      objectReference: {fileID: 7108339969198208228, guid: 36db784bfbd11124f98715eb2e2031f6, type: 3}
+      objectReference: {fileID: 7108339969198208228, guid: 85ff18cadd95f6546b52f6eb8d3f947f, type: 3}
+    - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
+      propertyPath: selectionClip
+      value: 
+      objectReference: {fileID: 8300000, guid: b3b7940b8396ba04a974f0317c64164a, type: 3}
     - target: {fileID: 7470974693124860834, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
       propertyPath: m_Text
       value: Cocarlos
@@ -2618,7 +2634,11 @@ PrefabInstance:
     - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
       propertyPath: skin
       value: 
-      objectReference: {fileID: 7108339969198208228, guid: 3233436846290464fbfd89f8d0538aec, type: 3}
+      objectReference: {fileID: 7108339969198208228, guid: 85ff18cadd95f6546b52f6eb8d3f947f, type: 3}
+    - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
+      propertyPath: selectionClip
+      value: 
+      objectReference: {fileID: 8300000, guid: b3b7940b8396ba04a974f0317c64164a, type: 3}
     - target: {fileID: 7470974693124860834, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
       propertyPath: m_Text
       value: Personaje 4
@@ -2987,7 +3007,11 @@ PrefabInstance:
     - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
       propertyPath: skin
       value: 
-      objectReference: {fileID: 7108339969198208228, guid: 3233436846290464fbfd89f8d0538aec, type: 3}
+      objectReference: {fileID: 7108339969198208228, guid: 85ff18cadd95f6546b52f6eb8d3f947f, type: 3}
+    - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
+      propertyPath: selectionClip
+      value: 
+      objectReference: {fileID: 8300000, guid: b3b7940b8396ba04a974f0317c64164a, type: 3}
     - target: {fileID: 7470974693124860834, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
       propertyPath: m_Text
       value: Personaje 3
@@ -3261,6 +3285,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1724487108}
   - component: {fileID: 1724487107}
+  - component: {fileID: 1724487109}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -3334,6 +3359,14 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!81 &1724487109
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1724487106}
+  m_Enabled: 1
 --- !u!1 &1778552333
 GameObject:
   m_ObjectHideFlags: 0
@@ -3546,7 +3579,11 @@ PrefabInstance:
     - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
       propertyPath: skin
       value: 
-      objectReference: {fileID: 7108339969198208228, guid: 3233436846290464fbfd89f8d0538aec, type: 3}
+      objectReference: {fileID: 7108339969198208228, guid: 85ff18cadd95f6546b52f6eb8d3f947f, type: 3}
+    - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
+      propertyPath: selectionClip
+      value: 
+      objectReference: {fileID: 8300000, guid: b3b7940b8396ba04a974f0317c64164a, type: 3}
     - target: {fileID: 7470974693124860834, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
       propertyPath: m_Text
       value: Personaje 5
@@ -3825,7 +3862,11 @@ PrefabInstance:
     - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
       propertyPath: skin
       value: 
-      objectReference: {fileID: 7108339969198208228, guid: 3233436846290464fbfd89f8d0538aec, type: 3}
+      objectReference: {fileID: 7108339969198208228, guid: 85ff18cadd95f6546b52f6eb8d3f947f, type: 3}
+    - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
+      propertyPath: selectionClip
+      value: 
+      objectReference: {fileID: 8300000, guid: b3b7940b8396ba04a974f0317c64164a, type: 3}
     - target: {fileID: 7470974693124860834, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
       propertyPath: m_Text
       value: Personaje 6

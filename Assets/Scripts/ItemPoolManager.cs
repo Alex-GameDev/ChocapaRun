@@ -1,5 +1,4 @@
 using Assets.Scripts;
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -10,7 +9,7 @@ public class ItemPoolManager : MonoBehaviour
 
     public RunElement GetItem(RunElement prefab)
     {
-        var tag = prefab.tag;
+        var tag = prefab.ItemTag;
         var pool = GetOrCreatePool(tag);
         var item = pool.PopItem() ?? InstantiateItem(prefab);
         item.gameObject.SetActive(true);
@@ -19,7 +18,7 @@ public class ItemPoolManager : MonoBehaviour
 
     public void ReleaseItem(RunElement runElement)
     {
-        var tag = runElement.tag;
+        var tag = runElement.ItemTag;
         var pool = GetOrCreatePool(tag);
         runElement.gameObject.SetActive(false);
         pool.PushItem(runElement);
