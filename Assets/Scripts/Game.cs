@@ -32,6 +32,10 @@ public class Game : MonoBehaviour
     [SerializeField] private Button pauseRestartButton;
     [SerializeField] private Button pauseMainMenuButton;
 
+    [Header("Soundtrack")]
+    [SerializeField] private AudioSource soundtrackSource;
+    [SerializeField] private AudioClip[] soundtrack = Array.Empty<AudioClip>();
+
     private double score = 0f;
     private InputAction pauseAction;
     private CanvasGroup activeMenu;
@@ -81,6 +85,18 @@ public class Game : MonoBehaviour
     private void OnEnable() => pauseAction.Enable();
     private void OnDisable() => pauseAction.Disable();
 
+    private void Start()
+    {
+        AudioClip[] tracks = Array.FindAll(soundtrack, clip => clip != null);
+        if (tracks.Length == 0) return;
+
+        soundtrackSource.playOnAwake = false;
+        soundtrackSource.spatialBlend = 0f;
+        soundtrackSource.loop = true;
+        soundtrackSource.clip = tracks[UnityEngine.Random.Range(0, tracks.Length)];
+        soundtrackSource.Play();
+    }
+
     void Update()
     {
         if (!IsRunSuspended)
@@ -109,6 +125,7 @@ public class Game : MonoBehaviour
         EventSystem.current.SetSelectedGameObject(null);
         player.SetGameplayPaused(false);
         Time.timeScale = previousTimeScale;
+        soundtrackSource?.UnPause();
     }
 
     private void OnHealthChanged(int health)
@@ -123,6 +140,10 @@ public class Game : MonoBehaviour
         previousTimeScale = Time.timeScale;
         Time.timeScale = 0f;
         player.SetGameplayPaused(true);
+        if (menu == pauseMenu)
+            soundtrackSource?.Pause();
+        else
+            soundtrackSource?.Stop();
         openPauseButton.interactable = false;
         menu.gameObject.SetActive(true);
         firstButton.Select();
@@ -136,6 +157,7 @@ public class Game : MonoBehaviour
         if (!IsRunSuspended || sceneLoad != null) return;
 
         sceneLoad = SceneManager.LoadSceneAsync(sceneName);
+        soundtrackSource?.Stop();
         activeMenu.interactable = false;
     }
 
