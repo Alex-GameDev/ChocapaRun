@@ -287,10 +287,6 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
-      propertyPath: skin
-      value: 
-      objectReference: {fileID: 7108339969198208228, guid: 85ff18cadd95f6546b52f6eb8d3f947f, type: 3}
-    - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
       propertyPath: selectionClip
       value: 
       objectReference: {fileID: 8300000, guid: b3b7940b8396ba04a974f0317c64164a, type: 3}
@@ -412,10 +408,6 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
-      propertyPath: skin
-      value: 
-      objectReference: {fileID: 7108339969198208228, guid: 85ff18cadd95f6546b52f6eb8d3f947f, type: 3}
-    - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
       propertyPath: selectionClip
       value: 
       objectReference: {fileID: 8300000, guid: b3b7940b8396ba04a974f0317c64164a, type: 3}
@@ -536,10 +528,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
-      propertyPath: skin
-      value: 
-      objectReference: {fileID: 7108339969198208228, guid: 85ff18cadd95f6546b52f6eb8d3f947f, type: 3}
     - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
       propertyPath: selectionClip
       value: 
@@ -1863,9 +1851,9 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
-      propertyPath: skin
-      value: 
-      objectReference: {fileID: 7108339969198208228, guid: 85ff18cadd95f6546b52f6eb8d3f947f, type: 3}
+      propertyPath: skinLabel
+      value: cocarlos
+      objectReference: {fileID: 0}
     - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
       propertyPath: selectionClip
       value: 
@@ -2632,10 +2620,6 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
-      propertyPath: skin
-      value: 
-      objectReference: {fileID: 7108339969198208228, guid: 85ff18cadd95f6546b52f6eb8d3f947f, type: 3}
-    - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
       propertyPath: selectionClip
       value: 
       objectReference: {fileID: 8300000, guid: b3b7940b8396ba04a974f0317c64164a, type: 3}
@@ -3004,10 +2988,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
-      propertyPath: skin
-      value: 
-      objectReference: {fileID: 7108339969198208228, guid: 85ff18cadd95f6546b52f6eb8d3f947f, type: 3}
     - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
       propertyPath: selectionClip
       value: 
@@ -3577,10 +3557,6 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
-      propertyPath: skin
-      value: 
-      objectReference: {fileID: 7108339969198208228, guid: 85ff18cadd95f6546b52f6eb8d3f947f, type: 3}
-    - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
       propertyPath: selectionClip
       value: 
       objectReference: {fileID: 8300000, guid: b3b7940b8396ba04a974f0317c64164a, type: 3}
@@ -3859,10 +3835,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
-      propertyPath: skin
-      value: 
-      objectReference: {fileID: 7108339969198208228, guid: 85ff18cadd95f6546b52f6eb8d3f947f, type: 3}
     - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
       propertyPath: selectionClip
       value: 

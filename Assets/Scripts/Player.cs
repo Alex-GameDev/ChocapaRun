@@ -9,12 +9,12 @@ public class Player : MonoBehaviour
     internal const int MaxHealth = 3;
     internal const int CoinsPerLife = 30;
 
-    internal static SpriteLibraryAsset RunSkin { private get; set; }
+    internal static string RunSkinLabel { private get; set; }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void ResetRunSkin()
+    private static void ResetRunSkinLabel()
     {
-        RunSkin = null;
+        RunSkinLabel = null;
     }
 
     private static readonly int RunState = Animator.StringToHash("Base Layer.Run");
@@ -47,15 +47,16 @@ public class Player : MonoBehaviour
 
     public int CurrentHealth { get; private set; }
     internal int Coins { get; private set; }
-    internal Sprite HeadIcon => RunSkin != null
-        ? RunSkin.GetSprite("Head", "Default")
-        : spriteLibrary.GetSprite("Head", "Default");
+    internal Sprite HeadIcon => spriteLibrary.GetSprite("Head", SkinLabel)
+        ?? spriteLibrary.GetSprite("Head", PlayerAppearance.DefaultSkinLabel);
     internal event Action<int> HealthChanged;
     internal event Action<int> CoinsChanged;
 
     private Vector2? targetPos;
     private Vector2 laneChangeOrigin;
     private float groundedLocalHeight;
+
+    private static string SkinLabel => RunSkinLabel ?? PlayerAppearance.DefaultSkinLabel;
 
     void Awake()
     {
@@ -73,8 +74,7 @@ public class Player : MonoBehaviour
 
     void Start()
     {
-        if (RunSkin != null)
-            PlayerAppearance.ApplySkin(spriteLibrary, RunSkin);
+        PlayerAppearance.ApplySkin(spriteLibrary, SkinLabel);
 
         UpdateLanePosition(0f);
     }

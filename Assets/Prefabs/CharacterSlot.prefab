@@ -438,7 +438,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f62879b91a894403ba8102476eb6f460, type: 3}
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::CharacterSlot
-  skin: {fileID: 0}
+  skinLabel: Default
   selectionClip: {fileID: 0}
   preview: {fileID: 8327297328962365562}
   selectionBorder: {fileID: 5536517310547079125}

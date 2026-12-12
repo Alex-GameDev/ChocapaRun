@@ -1,7 +1,6 @@
 using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.U2D.Animation;
 using UnityEngine.UI;
 
 [RequireComponent(typeof(Button))]
@@ -9,7 +8,7 @@ public class CharacterSlot : MonoBehaviour, ISelectHandler, IDeselectHandler, IP
 {
     private static readonly Color FocusBorderColor = new(.55f, .76f, 1f);
 
-    [SerializeField] private SpriteLibraryAsset skin;
+    [SerializeField] private string skinLabel = PlayerAppearance.DefaultSkinLabel;
     [SerializeField] private AudioClip selectionClip;
     [SerializeField] private RawImage preview;
     [SerializeField] private Image selectionBorder;
@@ -20,7 +19,7 @@ public class CharacterSlot : MonoBehaviour, ISelectHandler, IDeselectHandler, IP
     private bool focused;
     private bool selected;
 
-    internal SpriteLibraryAsset Skin => skin;
+    internal string SkinLabel => string.IsNullOrEmpty(skinLabel) ? PlayerAppearance.DefaultSkinLabel : skinLabel;
     internal AudioClip SelectionClip => selectionClip;
     internal Button Button => GetComponent<Button>();
 

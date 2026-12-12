@@ -23,7 +23,7 @@ public class CharacterSelectionMenu : MonoBehaviour
 
     internal Button BeginButton => beginButton;
     internal Button BackButton => backButton;
-    internal SpriteLibraryAsset SelectedSkin => selectedSlot != null ? selectedSlot.Skin : null;
+    internal string SelectedSkinLabel => selectedSlot != null ? selectedSlot.SkinLabel : null;
 
     private void Awake()
     {
@@ -47,7 +47,7 @@ public class CharacterSelectionMenu : MonoBehaviour
             var region = new Rect(
                 (float)column / Columns, (float)(Rows - row - 1) / Rows, 1f / Columns, 1f / Rows);
             CharacterSlot slot = slots[i];
-            Animator model = CreatePreview(slot.Skin, column, row);
+            Animator model = CreatePreview(slot.SkinLabel, column, row);
             slot.Initialize(model, atlas, region, () => FocusColumn(column));
             slot.Button.onClick.AddListener(() => ConfirmSelection(slot));
             SetNavigation(slot.Button,
@@ -103,10 +103,10 @@ public class CharacterSelectionMenu : MonoBehaviour
         selectedSlot.SetSelected(true);
     }
 
-    private Animator CreatePreview(SpriteLibraryAsset skin, int column, int row)
+    private Animator CreatePreview(string skinLabel, int column, int row)
     {
         Animator model = Instantiate(modelPrefab, previewCamera.transform);
-        PlayerAppearance.ApplySkin(model.GetComponent<SpriteLibrary>(), skin);
+        PlayerAppearance.ApplySkin(model.GetComponent<SpriteLibrary>(), skinLabel);
         model.keepAnimatorStateOnDisable = true;
         model.updateMode = AnimatorUpdateMode.UnscaledTime;
         model.Play(WalkState, 0, 0f);
