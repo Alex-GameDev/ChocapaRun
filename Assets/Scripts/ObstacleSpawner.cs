@@ -10,6 +10,7 @@ public class ObstacleSpawner : MonoBehaviour
     [SerializeField] private Lanes lanes;
     [SerializeField] private ObstaclePattern[] patterns;
     [SerializeField] private ItemPoolManager pool;
+    [SerializeField] private List<RoadScroller> roadScrollers;
 
     [Header("Pickups")]
     [SerializeField] private RunElement coin;
@@ -44,6 +45,9 @@ public class ObstacleSpawner : MonoBehaviour
         distanceUntilNextPattern -= distance;
         foreach (var element in elements)
             element.transform.position += distance * Vector3.left;
+
+        foreach (var roadScroller in roadScrollers)
+            roadScroller.Scroll(distance);
     }
 
     private void LateUpdate()
