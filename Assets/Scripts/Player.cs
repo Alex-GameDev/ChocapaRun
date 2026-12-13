@@ -7,7 +7,6 @@ using UnityEngine.U2D.Animation;
 public class Player : MonoBehaviour
 {
     internal const int MaxHealth = 3;
-    internal const int CoinsPerLife = 30;
 
     internal static string RunSkinLabel { private get; set; }
 
@@ -46,11 +45,10 @@ public class Player : MonoBehaviour
     private int previousLaneIndex;
 
     public int CurrentHealth { get; private set; }
-    internal int Coins { get; private set; }
     internal Sprite HeadIcon => spriteLibrary.GetSprite("Head", SkinLabel)
         ?? spriteLibrary.GetSprite("Head", PlayerAppearance.DefaultSkinLabel);
     internal event Action<int> HealthChanged;
-    internal event Action<int> CoinsChanged;
+    internal event Action CoinCollected;
 
     private Vector2? targetPos;
     private Vector2 laneChangeOrigin;
@@ -123,8 +121,6 @@ public class Player : MonoBehaviour
             return;
 
         CurrentHealth--;
-        if (RedeemCoins())
-            CoinsChanged?.Invoke(Coins);
 
         if (CurrentHealth == 0)
         {
@@ -148,28 +144,13 @@ public class Player : MonoBehaviour
     {
         if (kind == RunElementKind.Coin)
         {
-            if (Coins == CoinsPerLife) return;
-
-            Coins++;
-            if (RedeemCoins())
-                HealthChanged?.Invoke(CurrentHealth);
-
-            CoinsChanged?.Invoke(Coins);
+            CoinCollected?.Invoke();
         }
-        else if (CurrentHealth < MaxHealth)
+        else if (kind == RunElementKind.Heart && CurrentHealth < MaxHealth)
         {
             CurrentHealth++;
             HealthChanged?.Invoke(CurrentHealth);
         }
-    }
-
-    private bool RedeemCoins()
-    {
-        if (Coins < CoinsPerLife || CurrentHealth == MaxHealth) return false;
-
-        Coins -= CoinsPerLife;
-        CurrentHealth++;
-        return true;
     }
 
     void LateUpdate()

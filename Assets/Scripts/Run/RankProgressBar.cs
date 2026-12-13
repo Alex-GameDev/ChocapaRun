@@ -20,7 +20,7 @@ public class RankProgressBar : MonoBehaviour
     [SerializeField] private RankStyle[] styles;
 
     private ScoreRank? displayedRank;
-    private double displayedValue;
+    private int displayedScore;
 
     private void OnEnable() => Refresh();
     private void LateUpdate() => Refresh();
@@ -40,13 +40,10 @@ public class RankProgressBar : MonoBehaviour
             badge.sprite = style.icon;
         }
 
-        bool isFinalRank = rank == ScoreRank.Challenger;
-        double value = isFinalRank ? Math.Floor(game.PointsSinceChallenger) : Mathf.RoundToInt(progress * 100f);
-        if (rankChanged || displayedValue != value)
+        if (rankChanged || displayedScore != game.Score)
         {
-            displayedValue = value;
-            string unit = "LP";
-            scoreLabel.text = $"{style.name}  ·  {value:0} {unit}";
+            displayedScore = game.Score;
+            scoreLabel.text = $"{style.name}  ·  {displayedScore} LP";
         }
     }
 }

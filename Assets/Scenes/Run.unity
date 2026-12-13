@@ -1629,7 +1629,6 @@ MonoBehaviour:
   master_points: 1200
   grandmaster_points: 1450
   challenger_points: 2000
-  passive_score_speed: 20
   player: {fileID: 207627771}
   gameOverMenu: {fileID: 1505249743}
   restartButton: {fileID: 716900939}
@@ -4377,6 +4376,7 @@ MonoBehaviour:
   x_despawn_position: -25
   min_speed: 15
   max_speed: 40
+  distanceAtMaxSpeed: 2500
 --- !u!114 &1769781954
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4507,8 +4507,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthBar
   player: {fileID: 207627771}
+  game: {fileID: 610890339}
   iconTemplate: {fileID: 1887739654}
-  coinCounter: {fileID: 2140100003}
+  distanceCounter: {fileID: 2140100003}
 --- !u!114 &1796023894
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5382,7 +5383,7 @@ GameObject:
   - component: {fileID: 2140100003}
   - component: {fileID: 2140100002}
   m_Layer: 5
-  m_Name: Coin Counter
+  m_Name: Distance Counter
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5455,7 +5456,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Monedas  0/30
+  m_Text: Distancia  0 m
 --- !u!222 &2140100004
 CanvasRenderer:
   m_ObjectHideFlags: 0

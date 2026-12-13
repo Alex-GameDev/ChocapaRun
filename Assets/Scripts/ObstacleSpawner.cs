@@ -21,6 +21,7 @@ public class ObstacleSpawner : MonoBehaviour
     [SerializeField] private float x_despawn_position = -20f;
     [SerializeField] private float min_speed = 15f;
     [SerializeField] private float max_speed = 40f;
+    [SerializeField, Min(1f)] private float distanceAtMaxSpeed = 2500f;
 
 
     public int RunSeed { get; private set; }
@@ -40,8 +41,9 @@ public class ObstacleSpawner : MonoBehaviour
     {
         if (game.IsRunSuspended) return;
 
-        float rate = Mathf.Clamp01((float)game.Score / 2000f);
+        float rate = (float)(game.DistanceTraveled / distanceAtMaxSpeed);
         float distance = Mathf.Lerp(min_speed, max_speed, rate) * Time.deltaTime;
+        game.RecordDistance(distance);
         distanceUntilNextPattern -= distance;
         foreach (var element in elements)
             element.transform.position += distance * Vector3.left;

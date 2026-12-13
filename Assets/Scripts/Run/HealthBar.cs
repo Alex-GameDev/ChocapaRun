@@ -4,10 +4,12 @@ using UnityEngine.UI;
 public class HealthBar : MonoBehaviour
 {
     [SerializeField] private Player player;
+    [SerializeField] private Game game;
     [SerializeField] private Image iconTemplate;
-    [SerializeField] private Text coinCounter;
+    [SerializeField] private Text distanceCounter;
 
     private Image[] icons;
+    private long displayedDistance = -1;
 
     private void Start()
     {
@@ -21,14 +23,16 @@ public class HealthBar : MonoBehaviour
         }
 
         player.HealthChanged += ShowHealth;
-        player.CoinsChanged += ShowCoins;
         ShowHealth(player.CurrentHealth);
-        ShowCoins(player.Coins);
     }
 
-    private void ShowCoins(int coins)
+    private void LateUpdate()
     {
-        coinCounter.text = $"Monedas  {coins}/{Player.CoinsPerLife}";
+        long distance = (long)game.DistanceTraveled;
+        if (displayedDistance == distance) return;
+
+        displayedDistance = distance;
+        distanceCounter.text = $"Distancia  {distance} m";
     }
 
     private void ShowHealth(int health)
@@ -42,6 +46,5 @@ public class HealthBar : MonoBehaviour
         if (player == null) return;
 
         player.HealthChanged -= ShowHealth;
-        player.CoinsChanged -= ShowCoins;
     }
 }

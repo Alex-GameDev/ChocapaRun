@@ -19,8 +19,6 @@ public class Game : MonoBehaviour
     [SerializeField] int grandmaster_points = 1450;
     [SerializeField] int challenger_points = 2000;
 
-    [SerializeField] double passive_score_speed = 10f;
-
     [Header("Run Menus")]
     [SerializeField] private Player player;
     [SerializeField] private CanvasGroup gameOverMenu;
@@ -36,15 +34,14 @@ public class Game : MonoBehaviour
     [SerializeField] private AudioSource soundtrackSource;
     [SerializeField] private AudioClip[] soundtrack = Array.Empty<AudioClip>();
 
-    private double score = 0f;
     private InputAction pauseAction;
     private CanvasGroup activeMenu;
     private float previousTimeScale;
     private AsyncOperation sceneLoad;
 
-    public double Score => score;
+    public int Score { get; private set; }
+    internal double DistanceTraveled { get; private set; }
     internal bool IsRunSuspended => activeMenu is not null;
-    internal double PointsSinceChallenger => score - challenger_points;
 
     internal (ScoreRank Rank, float Progress) GetRankProgress()
     {
@@ -55,14 +52,14 @@ public class Game : MonoBehaviour
         };
 
         int rank = thresholds.Length;
-        while (rank > 0 && score < thresholds[rank - 1])
+        while (rank > 0 && Score < thresholds[rank - 1])
             rank--;
 
         if (rank == thresholds.Length) return (ScoreRank.Challenger, 1f);
 
         int start = rank == 0 ? 0 : thresholds[rank - 1];
         double span = (double)thresholds[rank] - start;
-        float progress = span > 0 ? Mathf.Clamp01((float)((score - start) / span)) : 0f;
+        float progress = span > 0 ? Mathf.Clamp01((float)((Score - start) / span)) : 0f;
         return ((ScoreRank)rank, progress);
     }
 
@@ -74,6 +71,7 @@ public class Game : MonoBehaviour
         pauseAction.performed += OnPausePressed;
 
         player.HealthChanged += OnHealthChanged;
+        player.CoinCollected += OnCoinCollected;
         restartButton.onClick.AddListener(Restart);
         mainMenuButton.onClick.AddListener(ReturnToMainMenu);
         openPauseButton.onClick.AddListener(TogglePause);
@@ -97,11 +95,9 @@ public class Game : MonoBehaviour
         soundtrackSource.Play();
     }
 
-    void Update()
-    {
-        if (!IsRunSuspended)
-            score += Time.deltaTime * passive_score_speed;
-    }
+    private void OnCoinCollected() => Score++;
+
+    internal void RecordDistance(float distance) => DistanceTraveled += distance;
 
     private void OnPausePressed(InputAction.CallbackContext context) => TogglePause();
 
@@ -163,7 +159,11 @@ public class Game : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (player != null) player.HealthChanged -= OnHealthChanged;
+        if (player != null)
+        {
+            player.HealthChanged -= OnHealthChanged;
+            player.CoinCollected -= OnCoinCollected;
+        }
         pauseAction.Dispose();
         if (IsRunSuspended) Time.timeScale = previousTimeScale;
     }
