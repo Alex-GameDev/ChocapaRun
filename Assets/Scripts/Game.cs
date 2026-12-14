@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -35,6 +36,10 @@ public class Game : MonoBehaviour
     [Header("Soundtrack")]
     [SerializeField] private AudioSource soundtrackSource;
     [SerializeField] private AudioClip[] soundtrack = Array.Empty<AudioClip>();
+
+    private readonly System.Random soundtrackRandom = new System.Random();
+    private AudioClip[] playableTracks = Array.Empty<AudioClip>();
+    private int currentTrackIndex = -1;
 
     private double score = 0f;
     private InputAction pauseAction;
@@ -87,20 +92,42 @@ public class Game : MonoBehaviour
 
     private void Start()
     {
-        AudioClip[] tracks = Array.FindAll(soundtrack, clip => clip != null);
-        if (tracks.Length == 0) return;
+        if (soundtrackSource == null) return;
+
+        playableTracks = soundtrack.Where(clip => clip != null).Distinct().ToArray();
+        if (playableTracks.Length == 0) return;
 
         soundtrackSource.playOnAwake = false;
         soundtrackSource.spatialBlend = 0f;
-        soundtrackSource.loop = true;
-        soundtrackSource.clip = tracks[UnityEngine.Random.Range(0, tracks.Length)];
-        soundtrackSource.Play();
+        soundtrackSource.loop = playableTracks.Length == 1;
+        PlayNextTrack();
     }
 
     void Update()
     {
-        if (!IsRunSuspended)
-            score += Time.deltaTime * passive_score_speed;
+        if (IsRunSuspended) return;
+
+        score += Time.deltaTime * passive_score_speed;
+
+        if (playableTracks.Length > 1 && soundtrackSource != null &&
+            soundtrackSource.isActiveAndEnabled && !soundtrackSource.isPlaying)
+            PlayNextTrack();
+    }
+
+    private void PlayNextTrack()
+    {
+        if (currentTrackIndex < 0)
+        {
+            currentTrackIndex = soundtrackRandom.Next(playableTracks.Length);
+        }
+        else
+        {
+            int offset = soundtrackRandom.Next(1, playableTracks.Length);
+            currentTrackIndex = (currentTrackIndex + offset) % playableTracks.Length;
+        }
+
+        soundtrackSource.clip = playableTracks[currentTrackIndex];
+        soundtrackSource.Play();
     }
 
     private void OnPausePressed(InputAction.CallbackContext context) => TogglePause();
