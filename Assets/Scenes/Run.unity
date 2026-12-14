@@ -4366,6 +4366,8 @@ MonoBehaviour:
   patterns:
   - {fileID: 11400000, guid: 487c56b0679aa62449b47cc67d03f847, type: 2}
   - {fileID: 11400000, guid: 45ee2c732a5ce2647ab7821881cfd499, type: 2}
+  - {fileID: 11400000, guid: ee603c88ca394e8189f8613582983004, type: 2}
+  - {fileID: 11400000, guid: c3ff751147c84026805badb01496a920, type: 2}
   pool: {fileID: 1769781954}
   roadScrollers:
   - {fileID: 1163647954}
