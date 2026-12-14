@@ -2,7 +2,7 @@ using UnityEngine;
 using Assets.Scripts;
 public class Lane : MonoBehaviour
 {
-    internal const float RowSpacing = 5f;
+    internal const float RowSpacing = 10f;
 
     [SerializeField] Transform player_point;
     [SerializeField] Transform spawn_point;

@@ -19,7 +19,9 @@ public class Player : MonoBehaviour
     private static readonly int RunState = Animator.StringToHash("Base Layer.Run");
     private static readonly int LaneChangeState = Animator.StringToHash("Base Layer.LaneChange");
     private static readonly int JumpState = Animator.StringToHash("Base Layer.Jump");
+    private static readonly int SlideState = Animator.StringToHash("Base Layer.Slide");
     private static readonly int JumpTrigger = Animator.StringToHash("Jump");
+    private static readonly int SlideTrigger = Animator.StringToHash("Slide");
 
     [Header("Stats")]
     [SerializeField, Range(1, MaxHealth)] int initial_health = MaxHealth;
@@ -27,6 +29,7 @@ public class Player : MonoBehaviour
     [SerializeField, Min(0f)] float invincibility_frame_time = 1f;
     [SerializeField, Min(0f)] private float jumpHeight = 1.75f;
     [SerializeField, Min(0f)] private float jumpBufferDuration = 0.12f;
+    [SerializeField, Min(0.1f)] private float slideLandingSpeed = 24f;
 
     [Header("References")]
     [SerializeField] Lanes lanes;
@@ -35,6 +38,11 @@ public class Player : MonoBehaviour
     private PlayerController actions;
     private Animator animator;
     private Rigidbody2D body;
+    private CapsuleCollider2D hitbox;
+    private Vector2 standingHitboxSize;
+    private Vector2 standingHitboxOffset;
+    private bool crouching;
+    private bool jumpRequested;
     private SpriteLibrary spriteLibrary;
     private SpriteRenderer[] characterRenderers;
     private float[] originalAlphas;
@@ -55,6 +63,7 @@ public class Player : MonoBehaviour
     private Vector2 laneChangeOrigin;
     private float groundedLocalHeight;
     private double? bufferedJumpExpiresAt;
+    private float? slideLandingOffset;
 
     private static string SkinLabel => RunSkinLabel ?? PlayerAppearance.DefaultSkinLabel;
 
@@ -66,10 +75,19 @@ public class Player : MonoBehaviour
         characterRenderers = spriteLibrary.GetComponentsInChildren<SpriteRenderer>(true);
         originalAlphas = new float[characterRenderers.Length];
         CurrentHealth = Mathf.Clamp(initial_health, 1, MaxHealth);
-        if (jumpPivot != null) groundedLocalHeight = jumpPivot.localPosition.y;
+        if (jumpPivot != null)
+        {
+            groundedLocalHeight = jumpPivot.localPosition.y;
+            if (jumpPivot.TryGetComponent(out hitbox))
+            {
+                standingHitboxSize = hitbox.size;
+                standingHitboxOffset = hitbox.offset;
+            }
+        }
         actions = new PlayerController();
         actions.Player.Move.performed += Move;
         actions.Player.Jump.performed += Jump;
+        actions.Player.Slide.performed += Slide;
     }
 
     void Start()
@@ -88,6 +106,9 @@ public class Player : MonoBehaviour
     {
         actions.Player.Disable();
         bufferedJumpExpiresAt = null;
+        slideLandingOffset = null;
+        CancelSlideRequest();
+        SetCrouching(false);
         EndInvulnerability();
         SetJumpOffset(0f);
     }
@@ -100,6 +121,7 @@ public class Player : MonoBehaviour
         if (paused)
         {
             bufferedJumpExpiresAt = null;
+            CancelSlideRequest();
             actions.Player.Disable();
         }
         else if (isActiveAndEnabled && CurrentHealth > 0)
@@ -131,6 +153,9 @@ public class Player : MonoBehaviour
         if (CurrentHealth == 0)
         {
             bufferedJumpExpiresAt = null;
+            slideLandingOffset = null;
+            CancelSlideRequest();
+            SetCrouching(false);
             EndInvulnerability();
             actions.Player.Disable();
         }
@@ -164,9 +189,12 @@ public class Player : MonoBehaviour
     {
         if (gameplayPaused || CurrentHealth == 0) return;
 
+        jumpRequested = false;
         UpdateLanePosition(Time.deltaTime);
-        SetJumpOffset(GetJumpOffset());
-        if (bufferedJumpExpiresAt is double expiresAt && (Time.timeAsDouble >= expiresAt || TryJump()))
+        AnimatorStateInfo state = GetAnimatorState();
+        UpdateJumpHeight(state);
+        SetCrouching(state.fullPathHash == SlideState);
+        if (bufferedJumpExpiresAt is double jumpExpiresAt && (Time.timeAsDouble >= jumpExpiresAt || TryJump()))
             bufferedJumpExpiresAt = null;
 
         UpdateInvulnerabilityVisual();
@@ -241,6 +269,24 @@ public class Player : MonoBehaviour
         }
     }
 
+    private void UpdateJumpHeight(AnimatorStateInfo state)
+    {
+        if (state.fullPathHash == SlideState)
+            slideLandingOffset = null;
+
+        float offset = GetJumpOffset(state);
+        if (slideLandingOffset is float remainingHeight)
+        {
+            float nextHeight = Mathf.MoveTowards(remainingHeight, 0f, slideLandingSpeed * Time.deltaTime);
+            offset = Mathf.Min(offset, nextHeight);
+            slideLandingOffset = offset;
+        }
+
+        SetJumpOffset(offset);
+        if (slideLandingOffset == 0f && animator != null && animator.isInitialized)
+            animator.SetTrigger(SlideTrigger);
+    }
+
     private void SetJumpOffset(float offset)
     {
         if (jumpPivot == null) return;
@@ -253,11 +299,23 @@ public class Player : MonoBehaviour
         jumpPivot.localPosition = position;
     }
 
-    private float GetJumpOffset()
+    private void SetCrouching(bool active)
     {
-        if (animator == null || !animator.isInitialized) return 0f;
+        if (hitbox == null || crouching == active) return;
 
-        AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0);
+        crouching = active;
+        float standingHeight = standingHitboxSize.y;
+        float height = active ? standingHeight * 0.5f : standingHeight;
+        hitbox.size = new Vector2(standingHitboxSize.x, height);
+        hitbox.offset = standingHitboxOffset - Vector2.up * ((standingHeight - height) * 0.5f);
+    }
+
+    private AnimatorStateInfo GetAnimatorState() => animator != null && animator.isInitialized
+        ? animator.GetCurrentAnimatorStateInfo(0)
+        : default;
+
+    private float GetJumpOffset(AnimatorStateInfo state)
+    {
         if (state.fullPathHash != JumpState) return 0f;
 
         float progress = Mathf.Clamp01(state.normalizedTime);
@@ -293,11 +351,31 @@ public class Player : MonoBehaviour
 
     private bool TryJump()
     {
-        if (animator == null || !animator.isInitialized) return false;
-        int state = animator.GetCurrentAnimatorStateInfo(0).fullPathHash;
-        if (state != RunState && state != LaneChangeState) return false;
+        if (slideLandingOffset.HasValue) return false;
 
+        int state = GetAnimatorState().fullPathHash;
+        if (state != RunState && state != LaneChangeState && state != SlideState) return false;
+
+        CancelSlideRequest();
         animator.SetTrigger(JumpTrigger);
+        jumpRequested = true;
         return true;
+    }
+
+    private void Slide(InputAction.CallbackContext context)
+    {
+        if (jumpRequested || slideLandingOffset.HasValue) return;
+
+        AnimatorStateInfo state = GetAnimatorState();
+        if (state.fullPathHash == JumpState)
+            slideLandingOffset = GetJumpOffset(state);
+        else if (state.fullPathHash == RunState || state.fullPathHash == LaneChangeState)
+            animator.SetTrigger(SlideTrigger);
+    }
+
+    private void CancelSlideRequest()
+    {
+        if (animator != null && animator.isInitialized)
+            animator.ResetTrigger(SlideTrigger);
     }
 }

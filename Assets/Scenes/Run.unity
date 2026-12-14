@@ -536,6 +536,10 @@ PrefabInstance:
       propertyPath: swap_lane_speed
       value: 50
       objectReference: {fileID: 0}
+    - target: {fileID: 3390679360060715279, guid: ab1b1bd61fd8f2d448b5ace5fe7afbd6, type: 3}
+      propertyPath: slideLandingSpeed
+      value: 30
+      objectReference: {fileID: 0}
     - target: {fileID: 3449571435030578211, guid: ab1b1bd61fd8f2d448b5ace5fe7afbd6, type: 3}
       propertyPath: m_labelHash
       value: 6.4580854e-12
@@ -4361,6 +4365,7 @@ MonoBehaviour:
   lanes: {fileID: 1769781952}
   patterns:
   - {fileID: 11400000, guid: 487c56b0679aa62449b47cc67d03f847, type: 2}
+  - {fileID: 11400000, guid: 45ee2c732a5ce2647ab7821881cfd499, type: 2}
   pool: {fileID: 1769781954}
   roadScrollers:
   - {fileID: 1163647954}
@@ -4370,7 +4375,7 @@ MonoBehaviour:
   coin: {fileID: 8998451536491286362, guid: 0393bf8841104612bd6b7b070237b36b, type: 3}
   heart: {fileID: 8998451536491286362, guid: 04f20634aa2d43bc8234ee7008d0b6ca, type: 3}
   heartChance: 0.04
-  x_despawn_position: -25
+  x_despawn_position: -40
   min_speed: 15
   max_speed: 40
   distanceAtMaxSpeed: 2500
@@ -5509,7 +5514,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -5588,7 +5593,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
   m_Material: {fileID: 0}
   m_Color: {r: 0.81, g: 0.87, b: 0.95, a: 1}
@@ -5667,7 +5672,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.5294118, g: 0.5921569, b: 0.68235296, a: 1}
