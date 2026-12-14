@@ -7,21 +7,15 @@ using UnityEngine.UI;
 
 public class Game : MonoBehaviour
 {
-    [Header("Points")]
-    [SerializeField] int iron_points = 100;
-    [SerializeField] int bronze_points = 210;
-    [SerializeField] int silver_points = 325;
-    [SerializeField] int gold_points = 450;
-    [SerializeField] int platinum_points = 600;
-    [SerializeField] int emmerald_points = 780;
-    [SerializeField] int diamond_points = 980;
-    [SerializeField] int master_points = 1200;
-    [SerializeField] int grandmaster_points = 1450;
-    [SerializeField] int challenger_points = 2000;
+    internal const int PointsPerRank = 100;
 
     [Header("Run Menus")]
     [SerializeField] private Player player;
     [SerializeField] private CanvasGroup gameOverMenu;
+    [SerializeField] private RankProgressBar rankProgressBar;
+    [SerializeField] private Image resultRankBadge;
+    [SerializeField] private Text resultScoreLabel;
+    [SerializeField] private Text resultDistanceLabel;
     [SerializeField] private Button restartButton;
     [SerializeField] private Button mainMenuButton;
     [SerializeField] private CanvasGroup pauseMenu;
@@ -43,24 +37,11 @@ public class Game : MonoBehaviour
     internal double DistanceTraveled { get; private set; }
     internal bool IsRunSuspended => activeMenu is not null;
 
-    internal (ScoreRank Rank, float Progress) GetRankProgress()
+    internal (ScoreRank Rank, int Points) GetRankProgress()
     {
-        ReadOnlySpan<int> thresholds = stackalloc int[]
-        {
-            iron_points, bronze_points, silver_points, gold_points, platinum_points,
-            emmerald_points, diamond_points, master_points, grandmaster_points, challenger_points
-        };
-
-        int rank = thresholds.Length;
-        while (rank > 0 && Score < thresholds[rank - 1])
-            rank--;
-
-        if (rank == thresholds.Length) return (ScoreRank.Challenger, 1f);
-
-        int start = rank == 0 ? 0 : thresholds[rank - 1];
-        double span = (double)thresholds[rank] - start;
-        float progress = span > 0 ? Mathf.Clamp01((float)((Score - start) / span)) : 0f;
-        return ((ScoreRank)rank, progress);
+        int rank = Math.Min(Score / PointsPerRank, (int)ScoreRank.Challenger);
+        int points = Math.Min(Score - rank * PointsPerRank, PointsPerRank);
+        return ((ScoreRank)rank, points);
     }
 
     private void Awake()
@@ -127,7 +108,13 @@ public class Game : MonoBehaviour
     private void OnHealthChanged(int health)
     {
         if (health == 0 && !IsRunSuspended)
+        {
+            var (rank, points) = GetRankProgress();
+            rankProgressBar.SetRankBadge(rank, resultRankBadge);
+            resultScoreLabel.text = rankProgressBar.FormatScore(rank, points);
+            resultDistanceLabel.text = HealthBar.FormatDistance((long)DistanceTraveled);
             ShowMenu(gameOverMenu, restartButton);
+        }
     }
 
     private void ShowMenu(CanvasGroup menu, Button firstButton)

@@ -20,30 +20,37 @@ public class RankProgressBar : MonoBehaviour
     [SerializeField] private RankStyle[] styles;
 
     private ScoreRank? displayedRank;
-    private int displayedScore;
+    private int displayedPoints;
+
+    internal string FormatScore(ScoreRank rank, int points) => $"{styles[(int)rank].name}  ·  {points} LP";
+
+    internal void SetRankBadge(ScoreRank rank, Image target)
+    {
+        RankStyle style = styles[(int)rank];
+        target.color = style.color;
+        target.sprite = style.icon;
+    }
 
     private void OnEnable() => Refresh();
     private void LateUpdate() => Refresh();
 
     private void Refresh()
     {
-        var (rank, progress) = game.GetRankProgress();
-        slider.SetValueWithoutNotify(progress);
+        var (rank, points) = game.GetRankProgress();
+        slider.SetValueWithoutNotify(points / (float)Game.PointsPerRank);
 
-        var style = styles[(int)rank];
         bool rankChanged = displayedRank != rank;
         if (rankChanged)
         {
             displayedRank = rank;
-            fill.color = style.color;
-            badge.color = style.color;
-            badge.sprite = style.icon;
+            fill.color = styles[(int)rank].color;
+            SetRankBadge(rank, badge);
         }
 
-        if (rankChanged || displayedScore != game.Score)
+        if (rankChanged || displayedPoints != points)
         {
-            displayedScore = game.Score;
-            scoreLabel.text = $"{style.name}  ·  {displayedScore} LP";
+            displayedPoints = points;
+            scoreLabel.text = FormatScore(rank, points);
         }
     }
 }

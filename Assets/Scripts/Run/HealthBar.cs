@@ -11,6 +11,8 @@ public class HealthBar : MonoBehaviour
     private Image[] icons;
     private long displayedDistance = -1;
 
+    internal static string FormatDistance(long distance) => $"Distancia  {distance} m";
+
     private void Start()
     {
         Sprite head = player.HeadIcon;
@@ -32,7 +34,7 @@ public class HealthBar : MonoBehaviour
         if (displayedDistance == distance) return;
 
         displayedDistance = distance;
-        distanceCounter.text = $"Distancia  {distance} m";
+        distanceCounter.text = FormatDistance(distance);
     }
 
     private void ShowHealth(int health)
