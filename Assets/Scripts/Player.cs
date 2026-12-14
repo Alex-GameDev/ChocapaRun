@@ -26,6 +26,7 @@ public class Player : MonoBehaviour
     [SerializeField] float swap_lane_speed = 30f; 
     [SerializeField, Min(0f)] float invincibility_frame_time = 1f;
     [SerializeField, Min(0f)] private float jumpHeight = 1.75f;
+    [SerializeField, Min(0f)] private float jumpBufferDuration = 0.12f;
 
     [Header("References")]
     [SerializeField] Lanes lanes;
@@ -53,6 +54,7 @@ public class Player : MonoBehaviour
     private Vector2? targetPos;
     private Vector2 laneChangeOrigin;
     private float groundedLocalHeight;
+    private double? bufferedJumpExpiresAt;
 
     private static string SkinLabel => RunSkinLabel ?? PlayerAppearance.DefaultSkinLabel;
 
@@ -85,6 +87,7 @@ public class Player : MonoBehaviour
     void OnDisable()
     {
         actions.Player.Disable();
+        bufferedJumpExpiresAt = null;
         EndInvulnerability();
         SetJumpOffset(0f);
     }
@@ -95,7 +98,10 @@ public class Player : MonoBehaviour
     {
         gameplayPaused = paused;
         if (paused)
+        {
+            bufferedJumpExpiresAt = null;
             actions.Player.Disable();
+        }
         else if (isActiveAndEnabled && CurrentHealth > 0)
             actions.Player.Enable();
     }
@@ -124,6 +130,7 @@ public class Player : MonoBehaviour
 
         if (CurrentHealth == 0)
         {
+            bufferedJumpExpiresAt = null;
             EndInvulnerability();
             actions.Player.Disable();
         }
@@ -159,6 +166,9 @@ public class Player : MonoBehaviour
 
         UpdateLanePosition(Time.deltaTime);
         SetJumpOffset(GetJumpOffset());
+        if (bufferedJumpExpiresAt is double expiresAt && (Time.timeAsDouble >= expiresAt || TryJump()))
+            bufferedJumpExpiresAt = null;
+
         UpdateInvulnerabilityVisual();
     }
 
@@ -278,12 +288,16 @@ public class Player : MonoBehaviour
 
     private void Jump(InputAction.CallbackContext context)
     {
-        if (animator == null || !animator.isInitialized) return;
+        bufferedJumpExpiresAt = TryJump() ? null : Time.timeAsDouble + jumpBufferDuration;
+    }
 
+    private bool TryJump()
+    {
+        if (animator == null || !animator.isInitialized) return false;
         int state = animator.GetCurrentAnimatorStateInfo(0).fullPathHash;
-        if (state == RunState || state == LaneChangeState)
-        {
-            animator.SetTrigger(JumpTrigger);
-        }
+        if (state != RunState && state != LaneChangeState) return false;
+
+        animator.SetTrigger(JumpTrigger);
+        return true;
     }
 }

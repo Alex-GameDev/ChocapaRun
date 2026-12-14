@@ -19,160 +19,160 @@ MonoBehaviour:
     m_OverrideEntries:
     - m_Name: Default
       m_Hash: 753088835
-      m_Sprite: {fileID: 0}
+      m_Sprite: {fileID: 4773880967829522221, guid: 99ecc76abd021854e81202acefd42a01, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: 4773880967829522221, guid: 99ecc76abd021854e81202acefd42a01, type: 3}
     - m_Name: cocarlos
       m_Hash: 119040649
-      m_Sprite: {fileID: 0}
+      m_Sprite: {fileID: 8007261220832038437, guid: 186151cef30814549a9ee8eedcf5db93, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: 8007261220832038437, guid: 186151cef30814549a9ee8eedcf5db93, type: 3}
     m_FromMain: 0
-    m_EntryOverrideCount: 0
+    m_EntryOverrideCount: 2
   - m_Name: Left_Arm
     m_Hash: 475873107
     m_CategoryList: []
     m_OverrideEntries:
     - m_Name: Default
       m_Hash: 753088835
-      m_Sprite: {fileID: 0}
+      m_Sprite: {fileID: 5959514261826474982, guid: 99ecc76abd021854e81202acefd42a01, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: 5959514261826474982, guid: 99ecc76abd021854e81202acefd42a01, type: 3}
     - m_Name: cocarlos
       m_Hash: 119040649
-      m_Sprite: {fileID: 0}
+      m_Sprite: {fileID: -8143688084991371561, guid: 186151cef30814549a9ee8eedcf5db93, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: -8143688084991371561, guid: 186151cef30814549a9ee8eedcf5db93, type: 3}
     m_FromMain: 0
-    m_EntryOverrideCount: 0
+    m_EntryOverrideCount: 2
   - m_Name: Left_Calf
     m_Hash: 689934962
     m_CategoryList: []
     m_OverrideEntries:
     - m_Name: Default
       m_Hash: 753088835
-      m_Sprite: {fileID: 0}
+      m_Sprite: {fileID: 4684913720171471354, guid: 99ecc76abd021854e81202acefd42a01, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: 4684913720171471354, guid: 99ecc76abd021854e81202acefd42a01, type: 3}
     - m_Name: cocarlos
       m_Hash: 119040649
-      m_Sprite: {fileID: 0}
+      m_Sprite: {fileID: 3476426246011187460, guid: 186151cef30814549a9ee8eedcf5db93, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: 3476426246011187460, guid: 186151cef30814549a9ee8eedcf5db93, type: 3}
     m_FromMain: 0
-    m_EntryOverrideCount: 0
+    m_EntryOverrideCount: 2
   - m_Name: Left_Leg
     m_Hash: 835961224
     m_CategoryList: []
     m_OverrideEntries:
     - m_Name: Default
       m_Hash: 753088835
-      m_Sprite: {fileID: 0}
+      m_Sprite: {fileID: -3593460233173000992, guid: 99ecc76abd021854e81202acefd42a01, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: -3593460233173000992, guid: 99ecc76abd021854e81202acefd42a01, type: 3}
     - m_Name: cocarlos
       m_Hash: 119040649
-      m_Sprite: {fileID: 0}
+      m_Sprite: {fileID: -5833426838798761262, guid: 186151cef30814549a9ee8eedcf5db93, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: -5833426838798761262, guid: 186151cef30814549a9ee8eedcf5db93, type: 3}
     m_FromMain: 0
-    m_EntryOverrideCount: 0
+    m_EntryOverrideCount: 2
   - m_Name: Head
     m_Hash: 130111906
     m_CategoryList: []
     m_OverrideEntries:
     - m_Name: Default
       m_Hash: 753088835
-      m_Sprite: {fileID: 0}
+      m_Sprite: {fileID: -6762990149993792577, guid: 99ecc76abd021854e81202acefd42a01, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: -6762990149993792577, guid: 99ecc76abd021854e81202acefd42a01, type: 3}
     - m_Name: cocarlos
       m_Hash: 119040649
-      m_Sprite: {fileID: 0}
+      m_Sprite: {fileID: -1419787962812530824, guid: 186151cef30814549a9ee8eedcf5db93, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: -1419787962812530824, guid: 186151cef30814549a9ee8eedcf5db93, type: 3}
     m_FromMain: 0
-    m_EntryOverrideCount: 0
+    m_EntryOverrideCount: 2
   - m_Name: Body
     m_Hash: 999990412
     m_CategoryList: []
     m_OverrideEntries:
     - m_Name: Default
       m_Hash: 753088835
-      m_Sprite: {fileID: 0}
+      m_Sprite: {fileID: -1666731674986414341, guid: 99ecc76abd021854e81202acefd42a01, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: -1666731674986414341, guid: 99ecc76abd021854e81202acefd42a01, type: 3}
     - m_Name: cocarlos
       m_Hash: 119040649
-      m_Sprite: {fileID: 0}
+      m_Sprite: {fileID: -8132744314438915140, guid: 186151cef30814549a9ee8eedcf5db93, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: -8132744314438915140, guid: 186151cef30814549a9ee8eedcf5db93, type: 3}
     m_FromMain: 0
-    m_EntryOverrideCount: 0
+    m_EntryOverrideCount: 2
   - m_Name: Right_Leg
     m_Hash: 845119444
     m_CategoryList: []
     m_OverrideEntries:
     - m_Name: Default
       m_Hash: 753088835
-      m_Sprite: {fileID: 0}
+      m_Sprite: {fileID: -5165067070048342289, guid: 99ecc76abd021854e81202acefd42a01, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: -5165067070048342289, guid: 99ecc76abd021854e81202acefd42a01, type: 3}
     - m_Name: cocarlos
       m_Hash: 119040649
-      m_Sprite: {fileID: 0}
+      m_Sprite: {fileID: 3482701591109491785, guid: 186151cef30814549a9ee8eedcf5db93, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: 3482701591109491785, guid: 186151cef30814549a9ee8eedcf5db93, type: 3}
     m_FromMain: 0
-    m_EntryOverrideCount: 0
+    m_EntryOverrideCount: 2
   - m_Name: Right_Calf
     m_Hash: 184615699
     m_CategoryList: []
     m_OverrideEntries:
     - m_Name: Default
       m_Hash: 753088835
-      m_Sprite: {fileID: 0}
+      m_Sprite: {fileID: -1686611986267839246, guid: 99ecc76abd021854e81202acefd42a01, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: -1686611986267839246, guid: 99ecc76abd021854e81202acefd42a01, type: 3}
     - m_Name: cocarlos
       m_Hash: 119040649
-      m_Sprite: {fileID: 0}
+      m_Sprite: {fileID: -6780403200617284531, guid: 186151cef30814549a9ee8eedcf5db93, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: -6780403200617284531, guid: 186151cef30814549a9ee8eedcf5db93, type: 3}
     m_FromMain: 0
-    m_EntryOverrideCount: 0
+    m_EntryOverrideCount: 2
   - m_Name: Right_Arm
     m_Hash: 533823759
     m_CategoryList: []
     m_OverrideEntries:
     - m_Name: Default
       m_Hash: 753088835
-      m_Sprite: {fileID: 0}
+      m_Sprite: {fileID: 7840766719133047461, guid: 99ecc76abd021854e81202acefd42a01, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: 7840766719133047461, guid: 99ecc76abd021854e81202acefd42a01, type: 3}
     - m_Name: cocarlos
       m_Hash: 119040649
-      m_Sprite: {fileID: 0}
+      m_Sprite: {fileID: -5063635759901488621, guid: 186151cef30814549a9ee8eedcf5db93, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: -5063635759901488621, guid: 186151cef30814549a9ee8eedcf5db93, type: 3}
     m_FromMain: 0
-    m_EntryOverrideCount: 0
+    m_EntryOverrideCount: 2
   - m_Name: Right_Forearm
     m_Hash: 1061406841
     m_CategoryList: []
     m_OverrideEntries:
     - m_Name: Default
       m_Hash: 753088835
-      m_Sprite: {fileID: 0}
+      m_Sprite: {fileID: 6975354397325365270, guid: 99ecc76abd021854e81202acefd42a01, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: 6975354397325365270, guid: 99ecc76abd021854e81202acefd42a01, type: 3}
     - m_Name: cocarlos
       m_Hash: 119040649
-      m_Sprite: {fileID: 0}
+      m_Sprite: {fileID: -1597498560837018845, guid: 186151cef30814549a9ee8eedcf5db93, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: -1597498560837018845, guid: 186151cef30814549a9ee8eedcf5db93, type: 3}
     m_FromMain: 0
-    m_EntryOverrideCount: 0
-  m_PrimaryLibraryGUID: 
-  m_ModificationHash: 639326240036544816
+    m_EntryOverrideCount: 2
+  m_PrimaryLibraryGUID: 99ecc76abd021854e81202acefd42a01
+  m_ModificationHash: 639328717007019646
   m_Version: 1
