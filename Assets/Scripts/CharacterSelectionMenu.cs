@@ -23,7 +23,7 @@ public class CharacterSelectionMenu : MonoBehaviour
 
     internal Button BeginButton => beginButton;
     internal Button BackButton => backButton;
-    internal string SelectedSkinLabel => selectedSlot != null ? selectedSlot.SkinLabel : null;
+    internal CharacterSlot SelectedSlot => selectedSlot;
 
     private void Awake()
     {
@@ -84,7 +84,7 @@ public class CharacterSelectionMenu : MonoBehaviour
     {
         Select(slot);
         selectionAudio.Stop();
-        selectionAudio.clip = slot.SelectionClip;
+        selectionAudio.clip = slot.PickSelectionClip();
         if (selectionAudio.clip != null) selectionAudio.Play();
     }
 

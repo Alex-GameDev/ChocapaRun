@@ -32,6 +32,7 @@ public class Game : MonoBehaviour
     private CanvasGroup activeMenu;
     private float previousTimeScale;
     private AsyncOperation sceneLoad;
+    private AudioSource defeatAudio;
 
     public int Score { get; private set; }
     internal double DistanceTraveled { get; private set; }
@@ -46,6 +47,10 @@ public class Game : MonoBehaviour
 
     private void Awake()
     {
+        defeatAudio = gameObject.AddComponent<AudioSource>();
+        defeatAudio.playOnAwake = false;
+        defeatAudio.spatialBlend = 0f;
+
         pauseAction = new InputAction("Pause", InputActionType.Button);
         pauseAction.AddBinding("<Keyboard>/escape");
         pauseAction.AddBinding("<Gamepad>/start");
@@ -114,6 +119,10 @@ public class Game : MonoBehaviour
             resultScoreLabel.text = rankProgressBar.FormatScore(rank, points);
             resultDistanceLabel.text = HealthBar.FormatDistance((long)DistanceTraveled);
             ShowMenu(gameOverMenu, restartButton);
+
+            AudioClip[] clips = Array.FindAll(Player.RunDefeatClips, clip => clip != null);
+            if (clips.Length > 0)
+                defeatAudio.PlayOneShot(clips[UnityEngine.Random.Range(0, clips.Length)]);
         }
     }
 

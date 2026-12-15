@@ -8,12 +8,19 @@ public class Player : MonoBehaviour
 {
     internal const int MaxHealth = 3;
 
-    internal static string RunSkinLabel { private get; set; }
+    private static string runSkinLabel;
+    internal static AudioClip[] RunDefeatClips { get; private set; } = Array.Empty<AudioClip>();
+
+    internal static void SetRunCharacter(string skinLabel, AudioClip[] defeatClips)
+    {
+        runSkinLabel = skinLabel;
+        RunDefeatClips = defeatClips;
+    }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void ResetRunSkinLabel()
+    private static void ResetRunCharacter()
     {
-        RunSkinLabel = null;
+        SetRunCharacter(null, Array.Empty<AudioClip>());
     }
 
     private static readonly int RunState = Animator.StringToHash("Base Layer.Run");
@@ -65,7 +72,7 @@ public class Player : MonoBehaviour
     private double? bufferedJumpExpiresAt;
     private float? slideLandingOffset;
 
-    private static string SkinLabel => RunSkinLabel ?? PlayerAppearance.DefaultSkinLabel;
+    private static string SkinLabel => runSkinLabel ?? PlayerAppearance.DefaultSkinLabel;
 
     void Awake()
     {

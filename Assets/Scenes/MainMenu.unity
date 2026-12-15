@@ -291,9 +291,33 @@ PrefabInstance:
       value: durioel
       objectReference: {fileID: 0}
     - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
-      propertyPath: selectionClip
-      value: 
-      objectReference: {fileID: 8300000, guid: b3b7940b8396ba04a974f0317c64164a, type: 3}
+      propertyPath: defeatClips.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
+      propertyPath: defeatClips.Array.data[0]
+      value:
+      objectReference: {fileID: 8300000, guid: 8e95f18724833c94ab589ee8eb18e51a, type: 3}
+    - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
+      propertyPath: defeatClips.Array.data[1]
+      value:
+      objectReference: {fileID: 8300000, guid: 4eb06f20fe430ef49a3ae987560a8479, type: 3}
+    - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
+      propertyPath: selectionClips.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
+      propertyPath: selectionClips.Array.data[0]
+      value:
+      objectReference: {fileID: 8300000, guid: 9161f01e8d34cca4382812fe58039841, type: 3}
+    - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
+      propertyPath: selectionClips.Array.data[1]
+      value:
+      objectReference: {fileID: 8300000, guid: a9cc8aeb737d04843b70abbc4aca3a99, type: 3}
+    - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
+      propertyPath: selectionClips.Array.data[2]
+      value:
+      objectReference: {fileID: 8300000, guid: 8886853bd18f32f42a61986f8b83797e, type: 3}
     - target: {fileID: 7470974693124860834, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
       propertyPath: m_Text
       value: Durioel
@@ -412,8 +436,12 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
-      propertyPath: selectionClip
-      value: 
+      propertyPath: selectionClips.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
+      propertyPath: selectionClips.Array.data[0]
+      value:
       objectReference: {fileID: 8300000, guid: b3b7940b8396ba04a974f0317c64164a, type: 3}
     - target: {fileID: 7470974693124860834, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
       propertyPath: m_Text
@@ -533,8 +561,12 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
-      propertyPath: selectionClip
-      value: 
+      propertyPath: selectionClips.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
+      propertyPath: selectionClips.Array.data[0]
+      value:
       objectReference: {fileID: 8300000, guid: b3b7940b8396ba04a974f0317c64164a, type: 3}
     - target: {fileID: 7470974693124860834, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
       propertyPath: m_Text
@@ -1859,8 +1891,12 @@ PrefabInstance:
       value: cocarlos
       objectReference: {fileID: 0}
     - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
-      propertyPath: selectionClip
-      value: 
+      propertyPath: selectionClips.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
+      propertyPath: selectionClips.Array.data[0]
+      value:
       objectReference: {fileID: 8300000, guid: b3b7940b8396ba04a974f0317c64164a, type: 3}
     - target: {fileID: 7470974693124860834, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
       propertyPath: m_Text
@@ -2628,8 +2664,12 @@ PrefabInstance:
       value: maracason
       objectReference: {fileID: 0}
     - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
-      propertyPath: selectionClip
-      value: 
+      propertyPath: selectionClips.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
+      propertyPath: selectionClips.Array.data[0]
+      value:
       objectReference: {fileID: 8300000, guid: b3b7940b8396ba04a974f0317c64164a, type: 3}
     - target: {fileID: 7470974693124860834, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
       propertyPath: m_Text
@@ -3001,8 +3041,12 @@ PrefabInstance:
       value: mangalex
       objectReference: {fileID: 0}
     - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
-      propertyPath: selectionClip
-      value: 
+      propertyPath: selectionClips.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
+      propertyPath: selectionClips.Array.data[0]
+      value:
       objectReference: {fileID: 8300000, guid: b3b7940b8396ba04a974f0317c64164a, type: 3}
     - target: {fileID: 7470974693124860834, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
       propertyPath: m_Text
@@ -3573,8 +3617,20 @@ PrefabInstance:
       value: danipuccino
       objectReference: {fileID: 0}
     - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
-      propertyPath: selectionClip
-      value: 
+      propertyPath: defeatClips.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
+      propertyPath: defeatClips.Array.data[0]
+      value:
+      objectReference: {fileID: 8300000, guid: b0f8558e98b81534387f794659386901, type: 3}
+    - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
+      propertyPath: selectionClips.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
+      propertyPath: selectionClips.Array.data[0]
+      value:
       objectReference: {fileID: 8300000, guid: b3b7940b8396ba04a974f0317c64164a, type: 3}
     - target: {fileID: 7470974693124860834, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
       propertyPath: m_Text
@@ -3852,8 +3908,12 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
-      propertyPath: selectionClip
-      value: 
+      propertyPath: selectionClips.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
+      propertyPath: selectionClips.Array.data[0]
+      value:
       objectReference: {fileID: 8300000, guid: b3b7940b8396ba04a974f0317c64164a, type: 3}
     - target: {fileID: 7470974693124860834, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
       propertyPath: m_Text

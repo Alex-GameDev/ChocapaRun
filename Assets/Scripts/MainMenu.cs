@@ -32,10 +32,10 @@ public class MainMenu : MonoBehaviour
 
     private void BeginRun()
     {
-        string skinLabel = characterSelection.SelectedSkinLabel;
-        if (skinLabel == null || !curtain.TryLoadScene(gameScene)) return;
+        CharacterSlot slot = characterSelection.SelectedSlot;
+        if (slot == null || !curtain.TryLoadScene(gameScene)) return;
 
-        Player.RunSkinLabel = skinLabel;
+        Player.SetRunCharacter(slot.SkinLabel, slot.DefeatClips);
         characterSelection.LockInput();
     }
 
