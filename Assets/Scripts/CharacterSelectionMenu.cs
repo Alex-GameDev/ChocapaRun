@@ -47,7 +47,9 @@ public class CharacterSelectionMenu : MonoBehaviour
             var region = new Rect(
                 (float)column / Columns, (float)(Rows - row - 1) / Rows, 1f / Columns, 1f / Rows);
             CharacterSlot slot = slots[i];
-            Animator model = CreatePreview(slot.SkinLabel, column, row);
+            Character character = slot.Character;
+            string skinLabel = character != null ? character.SkinLabel : PlayerAppearance.DefaultSkinLabel;
+            Animator model = CreatePreview(skinLabel, column, row);
             slot.Initialize(model, atlas, region, () => FocusColumn(column));
             slot.Button.onClick.AddListener(() => ConfirmSelection(slot));
             SetNavigation(slot.Button,
@@ -84,7 +86,8 @@ public class CharacterSelectionMenu : MonoBehaviour
     {
         Select(slot);
         selectionAudio.Stop();
-        selectionAudio.clip = slot.PickSelectionClip();
+        Character character = slot.Character;
+        selectionAudio.clip = character != null ? character.PickSelectionClip() : null;
         if (selectionAudio.clip != null) selectionAudio.Play();
     }
 

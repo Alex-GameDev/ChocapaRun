@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00380bc398d447839f54b82f524d40db, type: 3}
+  m_Name: Durioel
+  m_EditorClassIdentifier: Assembly-CSharp::Character
+  skinLabel: durioel
+  selectionClips:
+  - {fileID: 8300000, guid: 9161f01e8d34cca4382812fe58039841, type: 3}
+  - {fileID: 8300000, guid: a9cc8aeb737d04843b70abbc4aca3a99, type: 3}
+  - {fileID: 8300000, guid: 8886853bd18f32f42a61986f8b83797e, type: 3}
+  defeatClips:
+  - {fileID: 8300000, guid: 8e95f18724833c94ab589ee8eb18e51a, type: 3}
+  - {fileID: 8300000, guid: 4eb06f20fe430ef49a3ae987560a8479, type: 3}

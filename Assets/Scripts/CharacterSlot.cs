@@ -8,9 +8,7 @@ public class CharacterSlot : MonoBehaviour, ISelectHandler, IDeselectHandler, IP
 {
     private static readonly Color FocusBorderColor = new(.55f, .76f, 1f);
 
-    [SerializeField] private string skinLabel = PlayerAppearance.DefaultSkinLabel;
-    [SerializeField] private AudioClip[] selectionClips = Array.Empty<AudioClip>();
-    [SerializeField] private AudioClip[] defeatClips = Array.Empty<AudioClip>();
+    [SerializeField] private Character character;
     [SerializeField] private RawImage preview;
     [SerializeField] private Image selectionBorder;
 
@@ -20,15 +18,8 @@ public class CharacterSlot : MonoBehaviour, ISelectHandler, IDeselectHandler, IP
     private bool focused;
     private bool selected;
 
-    internal string SkinLabel => string.IsNullOrEmpty(skinLabel) ? PlayerAppearance.DefaultSkinLabel : skinLabel;
-    internal AudioClip[] DefeatClips => defeatClips;
+    internal Character Character => character;
     internal Button Button => GetComponent<Button>();
-
-    internal AudioClip PickSelectionClip()
-    {
-        AudioClip[] clips = Array.FindAll(selectionClips, clip => clip != null);
-        return clips.Length == 0 ? null : clips[UnityEngine.Random.Range(0, clips.Length)];
-    }
 
     internal void Initialize(Animator model, RenderTexture atlas, Rect region, Action onFocused)
     {

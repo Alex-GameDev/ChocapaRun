@@ -35,7 +35,7 @@ public class MainMenu : MonoBehaviour
         CharacterSlot slot = characterSelection.SelectedSlot;
         if (slot == null || !curtain.TryLoadScene(gameScene)) return;
 
-        Player.SetRunCharacter(slot.SkinLabel, slot.DefeatClips);
+        Player.RunCharacter = slot.Character;
         characterSelection.LockInput();
     }
 

@@ -287,37 +287,9 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
-      propertyPath: skinLabel
-      value: durioel
-      objectReference: {fileID: 0}
-    - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
-      propertyPath: defeatClips.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
-      propertyPath: defeatClips.Array.data[0]
+      propertyPath: character
       value:
-      objectReference: {fileID: 8300000, guid: 8e95f18724833c94ab589ee8eb18e51a, type: 3}
-    - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
-      propertyPath: defeatClips.Array.data[1]
-      value:
-      objectReference: {fileID: 8300000, guid: 4eb06f20fe430ef49a3ae987560a8479, type: 3}
-    - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
-      propertyPath: selectionClips.Array.size
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
-      propertyPath: selectionClips.Array.data[0]
-      value:
-      objectReference: {fileID: 8300000, guid: 9161f01e8d34cca4382812fe58039841, type: 3}
-    - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
-      propertyPath: selectionClips.Array.data[1]
-      value:
-      objectReference: {fileID: 8300000, guid: a9cc8aeb737d04843b70abbc4aca3a99, type: 3}
-    - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
-      propertyPath: selectionClips.Array.data[2]
-      value:
-      objectReference: {fileID: 8300000, guid: 8886853bd18f32f42a61986f8b83797e, type: 3}
+      objectReference: {fileID: 11400000, guid: 1819f90f740c41ffa32c226432137fde, type: 2}
     - target: {fileID: 7470974693124860834, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
       propertyPath: m_Text
       value: Durioel
@@ -436,13 +408,9 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
-      propertyPath: selectionClips.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
-      propertyPath: selectionClips.Array.data[0]
+      propertyPath: character
       value:
-      objectReference: {fileID: 8300000, guid: b3b7940b8396ba04a974f0317c64164a, type: 3}
+      objectReference: {fileID: 11400000, guid: 0956579afc6a49e7a4ff939bff02a315, type: 2}
     - target: {fileID: 7470974693124860834, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
       propertyPath: m_Text
       value: Personaje 8
@@ -561,13 +529,9 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
-      propertyPath: selectionClips.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
-      propertyPath: selectionClips.Array.data[0]
+      propertyPath: character
       value:
-      objectReference: {fileID: 8300000, guid: b3b7940b8396ba04a974f0317c64164a, type: 3}
+      objectReference: {fileID: 11400000, guid: 9da0d32b4bdb480688ddc7b106ec808d, type: 2}
     - target: {fileID: 7470974693124860834, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
       propertyPath: m_Text
       value: Personaje 7
@@ -1887,17 +1851,9 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
-      propertyPath: skinLabel
-      value: cocarlos
-      objectReference: {fileID: 0}
-    - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
-      propertyPath: selectionClips.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
-      propertyPath: selectionClips.Array.data[0]
+      propertyPath: character
       value:
-      objectReference: {fileID: 8300000, guid: b3b7940b8396ba04a974f0317c64164a, type: 3}
+      objectReference: {fileID: 11400000, guid: b4d7f1d3f7534349968057a1a75c6f88, type: 2}
     - target: {fileID: 7470974693124860834, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
       propertyPath: m_Text
       value: Cocarlos
@@ -2660,17 +2616,9 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
-      propertyPath: skinLabel
-      value: maracason
-      objectReference: {fileID: 0}
-    - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
-      propertyPath: selectionClips.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
-      propertyPath: selectionClips.Array.data[0]
+      propertyPath: character
       value:
-      objectReference: {fileID: 8300000, guid: b3b7940b8396ba04a974f0317c64164a, type: 3}
+      objectReference: {fileID: 11400000, guid: daf8893f906f43da997f027f73313165, type: 2}
     - target: {fileID: 7470974693124860834, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
       propertyPath: m_Text
       value: Maracasón
@@ -3037,17 +2985,9 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
-      propertyPath: skinLabel
-      value: mangalex
-      objectReference: {fileID: 0}
-    - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
-      propertyPath: selectionClips.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
-      propertyPath: selectionClips.Array.data[0]
+      propertyPath: character
       value:
-      objectReference: {fileID: 8300000, guid: b3b7940b8396ba04a974f0317c64164a, type: 3}
+      objectReference: {fileID: 11400000, guid: 1de761d24fb64321955afd6d0f373d68, type: 2}
     - target: {fileID: 7470974693124860834, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
       propertyPath: m_Text
       value: Mangalex
@@ -3613,25 +3553,9 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
-      propertyPath: skinLabel
-      value: danipuccino
-      objectReference: {fileID: 0}
-    - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
-      propertyPath: defeatClips.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
-      propertyPath: defeatClips.Array.data[0]
+      propertyPath: character
       value:
-      objectReference: {fileID: 8300000, guid: b0f8558e98b81534387f794659386901, type: 3}
-    - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
-      propertyPath: selectionClips.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
-      propertyPath: selectionClips.Array.data[0]
-      value:
-      objectReference: {fileID: 8300000, guid: b3b7940b8396ba04a974f0317c64164a, type: 3}
+      objectReference: {fileID: 11400000, guid: 67268f8f65064073a927abf27e69cae9, type: 2}
     - target: {fileID: 7470974693124860834, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
       propertyPath: m_Text
       value: Danipuccino
@@ -3908,13 +3832,9 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
-      propertyPath: selectionClips.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
-      propertyPath: selectionClips.Array.data[0]
+      propertyPath: character
       value:
-      objectReference: {fileID: 8300000, guid: b3b7940b8396ba04a974f0317c64164a, type: 3}
+      objectReference: {fileID: 11400000, guid: 752468eaa1c54fd1aff4007ce6032202, type: 2}
     - target: {fileID: 7470974693124860834, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
       propertyPath: m_Text
       value: Personaje 6

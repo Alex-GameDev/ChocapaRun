@@ -120,9 +120,9 @@ public class Game : MonoBehaviour
             resultDistanceLabel.text = HealthBar.FormatDistance((long)DistanceTraveled);
             ShowMenu(gameOverMenu, restartButton);
 
-            AudioClip[] clips = Array.FindAll(Player.RunDefeatClips, clip => clip != null);
-            if (clips.Length > 0)
-                defeatAudio.PlayOneShot(clips[UnityEngine.Random.Range(0, clips.Length)]);
+            Character character = Player.RunCharacter;
+            AudioClip clip = character != null ? character.PickDefeatClip() : null;
+            if (clip != null) defeatAudio.PlayOneShot(clip);
         }
     }
 
