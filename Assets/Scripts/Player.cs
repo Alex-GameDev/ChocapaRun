@@ -57,6 +57,7 @@ public class Player : MonoBehaviour
     internal Sprite HeadIcon => spriteLibrary.GetSprite("Head", SkinLabel)
         ?? spriteLibrary.GetSprite("Head", PlayerAppearance.DefaultSkinLabel);
     internal event Action<int> HealthChanged;
+    internal event Action<int> Damaged;
     internal event Action CoinCollected;
 
     private Vector2? targetPos;
@@ -170,6 +171,7 @@ public class Player : MonoBehaviour
         }
 
         HealthChanged?.Invoke(CurrentHealth);
+        Damaged?.Invoke(CurrentHealth);
     }
 
     private void Collect(RunElementKind kind)

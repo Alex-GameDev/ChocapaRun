@@ -1642,6 +1642,12 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 8e74762973c2163438fd717ace21745a, type: 3}
   - {fileID: 8300000, guid: 5920073f0990c8f45a449d92696e33f0, type: 3}
   - {fileID: 8300000, guid: 5ba9d49e148d7a7419ddc6f53ac091f8, type: 3}
+  hitClips:
+  - {fileID: 8300000, guid: 2133f274dd7d3354aae60dd7c1cb4508, type: 3}
+  - {fileID: 8300000, guid: 39153473c14456445ad16069000ac3ba, type: 3}
+  - {fileID: 8300000, guid: aaf5f9e12904699419e76fcc84bec914, type: 3}
+  - {fileID: 8300000, guid: 48fe5354aa052574da6365347911b765, type: 3}
+  hitFreezeDuration: 0.08
 --- !u!82 &610890340
 AudioSource:
   m_ObjectHideFlags: 0

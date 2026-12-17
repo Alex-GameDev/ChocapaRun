@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -28,15 +29,20 @@ public class Game : MonoBehaviour
     [SerializeField] private AudioSource soundtrackSource;
     [SerializeField] private AudioClip[] soundtrack = Array.Empty<AudioClip>();
 
+    [Header("Damage Feedback")]
+    [SerializeField] private AudioClip[] hitClips = Array.Empty<AudioClip>();
+    [SerializeField, Min(0f)] private float hitFreezeDuration = 0.08f;
+
     private InputAction pauseAction;
     private CanvasGroup activeMenu;
     private float previousTimeScale;
     private AsyncOperation sceneLoad;
-    private AudioSource defeatAudio;
+    private AudioSource effectsAudio;
+    private Coroutine hitFreeze;
 
     public int Score { get; private set; }
     internal double DistanceTraveled { get; private set; }
-    internal bool IsRunSuspended => activeMenu is not null;
+    internal bool IsRunSuspended => activeMenu is not null || hitFreeze != null;
 
     internal (ScoreRank Rank, int Points) GetRankProgress()
     {
@@ -47,16 +53,16 @@ public class Game : MonoBehaviour
 
     private void Awake()
     {
-        defeatAudio = gameObject.AddComponent<AudioSource>();
-        defeatAudio.playOnAwake = false;
-        defeatAudio.spatialBlend = 0f;
+        effectsAudio = gameObject.AddComponent<AudioSource>();
+        effectsAudio.playOnAwake = false;
+        effectsAudio.spatialBlend = 0f;
 
         pauseAction = new InputAction("Pause", InputActionType.Button);
         pauseAction.AddBinding("<Keyboard>/escape");
         pauseAction.AddBinding("<Gamepad>/start");
         pauseAction.performed += OnPausePressed;
 
-        player.HealthChanged += OnHealthChanged;
+        player.Damaged += OnPlayerDamaged;
         player.CoinCollected += OnCoinCollected;
         restartButton.onClick.AddListener(Restart);
         mainMenuButton.onClick.AddListener(ReturnToMainMenu);
@@ -67,7 +73,14 @@ public class Game : MonoBehaviour
     }
 
     private void OnEnable() => pauseAction.Enable();
-    private void OnDisable() => pauseAction.Disable();
+    private void OnDisable()
+    {
+        pauseAction.Disable();
+        if (hitFreeze == null) return;
+
+        StopCoroutine(hitFreeze);
+        EndHitFreeze();
+    }
 
     private void Start()
     {
@@ -110,20 +123,50 @@ public class Game : MonoBehaviour
         soundtrackSource?.UnPause();
     }
 
-    private void OnHealthChanged(int health)
+    private void OnPlayerDamaged(int health)
     {
-        if (health == 0 && !IsRunSuspended)
-        {
-            var (rank, points) = GetRankProgress();
-            rankProgressBar.SetRankBadge(rank, resultRankBadge);
-            resultScoreLabel.text = rankProgressBar.FormatScore(rank, points);
-            resultDistanceLabel.text = HealthBar.FormatDistance((long)DistanceTraveled);
-            ShowMenu(gameOverMenu, restartButton);
+        if (!isActiveAndEnabled || IsRunSuspended) return;
 
-            Character character = Player.RunCharacter;
-            AudioClip clip = character != null ? character.PickDefeatClip() : null;
-            if (clip != null) defeatAudio.PlayOneShot(clip);
-        }
+        AudioClip[] clips = Array.FindAll(hitClips, clip => clip != null);
+        if (clips.Length > 0)
+            effectsAudio.PlayOneShot(clips[UnityEngine.Random.Range(0, clips.Length)]);
+
+        if (hitFreezeDuration > 0f)
+            hitFreeze = StartCoroutine(FreezeAfterHit(health == 0));
+        else if (health == 0)
+            ShowDefeat();
+    }
+
+    private IEnumerator FreezeAfterHit(bool fatalHit)
+    {
+        previousTimeScale = Time.timeScale;
+        Time.timeScale = 0f;
+        player.SetGameplayPaused(true);
+
+        yield return new WaitForSecondsRealtime(hitFreezeDuration);
+
+        EndHitFreeze();
+        if (fatalHit) ShowDefeat();
+    }
+
+    private void EndHitFreeze()
+    {
+        hitFreeze = null;
+        Time.timeScale = previousTimeScale;
+        if (player != null && player.CurrentHealth > 0) player.SetGameplayPaused(false);
+    }
+
+    private void ShowDefeat()
+    {
+        var (rank, points) = GetRankProgress();
+        rankProgressBar.SetRankBadge(rank, resultRankBadge);
+        resultScoreLabel.text = rankProgressBar.FormatScore(rank, points);
+        resultDistanceLabel.text = HealthBar.FormatDistance((long)DistanceTraveled);
+        ShowMenu(gameOverMenu, restartButton);
+
+        Character character = Player.RunCharacter;
+        AudioClip clip = character != null ? character.PickDefeatClip() : null;
+        if (clip != null) effectsAudio.PlayOneShot(clip);
     }
 
     private void ShowMenu(CanvasGroup menu, Button firstButton)
@@ -146,7 +189,7 @@ public class Game : MonoBehaviour
 
     private void LoadScene(string sceneName)
     {
-        if (!IsRunSuspended || sceneLoad != null) return;
+        if (activeMenu == null || sceneLoad != null) return;
 
         sceneLoad = SceneManager.LoadSceneAsync(sceneName);
         soundtrackSource?.Stop();
@@ -157,11 +200,11 @@ public class Game : MonoBehaviour
     {
         if (player != null)
         {
-            player.HealthChanged -= OnHealthChanged;
+            player.Damaged -= OnPlayerDamaged;
             player.CoinCollected -= OnCoinCollected;
         }
         pauseAction.Dispose();
-        if (IsRunSuspended) Time.timeScale = previousTimeScale;
+        if (activeMenu is not null) Time.timeScale = previousTimeScale;
     }
 }
 
