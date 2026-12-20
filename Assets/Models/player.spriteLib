@@ -47,8 +47,18 @@ MonoBehaviour:
       m_Sprite: {fileID: 6541958196353535296, guid: f7b414007af23b347862ac85535906b9, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: 6541958196353535296, guid: f7b414007af23b347862ac85535906b9, type: 3}
+    - m_Name: maxereza
+      m_Hash: 367131565
+      m_Sprite: {fileID: 4256642603983496101, guid: e1e567f379ba80844b9fd3eb40ddb4cc, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 4256642603983496101, guid: e1e567f379ba80844b9fd3eb40ddb4cc, type: 3}
+    - m_Name: perikel
+      m_Hash: 873270474
+      m_Sprite: {fileID: 6585699598773566127, guid: b41d8c10a83ddc747ae11702af7799ef, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 6585699598773566127, guid: b41d8c10a83ddc747ae11702af7799ef, type: 3}
     m_FromMain: 0
-    m_EntryOverrideCount: 6
+    m_EntryOverrideCount: 8
   - m_Name: Left_Arm
     m_Hash: 475873107
     m_CategoryList: []
@@ -83,8 +93,18 @@ MonoBehaviour:
       m_Sprite: {fileID: -5695080021492287138, guid: f7b414007af23b347862ac85535906b9, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: -5695080021492287138, guid: f7b414007af23b347862ac85535906b9, type: 3}
+    - m_Name: maxereza
+      m_Hash: 367131565
+      m_Sprite: {fileID: -8728691270039242057, guid: e1e567f379ba80844b9fd3eb40ddb4cc, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -8728691270039242057, guid: e1e567f379ba80844b9fd3eb40ddb4cc, type: 3}
+    - m_Name: perikel
+      m_Hash: 873270474
+      m_Sprite: {fileID: -482077437390067106, guid: b41d8c10a83ddc747ae11702af7799ef, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -482077437390067106, guid: b41d8c10a83ddc747ae11702af7799ef, type: 3}
     m_FromMain: 0
-    m_EntryOverrideCount: 6
+    m_EntryOverrideCount: 8
   - m_Name: Left_Calf
     m_Hash: 689934962
     m_CategoryList: []
@@ -119,8 +139,18 @@ MonoBehaviour:
       m_Sprite: {fileID: -6858412533036534537, guid: f7b414007af23b347862ac85535906b9, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: -6858412533036534537, guid: f7b414007af23b347862ac85535906b9, type: 3}
+    - m_Name: maxereza
+      m_Hash: 367131565
+      m_Sprite: {fileID: -2340452017899401424, guid: e1e567f379ba80844b9fd3eb40ddb4cc, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -2340452017899401424, guid: e1e567f379ba80844b9fd3eb40ddb4cc, type: 3}
+    - m_Name: perikel
+      m_Hash: 873270474
+      m_Sprite: {fileID: 5758668619061665875, guid: b41d8c10a83ddc747ae11702af7799ef, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 5758668619061665875, guid: b41d8c10a83ddc747ae11702af7799ef, type: 3}
     m_FromMain: 0
-    m_EntryOverrideCount: 6
+    m_EntryOverrideCount: 8
   - m_Name: Left_Leg
     m_Hash: 835961224
     m_CategoryList: []
@@ -155,8 +185,18 @@ MonoBehaviour:
       m_Sprite: {fileID: -8772213037842682543, guid: f7b414007af23b347862ac85535906b9, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: -8772213037842682543, guid: f7b414007af23b347862ac85535906b9, type: 3}
+    - m_Name: maxereza
+      m_Hash: 367131565
+      m_Sprite: {fileID: 7730166949946346915, guid: e1e567f379ba80844b9fd3eb40ddb4cc, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 7730166949946346915, guid: e1e567f379ba80844b9fd3eb40ddb4cc, type: 3}
+    - m_Name: perikel
+      m_Hash: 873270474
+      m_Sprite: {fileID: -3613515161170350815, guid: b41d8c10a83ddc747ae11702af7799ef, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -3613515161170350815, guid: b41d8c10a83ddc747ae11702af7799ef, type: 3}
     m_FromMain: 0
-    m_EntryOverrideCount: 6
+    m_EntryOverrideCount: 8
   - m_Name: Head
     m_Hash: 130111906
     m_CategoryList: []
@@ -191,8 +231,18 @@ MonoBehaviour:
       m_Sprite: {fileID: 842101561682962502, guid: f7b414007af23b347862ac85535906b9, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: 842101561682962502, guid: f7b414007af23b347862ac85535906b9, type: 3}
+    - m_Name: maxereza
+      m_Hash: 367131565
+      m_Sprite: {fileID: 4361091953946913955, guid: e1e567f379ba80844b9fd3eb40ddb4cc, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 4361091953946913955, guid: e1e567f379ba80844b9fd3eb40ddb4cc, type: 3}
+    - m_Name: perikel
+      m_Hash: 873270474
+      m_Sprite: {fileID: -3157524836138894929, guid: b41d8c10a83ddc747ae11702af7799ef, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -3157524836138894929, guid: b41d8c10a83ddc747ae11702af7799ef, type: 3}
     m_FromMain: 0
-    m_EntryOverrideCount: 6
+    m_EntryOverrideCount: 8
   - m_Name: Body
     m_Hash: 999990412
     m_CategoryList: []
@@ -227,8 +277,18 @@ MonoBehaviour:
       m_Sprite: {fileID: 5455595139407152380, guid: f7b414007af23b347862ac85535906b9, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: 5455595139407152380, guid: f7b414007af23b347862ac85535906b9, type: 3}
+    - m_Name: maxereza
+      m_Hash: 367131565
+      m_Sprite: {fileID: -1405644042070167585, guid: e1e567f379ba80844b9fd3eb40ddb4cc, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -1405644042070167585, guid: e1e567f379ba80844b9fd3eb40ddb4cc, type: 3}
+    - m_Name: perikel
+      m_Hash: 873270474
+      m_Sprite: {fileID: 2249698621900656069, guid: b41d8c10a83ddc747ae11702af7799ef, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 2249698621900656069, guid: b41d8c10a83ddc747ae11702af7799ef, type: 3}
     m_FromMain: 0
-    m_EntryOverrideCount: 6
+    m_EntryOverrideCount: 8
   - m_Name: Right_Leg
     m_Hash: 845119444
     m_CategoryList: []
@@ -263,8 +323,18 @@ MonoBehaviour:
       m_Sprite: {fileID: 8843952814859877918, guid: f7b414007af23b347862ac85535906b9, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: 8843952814859877918, guid: f7b414007af23b347862ac85535906b9, type: 3}
+    - m_Name: maxereza
+      m_Hash: 367131565
+      m_Sprite: {fileID: 1475385260799532065, guid: e1e567f379ba80844b9fd3eb40ddb4cc, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 1475385260799532065, guid: e1e567f379ba80844b9fd3eb40ddb4cc, type: 3}
+    - m_Name: perikel
+      m_Hash: 873270474
+      m_Sprite: {fileID: -23967244836179804, guid: b41d8c10a83ddc747ae11702af7799ef, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -23967244836179804, guid: b41d8c10a83ddc747ae11702af7799ef, type: 3}
     m_FromMain: 0
-    m_EntryOverrideCount: 6
+    m_EntryOverrideCount: 8
   - m_Name: Right_Calf
     m_Hash: 184615699
     m_CategoryList: []
@@ -299,8 +369,18 @@ MonoBehaviour:
       m_Sprite: {fileID: -9154831049328667013, guid: f7b414007af23b347862ac85535906b9, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: -9154831049328667013, guid: f7b414007af23b347862ac85535906b9, type: 3}
+    - m_Name: maxereza
+      m_Hash: 367131565
+      m_Sprite: {fileID: -3247608313017298087, guid: e1e567f379ba80844b9fd3eb40ddb4cc, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -3247608313017298087, guid: e1e567f379ba80844b9fd3eb40ddb4cc, type: 3}
+    - m_Name: perikel
+      m_Hash: 873270474
+      m_Sprite: {fileID: 5792646950859716905, guid: b41d8c10a83ddc747ae11702af7799ef, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 5792646950859716905, guid: b41d8c10a83ddc747ae11702af7799ef, type: 3}
     m_FromMain: 0
-    m_EntryOverrideCount: 6
+    m_EntryOverrideCount: 8
   - m_Name: Right_Arm
     m_Hash: 533823759
     m_CategoryList: []
@@ -335,8 +415,18 @@ MonoBehaviour:
       m_Sprite: {fileID: 6395606978989381506, guid: f7b414007af23b347862ac85535906b9, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: 6395606978989381506, guid: f7b414007af23b347862ac85535906b9, type: 3}
+    - m_Name: maxereza
+      m_Hash: 367131565
+      m_Sprite: {fileID: -8846595087862583299, guid: e1e567f379ba80844b9fd3eb40ddb4cc, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -8846595087862583299, guid: e1e567f379ba80844b9fd3eb40ddb4cc, type: 3}
+    - m_Name: perikel
+      m_Hash: 873270474
+      m_Sprite: {fileID: -3280105904746024158, guid: b41d8c10a83ddc747ae11702af7799ef, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -3280105904746024158, guid: b41d8c10a83ddc747ae11702af7799ef, type: 3}
     m_FromMain: 0
-    m_EntryOverrideCount: 6
+    m_EntryOverrideCount: 8
   - m_Name: Right_Forearm
     m_Hash: 1061406841
     m_CategoryList: []
@@ -371,8 +461,18 @@ MonoBehaviour:
       m_Sprite: {fileID: 4122943517162510705, guid: f7b414007af23b347862ac85535906b9, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: 4122943517162510705, guid: f7b414007af23b347862ac85535906b9, type: 3}
+    - m_Name: maxereza
+      m_Hash: 367131565
+      m_Sprite: {fileID: 8233370366473009818, guid: e1e567f379ba80844b9fd3eb40ddb4cc, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 8233370366473009818, guid: e1e567f379ba80844b9fd3eb40ddb4cc, type: 3}
+    - m_Name: perikel
+      m_Hash: 873270474
+      m_Sprite: {fileID: -2983349556476565883, guid: b41d8c10a83ddc747ae11702af7799ef, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -2983349556476565883, guid: b41d8c10a83ddc747ae11702af7799ef, type: 3}
     m_FromMain: 0
-    m_EntryOverrideCount: 6
+    m_EntryOverrideCount: 8
   m_PrimaryLibraryGUID: 99ecc76abd021854e81202acefd42a01
-  m_ModificationHash: 639328763176052543
+  m_ModificationHash: 639333805227046292
   m_Version: 1

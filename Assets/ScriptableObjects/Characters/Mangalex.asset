@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Character
   skinLabel: mangalex
   selectionClips:
-  - {fileID: 8300000, guid: b3b7940b8396ba04a974f0317c64164a, type: 3}
+  - {fileID: 8300000, guid: d5527b8760650a04aa20572ec67f1486, type: 3}
   defeatClips: []

@@ -14,5 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Character
   skinLabel: Default
   selectionClips:
-  - {fileID: 8300000, guid: b3b7940b8396ba04a974f0317c64164a, type: 3}
-  defeatClips: []
+  - {fileID: 8300000, guid: 8bde26f5557935944bc3144343574917, type: 3}
+  defeatClips:
+  - {fileID: 8300000, guid: 06420f94d6f027041b7968109fc6e3b3, type: 3}

@@ -14,5 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Character
   skinLabel: cocarlos
   selectionClips:
-  - {fileID: 8300000, guid: b3b7940b8396ba04a974f0317c64164a, type: 3}
-  defeatClips: []
+  - {fileID: 8300000, guid: bb51eba29dd24d5449a39c333dc523b7, type: 3}
+  defeatClips:
+  - {fileID: 8300000, guid: 8a1f2c6387693364e985d04f23c3efdb, type: 3}
