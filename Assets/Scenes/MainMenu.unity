@@ -444,6 +444,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
+      propertyPath: character
+      value:
+      objectReference: {fileID: 11400000, guid: 0956579afc6a49e7a4ff939bff02a315, type: 2}
+    - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
       propertyPath: selectionClips.Array.size
       value: 1
       objectReference: {fileID: 0}
@@ -453,11 +457,11 @@ PrefabInstance:
       objectReference: {fileID: 8300000, guid: b3b7940b8396ba04a974f0317c64164a, type: 3}
     - target: {fileID: 7470974693124860834, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
       propertyPath: m_Text
-      value: Personaje 8
+      value: Maxereza
       objectReference: {fileID: 0}
     - target: {fileID: 8880221403166335664, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
       propertyPath: m_Name
-      value: Personaje 8
+      value: Maxereza
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -569,6 +573,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
+      propertyPath: character
+      value:
+      objectReference: {fileID: 11400000, guid: 9da0d32b4bdb480688ddc7b106ec808d, type: 2}
+    - target: {fileID: 1759280394980724819, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
       propertyPath: selectionClips.Array.size
       value: 1
       objectReference: {fileID: 0}
@@ -578,11 +586,11 @@ PrefabInstance:
       objectReference: {fileID: 8300000, guid: b3b7940b8396ba04a974f0317c64164a, type: 3}
     - target: {fileID: 7470974693124860834, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
       propertyPath: m_Text
-      value: Personaje 7
+      value: Perikel
       objectReference: {fileID: 0}
     - target: {fileID: 8880221403166335664, guid: 2cab6fa42c069b54eb18d5b8ba5fdf21, type: 3}
       propertyPath: m_Name
-      value: Personaje 7
+      value: Perikel
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
