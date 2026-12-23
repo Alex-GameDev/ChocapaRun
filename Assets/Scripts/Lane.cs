@@ -2,8 +2,6 @@ using UnityEngine;
 using Assets.Scripts;
 public class Lane : MonoBehaviour
 {
-    internal const float RowSpacing = 10f;
-
     [SerializeField] Transform player_point;
     [SerializeField] Transform spawn_point;
     [SerializeField] int collision_layer;
@@ -15,11 +13,17 @@ public class Lane : MonoBehaviour
 
     public int ObstacleLayer => collision_layer;
 
-    public void AddElement(RunElement worlditem, int x_offset)
+    internal void PlaceRow(GameObject row, float originX)
     {
-        foreach (var collider in worlditem.GetComponentsInChildren<Collider2D>(true))
-            collider.gameObject.layer = ObstacleLayer;
+        var position = SpawnPosition;
+        position.x += row.transform.position.x - originX;
+        row.transform.position = position;
 
-        worlditem.transform.position = SpawnPosition + (RowSpacing * x_offset * Vector3.right);
+        foreach (var collider in row.GetComponentsInChildren<Collider2D>(true))
+        {
+            collider.gameObject.layer = ObstacleLayer;
+            if (collider.GetComponentInParent<RunElement>() is { Kind: RunElementKind.Obstacle })
+                collider.gameObject.tag = "Obstacle";
+        }
     }
 }

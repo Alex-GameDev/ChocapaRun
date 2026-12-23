@@ -526,7 +526,7 @@ PrefabInstance:
       objectReference: {fileID: 1769781952}
     - target: {fileID: 3390679360060715279, guid: ab1b1bd61fd8f2d448b5ace5fe7afbd6, type: 3}
       propertyPath: jumpHeight
-      value: 5
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3390679360060715279, guid: ab1b1bd61fd8f2d448b5ace5fe7afbd6, type: 3}
       propertyPath: initial_health
@@ -4314,7 +4314,6 @@ GameObject:
   - component: {fileID: 1769781951}
   - component: {fileID: 1769781952}
   - component: {fileID: 1769781953}
-  - component: {fileID: 1769781954}
   m_Layer: 0
   m_Name: Lanes
   m_TagString: Untagged
@@ -4369,36 +4368,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ObstacleSpawner
   game: {fileID: 610890339}
   lanes: {fileID: 1769781952}
-  patterns:
-  - {fileID: 11400000, guid: 487c56b0679aa62449b47cc67d03f847, type: 2}
-  - {fileID: 11400000, guid: 45ee2c732a5ce2647ab7821881cfd499, type: 2}
-  - {fileID: 11400000, guid: ee603c88ca394e8189f8613582983004, type: 2}
-  - {fileID: 11400000, guid: c3ff751147c84026805badb01496a920, type: 2}
-  pool: {fileID: 1769781954}
   roadScrollers:
   - {fileID: 1163647954}
   - {fileID: 1999998273}
   - {fileID: 6213623}
   - {fileID: 1353732876}
-  coin: {fileID: 8998451536491286362, guid: 0393bf8841104612bd6b7b070237b36b, type: 3}
+  trials: []
   heart: {fileID: 8998451536491286362, guid: 04f20634aa2d43bc8234ee7008d0b6ca, type: 3}
   heartChance: 0.04
   x_despawn_position: -40
   min_speed: 15
   max_speed: 40
   distanceAtMaxSpeed: 2500
---- !u!114 &1769781954
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1769781950}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a8ef3018de2e6194fa15c996b076292b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ItemPoolManager
 --- !u!1 &1774653526
 GameObject:
   m_ObjectHideFlags: 0
