@@ -3,6 +3,8 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -33,12 +35,26 @@ public class Game : MonoBehaviour
     [SerializeField] private AudioClip[] hitClips = Array.Empty<AudioClip>();
     [SerializeField, Min(0f)] private float hitFreezeDuration = 0.08f;
 
+    [Header("Mojito")]
+    [SerializeField, Range(0.05f, 1f)] private float mojitoSpeedMultiplier = 0.7f;
+    [SerializeField, Min(0.1f)] private float mojitoDuration = 5f;
+    [SerializeField] private UniversalAdditionalCameraData runCamera;
+    [SerializeField] private Volume mojitoVolume;
+    [SerializeField] private MojitoTimerIndicator mojitoIndicator;
+
     private InputAction pauseAction;
     private CanvasGroup activeMenu;
-    private float previousTimeScale;
+    private float baseTimeScale;
+    private float baseFixedDeltaTime;
+    private float soundtrackPitch;
+    private float effectsPitch;
+    private bool basePostProcessing;
     private AsyncOperation sceneLoad;
     private AudioSource effectsAudio;
     private Coroutine hitFreeze;
+    private float mojitoTimeRemaining;
+    private float mojitoTotalTime;
+    private float activeMojitoMultiplier = 1f;
 
     public int Score { get; private set; }
     internal double DistanceTraveled { get; private set; }
@@ -53,9 +69,15 @@ public class Game : MonoBehaviour
 
     private void Awake()
     {
+        baseTimeScale = Time.timeScale;
+        baseFixedDeltaTime = Time.fixedDeltaTime;
+        if (runCamera != null) basePostProcessing = runCamera.renderPostProcessing;
+        if (soundtrackSource != null) soundtrackPitch = soundtrackSource.pitch;
+
         effectsAudio = gameObject.AddComponent<AudioSource>();
         effectsAudio.playOnAwake = false;
         effectsAudio.spatialBlend = 0f;
+        effectsPitch = effectsAudio.pitch;
 
         pauseAction = new InputAction("Pause", InputActionType.Button);
         pauseAction.AddBinding("<Keyboard>/escape");
@@ -64,6 +86,7 @@ public class Game : MonoBehaviour
 
         player.Damaged += OnPlayerDamaged;
         player.CoinCollected += OnCoinCollected;
+        player.MojitoCollected += OnMojitoCollected;
         restartButton.onClick.AddListener(Restart);
         mainMenuButton.onClick.AddListener(ReturnToMainMenu);
         openPauseButton.onClick.AddListener(TogglePause);
@@ -72,14 +95,23 @@ public class Game : MonoBehaviour
         pauseMainMenuButton.onClick.AddListener(ReturnToMainMenu);
     }
 
-    private void OnEnable() => pauseAction.Enable();
+    private void OnEnable()
+    {
+        pauseAction.Enable();
+        ApplyRunTimeScale(IsRunSuspended);
+    }
+
     private void OnDisable()
     {
         pauseAction.Disable();
-        if (hitFreeze == null) return;
+        if (hitFreeze != null)
+        {
+            StopCoroutine(hitFreeze);
+            EndHitFreeze();
+        }
 
-        StopCoroutine(hitFreeze);
-        EndHitFreeze();
+        ClearMojito();
+        ApplyRunTimeScale(false);
     }
 
     private void Start()
@@ -95,6 +127,59 @@ public class Game : MonoBehaviour
     }
 
     private void OnCoinCollected() => Score++;
+
+    private void OnMojitoCollected()
+    {
+        if (!isActiveAndEnabled || IsRunSuspended) return;
+
+        mojitoTotalTime = Mathf.Max(0.1f, mojitoDuration);
+        mojitoTimeRemaining = mojitoTotalTime;
+        activeMojitoMultiplier = Mathf.Clamp(mojitoSpeedMultiplier, 0.05f, 1f);
+        ApplyRunTimeScale(false);
+        ApplyMojitoPresentation(true);
+    }
+
+    private void LateUpdate()
+    {
+        if (mojitoTimeRemaining <= 0f || IsRunSuspended) return;
+
+        mojitoTimeRemaining = Mathf.Max(0f, mojitoTimeRemaining - Time.unscaledDeltaTime);
+        if (mojitoTimeRemaining == 0f)
+        {
+            ClearMojito();
+            ApplyRunTimeScale(false);
+        }
+        else if (mojitoIndicator != null)
+        {
+            mojitoIndicator.SetRemaining(mojitoTimeRemaining / mojitoTotalTime);
+        }
+    }
+
+    private void ApplyRunTimeScale(bool suspended)
+    {
+        Time.timeScale = suspended ? 0f : baseTimeScale * activeMojitoMultiplier;
+        Time.fixedDeltaTime = baseFixedDeltaTime * activeMojitoMultiplier;
+    }
+
+    private void ClearMojito()
+    {
+        mojitoTimeRemaining = 0f;
+        activeMojitoMultiplier = 1f;
+        ApplyMojitoPresentation(false);
+    }
+
+    private void ApplyMojitoPresentation(bool active)
+    {
+        if (soundtrackSource != null) soundtrackSource.pitch = soundtrackPitch * activeMojitoMultiplier;
+        if (effectsAudio != null) effectsAudio.pitch = effectsPitch * activeMojitoMultiplier;
+        if (runCamera != null) runCamera.renderPostProcessing = active || basePostProcessing;
+        if (mojitoVolume != null) mojitoVolume.weight = active ? 1f : 0f;
+        if (mojitoIndicator != null)
+        {
+            if (active) mojitoIndicator.SetRemaining(1f);
+            mojitoIndicator.gameObject.SetActive(active);
+        }
+    }
 
     internal void RecordDistance(float distance) => DistanceTraveled += distance;
 
@@ -119,7 +204,7 @@ public class Game : MonoBehaviour
         openPauseButton.interactable = true;
         EventSystem.current.SetSelectedGameObject(null);
         player.SetGameplayPaused(false);
-        Time.timeScale = previousTimeScale;
+        ApplyRunTimeScale(false);
         soundtrackSource?.UnPause();
     }
 
@@ -139,8 +224,7 @@ public class Game : MonoBehaviour
 
     private IEnumerator FreezeAfterHit(bool fatalHit)
     {
-        previousTimeScale = Time.timeScale;
-        Time.timeScale = 0f;
+        ApplyRunTimeScale(true);
         player.SetGameplayPaused(true);
 
         yield return new WaitForSecondsRealtime(hitFreezeDuration);
@@ -152,12 +236,13 @@ public class Game : MonoBehaviour
     private void EndHitFreeze()
     {
         hitFreeze = null;
-        Time.timeScale = previousTimeScale;
+        ApplyRunTimeScale(false);
         if (player != null && player.CurrentHealth > 0) player.SetGameplayPaused(false);
     }
 
     private void ShowDefeat()
     {
+        ClearMojito();
         var (rank, points) = GetRankProgress();
         rankProgressBar.SetRankBadge(rank, resultRankBadge);
         resultScoreLabel.text = rankProgressBar.FormatScore(rank, points);
@@ -172,8 +257,7 @@ public class Game : MonoBehaviour
     private void ShowMenu(CanvasGroup menu, Button firstButton)
     {
         activeMenu = menu;
-        previousTimeScale = Time.timeScale;
-        Time.timeScale = 0f;
+        ApplyRunTimeScale(true);
         player.SetGameplayPaused(true);
         if (menu == pauseMenu)
             soundtrackSource?.Pause();
@@ -202,9 +286,9 @@ public class Game : MonoBehaviour
         {
             player.Damaged -= OnPlayerDamaged;
             player.CoinCollected -= OnCoinCollected;
+            player.MojitoCollected -= OnMojitoCollected;
         }
         pauseAction.Dispose();
-        if (activeMenu is not null) Time.timeScale = previousTimeScale;
     }
 }
 

@@ -6,7 +6,8 @@ namespace Assets.Scripts
     {
         Obstacle,
         Coin,
-        Heart
+        Heart,
+        Mojito
     }
 
     public class RunElement: MonoBehaviour

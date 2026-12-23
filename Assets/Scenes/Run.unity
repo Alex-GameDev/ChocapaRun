@@ -1589,6 +1589,7 @@ GameObject:
   - component: {fileID: 610890338}
   - component: {fileID: 610890339}
   - component: {fileID: 610890340}
+  - component: {fileID: 610890341}
   m_Layer: 0
   m_Name: Game
   m_TagString: Untagged
@@ -1648,6 +1649,11 @@ MonoBehaviour:
   - {fileID: 8300000, guid: aaf5f9e12904699419e76fcc84bec914, type: 3}
   - {fileID: 8300000, guid: 48fe5354aa052574da6365347911b765, type: 3}
   hitFreezeDuration: 0.08
+  mojitoSpeedMultiplier: 0.7
+  mojitoDuration: 10
+  runCamera: {fileID: 1762717690}
+  mojitoVolume: {fileID: 610890341}
+  mojitoIndicator: {fileID: 1871000103}
 --- !u!82 &610890340
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1745,6 +1751,23 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &610890341
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 610890337}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.Volume
+  m_IsGlobal: 1
+  priority: 100
+  blendDistance: 0
+  weight: 0
+  sharedProfile: {fileID: 11400000, guid: d06dda5db1024ef69e8c78837e4642f7, type: 2}
 --- !u!1 &617760756
 GameObject:
   m_ObjectHideFlags: 0
@@ -3269,9 +3292,9 @@ Canvas:
   m_GameObject: {fileID: 1473010227}
   m_Enabled: 1
   serializedVersion: 3
-  m_RenderMode: 0
-  m_Camera: {fileID: 0}
-  m_PlaneDistance: 100
+  m_RenderMode: 1
+  m_Camera: {fileID: 1762717688}
+  m_PlaneDistance: 1
   m_PixelPerfect: 0
   m_ReceivesEvents: 1
   m_OverrideSorting: 0
@@ -3296,6 +3319,7 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1871000101}
   - {fileID: 246099782}
   - {fileID: 1505249740}
   - {fileID: 1591835294}
@@ -4619,6 +4643,73 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &1871000100
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1871000101}
+  - component: {fileID: 1871000102}
+  - component: {fileID: 1871000103}
+  m_Layer: 5
+  m_Name: Mojito Timer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &1871000101
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1871000100}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1473010231}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 46, y: 46}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &1871000102
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1871000100}
+  m_CullTransparentMesh: 1
+--- !u!114 &1871000103
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1871000100}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8320e6ae60cf47cfacaa933f73563e05, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MojitoTimerIndicator
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  player: {fileID: 207627771}
+  runCamera: {fileID: 1762717688}
 --- !u!1 &1873467029
 GameObject:
   m_ObjectHideFlags: 0

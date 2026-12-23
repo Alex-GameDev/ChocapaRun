@@ -56,9 +56,24 @@ public class Player : MonoBehaviour
     public int CurrentHealth { get; private set; }
     internal Sprite HeadIcon => spriteLibrary.GetSprite("Head", SkinLabel)
         ?? spriteLibrary.GetSprite("Head", PlayerAppearance.DefaultSkinLabel);
+    internal Vector3 MojitoIndicatorPosition
+    {
+        get
+        {
+            Vector3 position = (jumpPivot != null ? jumpPivot : transform).position;
+            foreach (var renderer in characterRenderers)
+            {
+                if (renderer.enabled && renderer.gameObject.activeInHierarchy && renderer.sprite != null)
+                    position.y = Mathf.Max(position.y, renderer.bounds.max.y);
+            }
+
+            return position + Vector3.up * 0.75f;
+        }
+    }
     internal event Action<int> HealthChanged;
     internal event Action<int> Damaged;
     internal event Action CoinCollected;
+    internal event Action MojitoCollected;
 
     private Vector2? targetPos;
     private Vector2 laneChangeOrigin;
@@ -184,6 +199,10 @@ public class Player : MonoBehaviour
         {
             CurrentHealth++;
             HealthChanged?.Invoke(CurrentHealth);
+        }
+        else if (kind == RunElementKind.Mojito)
+        {
+            MojitoCollected?.Invoke();
         }
     }
 
