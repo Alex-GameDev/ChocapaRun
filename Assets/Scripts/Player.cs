@@ -34,6 +34,8 @@ public class Player : MonoBehaviour
     [Header("References")]
     [SerializeField] Lanes lanes;
     [SerializeField] private Transform jumpPivot;
+    [SerializeField] private SpriteRenderer mustangVisual;
+    [SerializeField] private BoxCollider2D mustangHitbox;
 
     private PlayerController actions;
     private Animator animator;
@@ -49,6 +51,7 @@ public class Player : MonoBehaviour
     private double invulnerabilityStartedAt;
     private double invulnerabilityEndsAt;
     private bool gameplayPaused;
+    private bool drivingMustang;
     private Lane collisionLane;
     private int currentLaneIndex = 1;
     private int previousLaneIndex;
@@ -61,6 +64,9 @@ public class Player : MonoBehaviour
         get
         {
             Vector3 position = (jumpPivot != null ? jumpPivot : transform).position;
+            if (drivingMustang && mustangVisual != null)
+                return new Vector3(position.x, mustangVisual.bounds.max.y + 0.75f, position.z);
+
             foreach (var renderer in characterRenderers)
             {
                 if (renderer.enabled && renderer.gameObject.activeInHierarchy && renderer.sprite != null)
@@ -74,6 +80,7 @@ public class Player : MonoBehaviour
     internal event Action<int> Damaged;
     internal event Action CoinCollected;
     internal event Action MojitoCollected;
+    internal event Action<MustangPowerup> SteeringWheelCollected;
 
     private Vector2? targetPos;
     private Vector2 laneChangeOrigin;
@@ -144,25 +151,50 @@ public class Player : MonoBehaviour
             actions.Player.Enable();
     }
 
+    internal void SetMustangActive(bool active)
+    {
+        if (drivingMustang == active) return;
+
+        drivingMustang = active;
+        if (active) EndInvulnerability();
+        foreach (var renderer in characterRenderers)
+            renderer.forceRenderingOff = active;
+
+        if (mustangVisual != null) mustangVisual.gameObject.SetActive(active);
+        if (mustangHitbox != null)
+        {
+            mustangHitbox.enabled = active;
+            if (hitbox != null) hitbox.enabled = !active;
+        }
+    }
+
     void OnTriggerEnter2D(Collider2D other)
     {
         if (!isActiveAndEnabled || gameplayPaused || CurrentHealth == 0 ||
             collisionLane == null || other.gameObject.layer != collisionLane.ObstacleLayer)
             return;
 
-        if (other.TryGetComponent(out RunElement item) && item.Kind != RunElementKind.Obstacle)
+        if (!other.gameObject.activeInHierarchy) return;
+
+        var item = other.GetComponentInParent<RunElement>();
+        if (item != null && item.Kind != RunElementKind.Obstacle)
         {
-            if (item.gameObject.activeSelf)
-            {
-                item.gameObject.SetActive(false);
-                Collect(item.Kind);
-            }
+            item.gameObject.SetActive(false);
+            Collect(item);
+            return;
+        }
+
+        if (item == null && !other.CompareTag("Obstacle")) return;
+        if (drivingMustang)
+        {
+            GameObject obstacle = item != null ? item.gameObject : other.gameObject;
+            obstacle.SetActive(false);
+            Destroy(obstacle);
             return;
         }
 
         double now = Time.timeAsDouble;
-        if (now < invulnerabilityEndsAt || !other.CompareTag("Obstacle"))
-            return;
+        if (now < invulnerabilityEndsAt) return;
 
         CurrentHealth--;
 
@@ -189,8 +221,9 @@ public class Player : MonoBehaviour
         Damaged?.Invoke(CurrentHealth);
     }
 
-    private void Collect(RunElementKind kind)
+    private void Collect(RunElement item)
     {
+        RunElementKind kind = item.Kind;
         if (kind == RunElementKind.Coin)
         {
             CoinCollected?.Invoke();
@@ -203,6 +236,10 @@ public class Player : MonoBehaviour
         else if (kind == RunElementKind.Mojito)
         {
             MojitoCollected?.Invoke();
+        }
+        else if (kind == RunElementKind.SteeringWheel && item.TryGetComponent(out MustangPowerup powerup))
+        {
+            SteeringWheelCollected?.Invoke(powerup);
         }
     }
 

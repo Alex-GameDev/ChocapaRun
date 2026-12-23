@@ -51,10 +51,18 @@ public class Game : MonoBehaviour
     private bool basePostProcessing;
     private AsyncOperation sceneLoad;
     private AudioSource effectsAudio;
+    private AudioSource mustangAudio;
     private Coroutine hitFreeze;
     private float mojitoTimeRemaining;
     private float mojitoTotalTime;
     private float activeMojitoMultiplier = 1f;
+    private float mustangTimeRemaining;
+    private float mustangSpeedMultiplier;
+    private float mustangFadeDuration;
+
+    private AudioSource BackgroundMusic => mustangTimeRemaining > 0f && mustangAudio.clip != null
+        ? mustangAudio
+        : soundtrackSource;
 
     public int Score { get; private set; }
     internal double DistanceTraveled { get; private set; }
@@ -79,6 +87,13 @@ public class Game : MonoBehaviour
         effectsAudio.spatialBlend = 0f;
         effectsPitch = effectsAudio.pitch;
 
+        mustangAudio = gameObject.AddComponent<AudioSource>();
+        mustangAudio.playOnAwake = false;
+        mustangAudio.spatialBlend = 0f;
+        mustangAudio.loop = true;
+        if (soundtrackSource != null)
+            mustangAudio.outputAudioMixerGroup = soundtrackSource.outputAudioMixerGroup;
+
         pauseAction = new InputAction("Pause", InputActionType.Button);
         pauseAction.AddBinding("<Keyboard>/escape");
         pauseAction.AddBinding("<Gamepad>/start");
@@ -87,6 +102,7 @@ public class Game : MonoBehaviour
         player.Damaged += OnPlayerDamaged;
         player.CoinCollected += OnCoinCollected;
         player.MojitoCollected += OnMojitoCollected;
+        player.SteeringWheelCollected += OnSteeringWheelCollected;
         restartButton.onClick.AddListener(Restart);
         mainMenuButton.onClick.AddListener(ReturnToMainMenu);
         openPauseButton.onClick.AddListener(TogglePause);
@@ -99,6 +115,7 @@ public class Game : MonoBehaviour
     {
         pauseAction.Enable();
         ApplyRunTimeScale(IsRunSuspended);
+        if (!IsRunSuspended) BackgroundMusic?.UnPause();
     }
 
     private void OnDisable()
@@ -111,6 +128,7 @@ public class Game : MonoBehaviour
         }
 
         ClearMojito();
+        ClearMustang();
         ApplyRunTimeScale(false);
     }
 
@@ -130,7 +148,7 @@ public class Game : MonoBehaviour
 
     private void OnMojitoCollected()
     {
-        if (!isActiveAndEnabled || IsRunSuspended) return;
+        if (!isActiveAndEnabled || IsRunSuspended || mustangTimeRemaining > 0f) return;
 
         mojitoTotalTime = Mathf.Max(0.1f, mojitoDuration);
         mojitoTimeRemaining = mojitoTotalTime;
@@ -141,9 +159,16 @@ public class Game : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (mojitoTimeRemaining <= 0f || IsRunSuspended) return;
+        if (IsRunSuspended) return;
 
-        mojitoTimeRemaining = Mathf.Max(0f, mojitoTimeRemaining - Time.unscaledDeltaTime);
+        float elapsed = Time.unscaledDeltaTime;
+        if (mojitoTimeRemaining > 0f) UpdateMojito(elapsed);
+        if (mustangTimeRemaining > 0f) UpdateMustang(elapsed);
+    }
+
+    private void UpdateMojito(float elapsed)
+    {
+        mojitoTimeRemaining = Mathf.Max(0f, mojitoTimeRemaining - elapsed);
         if (mojitoTimeRemaining == 0f)
         {
             ClearMojito();
@@ -157,8 +182,9 @@ public class Game : MonoBehaviour
 
     private void ApplyRunTimeScale(bool suspended)
     {
-        Time.timeScale = suspended ? 0f : baseTimeScale * activeMojitoMultiplier;
-        Time.fixedDeltaTime = baseFixedDeltaTime * activeMojitoMultiplier;
+        float speed = mustangTimeRemaining > 0f ? mustangSpeedMultiplier : activeMojitoMultiplier;
+        Time.timeScale = suspended ? 0f : baseTimeScale * speed;
+        Time.fixedDeltaTime = baseFixedDeltaTime * speed;
     }
 
     private void ClearMojito()
@@ -179,6 +205,57 @@ public class Game : MonoBehaviour
             if (active) mojitoIndicator.SetRemaining(1f);
             mojitoIndicator.gameObject.SetActive(active);
         }
+    }
+
+    private void OnSteeringWheelCollected(MustangPowerup powerup)
+    {
+        if (!isActiveAndEnabled || IsRunSuspended) return;
+
+        if (mojitoTimeRemaining > 0f) ClearMojito();
+
+        bool alreadyDriving = mustangTimeRemaining > 0f;
+        mustangTimeRemaining = powerup.Duration;
+        mustangSpeedMultiplier = powerup.SpeedMultiplier;
+        mustangFadeDuration = powerup.FadeDuration;
+        player.SetMustangActive(true);
+        ApplyRunTimeScale(false);
+
+        mustangAudio.volume = soundtrackSource != null ? soundtrackSource.volume : 1f;
+        if (!alreadyDriving && powerup.Track != null)
+        {
+            soundtrackSource?.Pause();
+            mustangAudio.clip = powerup.Track;
+            mustangAudio.Play();
+        }
+    }
+
+    private void UpdateMustang(float elapsed)
+    {
+        mustangTimeRemaining = Mathf.Max(0f, mustangTimeRemaining - elapsed);
+        if (mustangTimeRemaining == 0f)
+        {
+            ClearMustang();
+            ApplyRunTimeScale(false);
+            soundtrackSource?.UnPause();
+            return;
+        }
+
+        if (mustangFadeDuration > 0f && mustangAudio.clip != null)
+        {
+            float volume = soundtrackSource != null ? soundtrackSource.volume : 1f;
+            mustangAudio.volume = volume * Mathf.Clamp01(mustangTimeRemaining / mustangFadeDuration);
+        }
+    }
+
+    private void ClearMustang()
+    {
+        mustangTimeRemaining = 0f;
+        if (mustangAudio != null)
+        {
+            mustangAudio.Stop();
+            mustangAudio.clip = null;
+        }
+        if (player != null) player.SetMustangActive(false);
     }
 
     internal void RecordDistance(float distance) => DistanceTraveled += distance;
@@ -205,7 +282,7 @@ public class Game : MonoBehaviour
         EventSystem.current.SetSelectedGameObject(null);
         player.SetGameplayPaused(false);
         ApplyRunTimeScale(false);
-        soundtrackSource?.UnPause();
+        BackgroundMusic?.UnPause();
     }
 
     private void OnPlayerDamaged(int health)
@@ -243,6 +320,7 @@ public class Game : MonoBehaviour
     private void ShowDefeat()
     {
         ClearMojito();
+        ClearMustang();
         var (rank, points) = GetRankProgress();
         rankProgressBar.SetRankBadge(rank, resultRankBadge);
         resultScoreLabel.text = rankProgressBar.FormatScore(rank, points);
@@ -260,9 +338,12 @@ public class Game : MonoBehaviour
         ApplyRunTimeScale(true);
         player.SetGameplayPaused(true);
         if (menu == pauseMenu)
-            soundtrackSource?.Pause();
+            BackgroundMusic?.Pause();
         else
+        {
             soundtrackSource?.Stop();
+            mustangAudio.Stop();
+        }
         openPauseButton.interactable = false;
         menu.gameObject.SetActive(true);
         firstButton.Select();
@@ -277,6 +358,7 @@ public class Game : MonoBehaviour
 
         sceneLoad = SceneManager.LoadSceneAsync(sceneName);
         soundtrackSource?.Stop();
+        mustangAudio.Stop();
         activeMenu.interactable = false;
     }
 
@@ -287,6 +369,7 @@ public class Game : MonoBehaviour
             player.Damaged -= OnPlayerDamaged;
             player.CoinCollected -= OnCoinCollected;
             player.MojitoCollected -= OnMojitoCollected;
+            player.SteeringWheelCollected -= OnSteeringWheelCollected;
         }
         pauseAction.Dispose();
     }

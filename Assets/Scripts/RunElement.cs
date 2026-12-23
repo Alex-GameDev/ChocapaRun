@@ -7,7 +7,8 @@ namespace Assets.Scripts
         Obstacle,
         Coin,
         Heart,
-        Mojito
+        Mojito,
+        SteeringWheel
     }
 
     public class RunElement: MonoBehaviour

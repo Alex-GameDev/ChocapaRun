@@ -33,6 +33,7 @@ public class ObstacleSpawner : MonoBehaviour
     private System.Random random;
     private ObstacleTrial nextTrial;
     private float distanceUntilNextTrial;
+    private double totalTrialWeight;
 
     private void Start()
     {
@@ -41,6 +42,8 @@ public class ObstacleSpawner : MonoBehaviour
 #endif
         RunSeed = Guid.NewGuid().GetHashCode();
         random = new System.Random(RunSeed);
+        foreach (ObstacleTrial trial in trials)
+            totalTrialWeight += trial.SpawnWeight;
         ScheduleNextTrial(0f, 0f);
     }
 
@@ -90,10 +93,18 @@ public class ObstacleSpawner : MonoBehaviour
 
     private void ScheduleNextTrial(float width, float previousMinDistanceAfter)
     {
-        if (trials.Length == 0) return;
+        if (totalTrialWeight <= 0d) return;
 
-        nextTrial = trials[random.Next(trials.Length)];
-        distanceUntilNextTrial += width + Mathf.Max(previousMinDistanceAfter, nextTrial.MinDistanceBefore);
+        double roll = random.NextDouble() * totalTrialWeight;
+        foreach (ObstacleTrial trial in trials)
+        {
+            roll -= trial.SpawnWeight;
+            if (roll >= 0d) continue;
+
+            nextTrial = trial;
+            distanceUntilNextTrial += width + Mathf.Max(previousMinDistanceAfter, trial.MinDistanceBefore);
+            return;
+        }
     }
 
 #if UNITY_EDITOR
@@ -106,7 +117,7 @@ public class ObstacleSpawner : MonoBehaviour
         {
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GUIDToAssetPath(guid));
             if (prefab != null && prefab.activeSelf &&
-                prefab.TryGetComponent(out ObstacleTrial trial) && trial.enabled && trial.HasContent)
+                prefab.TryGetComponent(out ObstacleTrial trial) && trial.enabled && trial.HasContent && trial.SpawnWeight > 0f)
                 prefabs.Add(trial);
         }
 

@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &2617207854323802099
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 5812166226396446154, guid: 142e3c3f09e7de14394df2948c9abe3d, type: 3}
+      propertyPath: m_Name
+      value: steering_wheel_only
+      objectReference: {fileID: 0}
+    - target: {fileID: 1152447482009871225, guid: 142e3c3f09e7de14394df2948c9abe3d, type: 3}
+      propertyPath: pattern
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1152447482009871225, guid: 142e3c3f09e7de14394df2948c9abe3d, type: 3}
+      propertyPath: minDistanceBefore
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 1152447482009871225, guid: 142e3c3f09e7de14394df2948c9abe3d, type: 3}
+      propertyPath: minDistanceAfter
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 1152447482009871225, guid: 142e3c3f09e7de14394df2948c9abe3d, type: 3}
+      propertyPath: spawnWeight
+      value: 0.15
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 2661797884467803110, guid: 142e3c3f09e7de14394df2948c9abe3d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8010931215956452732}
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 142e3c3f09e7de14394df2948c9abe3d, type: 3}
+--- !u!4 &2868773596573368540 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2661797884467803110, guid: 142e3c3f09e7de14394df2948c9abe3d, type: 3}
+  m_PrefabInstance: {fileID: 2617207854323802099}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &5306444787225522037
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2868773596573368540}
+    m_Modifications: []
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c11595ce871241d18d065d42f4ab126b, type: 3}
+--- !u!4 &8010931215956452732 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1992755718120038058, guid: c11595ce871241d18d065d42f4ab126b, type: 3}
+  m_PrefabInstance: {fileID: 5306444787225522037}
+  m_PrefabAsset: {fileID: 0}
