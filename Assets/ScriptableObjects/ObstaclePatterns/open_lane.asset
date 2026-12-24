@@ -14,7 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ObstaclePattern
   minimumScore: 0
   weight: 1
+  switchable: 1
   slots:
+  - top: {fileID: 0}
+    mid: {fileID: 0}
+    bot: {fileID: 0}
   - top: {fileID: 8282789000700817497, guid: ab1ee881e0bb081478d83418d864ad2c, type: 3}
     mid: {fileID: 0}
     bot: {fileID: 8282789000700817497, guid: ab1ee881e0bb081478d83418d864ad2c, type: 3}
+  - top: {fileID: 0}
+    mid: {fileID: 0}
+    bot: {fileID: 0}

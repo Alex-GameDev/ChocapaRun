@@ -1802,6 +1802,7 @@ MonoBehaviour:
   backButton: {fileID: 1206782035}
   previewCamera: {fileID: 511467329}
   modelPrefab: {fileID: 6690549511803566054, guid: b9aa4c0f3c877654ca127c4adff91e56, type: 3}
+  effectsOutput: {fileID: -1432318143534126646, guid: 61a3f7d07ca71da45aac49404d0f322c, type: 2}
 --- !u!225 &698563887
 CanvasGroup:
   m_ObjectHideFlags: 0

@@ -4,6 +4,8 @@ using UnityEngine.UI;
 
 public class RankProgressBar : MonoBehaviour
 {
+    private static readonly string[] DivisionLabels = { "", "I", "II", "III", "IV" };
+
     [Serializable]
     private struct RankStyle
     {
@@ -16,13 +18,22 @@ public class RankProgressBar : MonoBehaviour
     [SerializeField] private Slider slider;
     [SerializeField] private Image fill;
     [SerializeField] private Image badge;
+    [SerializeField] private Text divisionLabel;
     [SerializeField] private Text scoreLabel;
     [SerializeField] private RankStyle[] styles;
 
     private ScoreRank? displayedRank;
+    private int displayedDivision;
     private int displayedPoints;
 
-    internal string FormatScore(ScoreRank rank, int points) => $"{styles[(int)rank].name}  ·  {points} LP";
+    internal static string GetDivisionLabel(int division) => DivisionLabels[division];
+
+    internal string FormatScore(ScoreRank rank, int points, int division = 0)
+    {
+        string rankName = styles[(int)rank].name;
+        if (division != 0) rankName += $" {GetDivisionLabel(division)}";
+        return $"{rankName}  ·  {points} LP";
+    }
 
     internal void SetRankBadge(ScoreRank rank, Image target)
     {
@@ -36,10 +47,11 @@ public class RankProgressBar : MonoBehaviour
 
     private void Refresh()
     {
-        var (rank, points) = game.GetRankProgress();
-        slider.SetValueWithoutNotify(points / (float)Game.PointsPerRank);
+        var (rank, division, points, barFill) = game.GetRankProgress();
+        slider.SetValueWithoutNotify(barFill);
 
         bool rankChanged = displayedRank != rank;
+        bool divisionChanged = displayedDivision != division;
         if (rankChanged)
         {
             displayedRank = rank;
@@ -47,10 +59,16 @@ public class RankProgressBar : MonoBehaviour
             SetRankBadge(rank, badge);
         }
 
-        if (rankChanged || displayedPoints != points)
+        if (rankChanged || divisionChanged)
+        {
+            displayedDivision = division;
+            divisionLabel.text = GetDivisionLabel(division);
+        }
+
+        if (rankChanged || divisionChanged || displayedPoints != points)
         {
             displayedPoints = points;
-            scoreLabel.text = FormatScore(rank, points);
+            scoreLabel.text = FormatScore(rank, points, division);
         }
     }
 }

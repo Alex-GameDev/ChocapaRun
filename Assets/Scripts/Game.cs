@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
@@ -10,13 +11,18 @@ using UnityEngine.UI;
 
 public class Game : MonoBehaviour
 {
-    internal const int PointsPerRank = 100;
+    private const int PointsPerDivision = 100;
+    private const int DivisionsPerRank = 4;
+    private const int MasterScore = ((int)ScoreRank.Master - (int)ScoreRank.Iron) * DivisionsPerRank * PointsPerDivision;
+    private const int GrandmasterPoints = 500;
+    private const int ChallengerPoints = 1000;
 
     [Header("Run Menus")]
     [SerializeField] private Player player;
     [SerializeField] private CanvasGroup gameOverMenu;
     [SerializeField] private RankProgressBar rankProgressBar;
     [SerializeField] private Image resultRankBadge;
+    [SerializeField] private Text resultDivisionLabel;
     [SerializeField] private Text resultScoreLabel;
     [SerializeField] private Text resultDistanceLabel;
     [SerializeField] private Button restartButton;
@@ -31,6 +37,9 @@ public class Game : MonoBehaviour
     [SerializeField] private AudioSource soundtrackSource;
     [SerializeField] private AudioClip[] soundtrack = Array.Empty<AudioClip>();
 
+    [Header("Sound Effects")]
+    [SerializeField] private AudioMixerGroup effectsOutput;
+
     [Header("Damage Feedback")]
     [SerializeField] private AudioClip[] hitClips = Array.Empty<AudioClip>();
     [SerializeField, Min(0f)] private float hitFreezeDuration = 0.08f;
@@ -41,6 +50,11 @@ public class Game : MonoBehaviour
     [SerializeField] private UniversalAdditionalCameraData runCamera;
     [SerializeField] private Volume mojitoVolume;
     [SerializeField] private MojitoTimerIndicator mojitoIndicator;
+
+    [Header("Coins")]
+    [SerializeField, Min(1)] private int CoinScore = 10;
+    [SerializeField] private AudioClip coinClip;
+    [SerializeField, Range(0f, 1f)] private float coinVolumeScale = 0.05f;
 
     private InputAction pauseAction;
     private CanvasGroup activeMenu;
@@ -68,11 +82,24 @@ public class Game : MonoBehaviour
     internal double DistanceTraveled { get; private set; }
     internal bool IsRunSuspended => activeMenu is not null || hitFreeze != null;
 
-    internal (ScoreRank Rank, int Points) GetRankProgress()
+    internal (ScoreRank Rank, int Division, int Points, float BarFill) GetRankProgress()
     {
-        int rank = Math.Min(Score / PointsPerRank, (int)ScoreRank.Challenger);
-        int points = Math.Min(Score - rank * PointsPerRank, PointsPerRank);
-        return ((ScoreRank)rank, points);
+        if (Score == 0) return (ScoreRank.Unranked, 0, 0, 0f);
+
+        if (Score >= MasterScore)
+        {
+            int points = Score - MasterScore;
+            if (points >= ChallengerPoints) return (ScoreRank.Challenger, 0, points, 1f);
+
+            ScoreRank rank = points >= GrandmasterPoints ? ScoreRank.Grandmaster : ScoreRank.Master;
+            return (rank, 0, points, points / (float)ChallengerPoints);
+        }
+
+        int completedDivisions = Score / PointsPerDivision;
+        var dividedRank = (ScoreRank)((int)ScoreRank.Iron + completedDivisions / DivisionsPerRank);
+        int division = DivisionsPerRank - completedDivisions % DivisionsPerRank;
+        int divisionPoints = Score % PointsPerDivision;
+        return (dividedRank, division, divisionPoints, divisionPoints / (float)PointsPerDivision);
     }
 
     private void Awake()
@@ -85,6 +112,7 @@ public class Game : MonoBehaviour
         effectsAudio = gameObject.AddComponent<AudioSource>();
         effectsAudio.playOnAwake = false;
         effectsAudio.spatialBlend = 0f;
+        effectsAudio.outputAudioMixerGroup = effectsOutput;
         effectsPitch = effectsAudio.pitch;
 
         mustangAudio = gameObject.AddComponent<AudioSource>();
@@ -144,7 +172,11 @@ public class Game : MonoBehaviour
         soundtrackSource.Play();
     }
 
-    private void OnCoinCollected() => Score++;
+    private void OnCoinCollected()
+    {
+        Score += CoinScore;
+        if (coinClip != null) effectsAudio.PlayOneShot(coinClip, coinVolumeScale);
+    }
 
     private void OnMojitoCollected()
     {
@@ -321,8 +353,9 @@ public class Game : MonoBehaviour
     {
         ClearMojito();
         ClearMustang();
-        var (rank, points) = GetRankProgress();
+        var (rank, division, points, _) = GetRankProgress();
         rankProgressBar.SetRankBadge(rank, resultRankBadge);
+        resultDivisionLabel.text = RankProgressBar.GetDivisionLabel(division);
         resultScoreLabel.text = rankProgressBar.FormatScore(rank, points);
         resultDistanceLabel.text = HealthBar.FormatDistance((long)DistanceTraveled);
         ShowMenu(gameOverMenu, restartButton);

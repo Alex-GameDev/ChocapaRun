@@ -17,5 +17,11 @@ MonoBehaviour:
   switchable: 1
   slots:
   - top: {fileID: 0}
+    mid: {fileID: 0}
+    bot: {fileID: 0}
+  - top: {fileID: 1734155358293854436, guid: 81686f0be987c884082cbe70a731b329, type: 3}
     mid: {fileID: 1734155358293854436, guid: 81686f0be987c884082cbe70a731b329, type: 3}
+    bot: {fileID: 1734155358293854436, guid: 81686f0be987c884082cbe70a731b329, type: 3}
+  - top: {fileID: 0}
+    mid: {fileID: 0}
     bot: {fileID: 0}
