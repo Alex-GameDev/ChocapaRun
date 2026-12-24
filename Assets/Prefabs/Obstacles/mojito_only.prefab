@@ -24,6 +24,10 @@ PrefabInstance:
       propertyPath: minDistanceAfter
       value: 20
       objectReference: {fileID: 0}
+    - target: {fileID: 1152447482009871225, guid: 142e3c3f09e7de14394df2948c9abe3d, type: 3}
+      propertyPath: isPowerup
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:

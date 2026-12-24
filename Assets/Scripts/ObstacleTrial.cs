@@ -30,6 +30,7 @@ public class ObstacleTrial : MonoBehaviour
     [SerializeField, Min(0f)] private float minDistanceBefore = 5f;
     [SerializeField, Min(0f)] private float minDistanceAfter = 5f;
     [SerializeField, Min(0f)] private float spawnWeight = 1f;
+    [SerializeField] private bool isPowerup;
     [SerializeField] private GameObject L1, L2, L3;
 
     private Renderer[] renderers;
@@ -38,6 +39,7 @@ public class ObstacleTrial : MonoBehaviour
     public float MinDistanceBefore => Mathf.Max(0f, minDistanceBefore);
     public float MinDistanceAfter => Mathf.Max(0f, minDistanceAfter);
     internal float SpawnWeight => Mathf.Max(0f, spawnWeight);
+    internal bool IsPowerup => isPowerup;
 
     internal bool HasContent => IsPopulated(L1) || IsPopulated(L2) || IsPopulated(L3);
 
