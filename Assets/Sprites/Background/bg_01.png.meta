@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: ec3fcd41f819e87418081033b864d132
+guid: 3996542426e8cb2438d0cc4b0dc1ad12
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -5868093129598958763
-    second: bin_0
+      213: -3998073677068660129
+    second: bg_01_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -48,7 +48,7 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 2
   spriteExtrude: 1
-  spriteMeshType: 1
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100
@@ -79,7 +79,7 @@ TextureImporter:
     textureFormat: -1
     textureCompression: 1
     compressionQuality: 50
-    crunchedCompression: 0
+    crunchedCompression: 1
     allowsAlphaSplitting: 0
     overridden: 0
     ignorePlatformSupport: 0
@@ -115,23 +115,89 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: bin_0
+      name: sky
       rect:
         serializedVersion: 2
         x: 0
-        y: 0
-        width: 512
-        height: 512
+        y: 1792
+        width: 2048
+        height: 256
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 553085d9368509ea0800000000000000
-      internalID: -5868093129598958763
+      spriteID: f529b746c2df388c0800000000000000
+      internalID: -3998073677068660129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trees
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1307
+        width: 2046
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb998d209e8b28243840958d190dae1b
+      internalID: -1329919156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buildings
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 976
+        width: 2048
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40a9d85efd369564989219404ffd3696
+      internalID: 598499674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: road
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2
+        width: 2048
+        height: 1024
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aca1ba5b3ef885f408e1b6c31ebf6479
+      internalID: 126723880
       vertices: []
       indices: 
       edges: []
@@ -140,7 +206,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 99e56af27871d8d47b3989908429686e
     internalID: 0
     vertices: []
     indices: 
@@ -148,9 +214,24 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      bin_0: -5868093129598958763
+      bg_01_10: -666662082
+      bg_01_11: 1890367279
+      bg_01_2: 1732869365
+      bg_01_3: 1402314337
+      bg_01_4: -408176216
+      bg_01_5: 796876815
+      bg_01_6: 329826921
+      bg_01_7: -1936051031
+      bg_01_8: -918546711
+      bg_01_9: 112371428
+      buildings: 598499674
+      road: 126723880
+      sky: -3998073677068660129
+      trees: -1329919156
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
