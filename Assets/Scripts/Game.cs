@@ -36,6 +36,7 @@ public class Game : MonoBehaviour
     [SerializeField] private Button resumeButton;
     [SerializeField] private Button pauseRestartButton;
     [SerializeField] private Button pauseMainMenuButton;
+    [SerializeField] private PauseOptionsMenu pauseOptions;
 
     [Header("Soundtrack")]
     [SerializeField] private AudioSource soundtrackSource;
@@ -43,6 +44,7 @@ public class Game : MonoBehaviour
 
     [Header("Sound Effects")]
     [SerializeField] private AudioMixerGroup effectsOutput;
+    [SerializeField] private AudioMixerGroup voicesOutput;
 
     [Header("Damage Feedback")]
     [SerializeField] private AudioClip[] hitClips = Array.Empty<AudioClip>();
@@ -69,6 +71,7 @@ public class Game : MonoBehaviour
     private bool basePostProcessing;
     private AsyncOperation sceneLoad;
     private AudioSource effectsAudio;
+    private AudioSource voicesAudio;
     private AudioSource mustangAudio;
     private Coroutine hitFreeze;
     private float mojitoTimeRemaining;
@@ -121,6 +124,11 @@ public class Game : MonoBehaviour
         effectsAudio.outputAudioMixerGroup = effectsOutput;
         effectsPitch = effectsAudio.pitch;
 
+        voicesAudio = gameObject.AddComponent<AudioSource>();
+        voicesAudio.playOnAwake = false;
+        voicesAudio.spatialBlend = 0f;
+        voicesAudio.outputAudioMixerGroup = voicesOutput;
+
         mustangAudio = gameObject.AddComponent<AudioSource>();
         mustangAudio.playOnAwake = false;
         mustangAudio.spatialBlend = 0f;
@@ -168,6 +176,7 @@ public class Game : MonoBehaviour
 
     private void Start()
     {
+        pauseOptions.Options.ApplySavedVolumes();
         AudioClip[] tracks = Array.FindAll(soundtrack, clip => clip != null);
         if (tracks.Length == 0) return;
 
@@ -305,7 +314,9 @@ public class Game : MonoBehaviour
         if (sceneLoad != null) return;
 
         if (activeMenu == pauseMenu)
-            Resume();
+        {
+            if (!pauseOptions.TryHandlePause()) Resume();
+        }
         else if (!IsRunSuspended)
             ShowMenu(pauseMenu, resumeButton);
     }
@@ -368,7 +379,7 @@ public class Game : MonoBehaviour
 
         Character character = Player.RunCharacter;
         AudioClip clip = character != null ? character.PickDefeatClip() : null;
-        if (clip != null) effectsAudio.PlayOneShot(clip);
+        if (clip != null) voicesAudio.PlayOneShot(clip);
     }
 
     private void ShowMenu(CanvasGroup menu, Button firstButton)

@@ -9,7 +9,7 @@ using UnityEngine.UI;
 
 public class MainMenu : MonoBehaviour
 {
-    private enum View { Intro, Menu, Characters }
+    private enum View { Intro, Menu, Characters, Options }
 
     [SerializeField] private string gameScene = "Run";
     [SerializeField] private InputSystemUIInputModule uiInput;
@@ -20,14 +20,17 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private CanvasGroup menuButtons;
     [SerializeField] private GameObject quitDialog;
     [SerializeField] private Button playButton;
+    [SerializeField] private Button optionsButton;
     [SerializeField] private Button quitButton;
     [SerializeField] private Button cancelQuitButton;
     [SerializeField] private Button confirmQuitButton;
     [SerializeField] private CharacterSelectionMenu characterSelection;
     [SerializeField] private CanvasGroup characterSelectionBackdrop;
+    [SerializeField] private OptionsMenu optionsMenu;
     [SerializeField] private SceneCurtain curtain;
 
     private CanvasGroup characterButtons;
+    private CanvasGroup optionsPanel;
     private RectTransform viewport;
     private Vector2 promptBarPosition;
     private IDisposable anyButtonListener;
@@ -41,13 +44,18 @@ public class MainMenu : MonoBehaviour
         viewport = (RectTransform)transform;
         promptBarPosition = startPromptBar.anchoredPosition;
         characterButtons = characterSelection.GetComponent<CanvasGroup>();
+        optionsPanel = optionsMenu.GetComponent<CanvasGroup>();
         playButton.onClick.AddListener(Play);
+        optionsButton.onClick.AddListener(OpenOptions);
+        optionsMenu.BackButton.onClick.AddListener(ReturnToMenu);
         quitButton.onClick.AddListener(ShowQuitDialog);
         cancelQuitButton.onClick.AddListener(HideQuitDialog);
         confirmQuitButton.onClick.AddListener(Quit);
         characterSelection.BeginButton.onClick.AddListener(BeginRun);
         characterSelection.BackButton.onClick.AddListener(ReturnToMenu);
     }
+
+    private void Start() => optionsMenu.ApplySavedVolumes();
 
     private void OnEnable()
     {
@@ -80,13 +88,15 @@ public class MainMenu : MonoBehaviour
 
         if (quitDialog.activeSelf)
             HideQuitDialog();
-        else if (currentView == View.Characters)
+        else if (currentView == View.Characters || currentView == View.Options)
             ReturnToMenu();
         else
             StartCoroutine(SlideTo(View.Intro));
     }
 
     private void Play() => StartCoroutine(SlideTo(View.Characters));
+
+    private void OpenOptions() => StartCoroutine(SlideTo(View.Options));
 
     private void ReturnToMenu() => StartCoroutine(SlideTo(View.Menu));
 
@@ -95,10 +105,12 @@ public class MainMenu : MonoBehaviour
         if (sliding || loadingGame || nextView == currentView) yield break;
 
         sliding = true;
-        SetInput(menuButtons, false);
-        SetInput(characterButtons, false);
+        MenuSlide.SetInput(menuButtons, false);
+        MenuSlide.SetInput(characterButtons, false);
+        MenuSlide.SetInput(optionsPanel, false);
         EventSystem.current.SetSelectedGameObject(null);
 
+        bool returningFromOptions = currentView == View.Options;
         RectTransform outgoing = GetView(currentView);
         RectTransform incoming = GetView(nextView);
         Vector2 outgoingPosition = outgoing.anchoredPosition;
@@ -110,7 +122,7 @@ public class MainMenu : MonoBehaviour
             Vector2 exitSide = enteringSelection ? Vector2.right : Vector2.down;
             Vector2 entrySide = enteringSelection ? Vector2.down : Vector2.right;
 
-            yield return AnimateSlide(progress =>
+            yield return MenuSlide.Animate(slideDuration, progress =>
             {
                 outgoing.anchoredPosition = outgoingPosition + GetTravel(exitSide) * progress;
                 if (!enteringSelection) characterSelectionBackdrop.alpha = 1f - progress;
@@ -120,7 +132,7 @@ public class MainMenu : MonoBehaviour
             characterSelectionBackdrop.alpha = 0f;
             characterSelectionBackdrop.gameObject.SetActive(enteringSelection);
             ShowView(incoming, nextView, incomingPosition + GetTravel(entrySide));
-            yield return AnimateSlide(progress =>
+            yield return MenuSlide.Animate(slideDuration, progress =>
             {
                 incoming.anchoredPosition = incomingPosition + GetTravel(entrySide) * (1f - progress);
                 if (enteringSelection) characterSelectionBackdrop.alpha = progress;
@@ -129,7 +141,8 @@ public class MainMenu : MonoBehaviour
         else
         {
             bool returningToIntro = nextView == View.Intro;
-            Vector2 exitSide = returningToIntro ? Vector2.down : Vector2.up;
+            bool introTransition = currentView == View.Intro || returningToIntro;
+            Vector2 exitSide = returningToIntro || returningFromOptions ? Vector2.down : Vector2.up;
             if (returningToIntro)
             {
                 SetIntroPromptProgress(0f);
@@ -137,15 +150,15 @@ public class MainMenu : MonoBehaviour
             }
 
             ShowView(incoming, nextView, incomingPosition - GetTravel(exitSide));
-            yield return AnimateSlide(progress =>
+            yield return MenuSlide.Animate(slideDuration, progress =>
             {
                 Vector2 travel = GetTravel(exitSide);
                 outgoing.anchoredPosition = outgoingPosition + travel * progress;
                 incoming.anchoredPosition = incomingPosition - travel * (1f - progress);
-                SetIntroPromptProgress(returningToIntro ? progress : 1f - progress);
+                if (introTransition) SetIntroPromptProgress(returningToIntro ? progress : 1f - progress);
             });
             outgoing.gameObject.SetActive(false);
-            if (!returningToIntro) SetIntroPromptActive(false);
+            if (currentView == View.Intro) SetIntroPromptActive(false);
         }
 
         outgoing.anchoredPosition = outgoingPosition;
@@ -156,12 +169,16 @@ public class MainMenu : MonoBehaviour
         switch (nextView)
         {
             case View.Menu:
-                SetInput(menuButtons, true);
-                playButton.Select();
+                MenuSlide.SetInput(menuButtons, true);
+                (returningFromOptions ? optionsButton : playButton).Select();
                 break;
             case View.Characters:
-                SetInput(characterButtons, true);
+                MenuSlide.SetInput(characterButtons, true);
                 characterSelection.FocusSelection();
+                break;
+            case View.Options:
+                MenuSlide.SetInput(optionsPanel, true);
+                optionsMenu.FocusFirstControl();
                 break;
         }
     }
@@ -178,17 +195,6 @@ public class MainMenu : MonoBehaviour
         startPrompt.gameObject.SetActive(active);
     }
 
-    private IEnumerator AnimateSlide(Action<float> apply)
-    {
-        for (float elapsed = 0f; elapsed < slideDuration; elapsed += Time.unscaledDeltaTime)
-        {
-            apply(Mathf.SmoothStep(0f, 1f, elapsed / slideDuration));
-            yield return null;
-        }
-
-        apply(1f);
-    }
-
     private Vector2 GetTravel(Vector2 side) => Vector2.Scale(side, viewport.rect.size);
 
     private void ShowView(RectTransform view, View destination, Vector2 position)
@@ -202,14 +208,9 @@ public class MainMenu : MonoBehaviour
     {
         View.Intro => logo,
         View.Menu => (RectTransform)menuButtons.transform,
-        _ => (RectTransform)characterSelection.transform
+        View.Characters => (RectTransform)characterSelection.transform,
+        _ => (RectTransform)optionsMenu.transform
     };
-
-    private static void SetInput(CanvasGroup group, bool enabled)
-    {
-        group.interactable = enabled;
-        group.blocksRaycasts = enabled;
-    }
 
     private void BeginRun()
     {
@@ -218,7 +219,7 @@ public class MainMenu : MonoBehaviour
 
         Player.RunCharacter = slot.Character;
         loadingGame = true;
-        SetInput(characterButtons, false);
+        MenuSlide.SetInput(characterButtons, false);
     }
 
     private void ShowQuitDialog()

@@ -19,7 +19,7 @@ public class CharacterSelectionMenu : MonoBehaviour
     [SerializeField] private Button backButton;
     [SerializeField] private Camera previewCamera;
     [SerializeField] private Animator modelPrefab;
-    [SerializeField] private AudioMixerGroup effectsOutput;
+    [SerializeField] private AudioMixerGroup voicesOutput;
 
     private RenderTexture atlas;
     private CharacterSlot selectedSlot;
@@ -40,7 +40,7 @@ public class CharacterSelectionMenu : MonoBehaviour
         selectionAudio = gameObject.AddComponent<AudioSource>();
         selectionAudio.playOnAwake = false;
         selectionAudio.spatialBlend = 0f;
-        selectionAudio.outputAudioMixerGroup = effectsOutput;
+        selectionAudio.outputAudioMixerGroup = voicesOutput;
 
         atlas = new RenderTexture(PreviewPixels * Columns, PreviewPixels * Rows, 24)
         {

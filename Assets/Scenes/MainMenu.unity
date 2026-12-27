@@ -1611,6 +1611,7 @@ RectTransform:
   - {fileID: 1001603964}
   - {fileID: 1157800014}
   - {fileID: 698563885}
+  - {fileID: 1157800021}
   - {fileID: 1157800009}
   - {fileID: 1157800005}
   - {fileID: 1271353158}
@@ -1642,10 +1643,12 @@ MonoBehaviour:
   menuButtons: {fileID: 1001603965}
   quitDialog: {fileID: 1271353157}
   playButton: {fileID: 467656809}
+  optionsButton: {fileID: 2085722236}
   quitButton: {fileID: 1778552335}
   cancelQuitButton: {fileID: 978864564}
   confirmQuitButton: {fileID: 360863704}
   characterSelection: {fileID: 698563886}
+  optionsMenu: {fileID: 1157800022}
   characterSelectionBackdrop: {fileID: 1157800017}
   curtain: {fileID: 1441654452}
 --- !u!114 &559864277
@@ -1776,7 +1779,7 @@ MonoBehaviour:
   backButton: {fileID: 1206782035}
   previewCamera: {fileID: 511467329}
   modelPrefab: {fileID: 6690549511803566054, guid: b9aa4c0f3c877654ca127c4adff91e56, type: 3}
-  effectsOutput: {fileID: -1432318143534126646, guid: 61a3f7d07ca71da45aac49404d0f322c, type: 2}
+  voicesOutput: {fileID: 5278102754140949310, guid: 61a3f7d07ca71da45aac49404d0f322c, type: 2}
 --- !u!225 &698563887
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -4559,6 +4562,35 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2085722234}
   m_CullTransparentMesh: 1
+--- !u!1001 &1157800020
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 559864275}
+    m_Modifications: []
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: e50ff9f661b34899bf36ef4bf64369cd, type: 3}
+--- !u!224 &1157800021 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 100000001, guid: e50ff9f661b34899bf36ef4bf64369cd, type: 3}
+  m_PrefabInstance: {fileID: 1157800020}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1157800022 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 100000002, guid: e50ff9f661b34899bf36ef4bf64369cd, type: 3}
+  m_PrefabInstance: {fileID: 1157800020}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c203ba54c6b4cb8aefd333ce3c6b5ad, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::OptionsMenu
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
