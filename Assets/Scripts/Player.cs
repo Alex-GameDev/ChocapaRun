@@ -78,6 +78,7 @@ public class Player : MonoBehaviour
     }
     internal event Action<int> HealthChanged;
     internal event Action<int> Damaged;
+    internal event Action<int> ScorePenaltyIncurred;
     internal event Action CoinCollected;
     internal event Action MojitoCollected;
     internal event Action<MustangPowerup> SteeringWheelCollected;
@@ -190,6 +191,13 @@ public class Player : MonoBehaviour
             GameObject obstacle = item != null ? item.gameObject : other.gameObject;
             obstacle.SetActive(false);
             Destroy(obstacle);
+            return;
+        }
+
+        if (item != null && item.ScorePenalty > 0)
+        {
+            item.gameObject.SetActive(false);
+            ScorePenaltyIncurred?.Invoke(item.ScorePenalty);
             return;
         }
 

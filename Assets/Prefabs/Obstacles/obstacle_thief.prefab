@@ -84,6 +84,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: obstacle_thief
       objectReference: {fileID: 0}
+    - target: {fileID: 8602417556732776492, guid: e3440cd7c264df04d917d9747b8a3def, type: 3}
+      propertyPath: scorePenalty
+      value: 25
+      objectReference: {fileID: 0}
     - target: {fileID: 9007188836836512176, guid: e3440cd7c264df04d917d9747b8a3def, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.7

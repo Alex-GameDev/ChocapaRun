@@ -15,8 +15,10 @@ namespace Assets.Scripts
     {
         [SerializeField] string item_tag;
         [SerializeField] private RunElementKind kind;
+        [SerializeField, Min(0)] private int scorePenalty;
 
         public string ItemTag => item_tag;
         public RunElementKind Kind => kind;
+        internal int ScorePenalty => scorePenalty;
     }
 }

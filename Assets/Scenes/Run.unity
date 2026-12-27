@@ -4688,8 +4688,8 @@ MonoBehaviour:
   maxPowerupInterval: 120
   x_despawn_position: -40
   min_speed: 15
-  max_speed: 40
-  distanceAtMaxSpeed: 2500
+  max_speed: 45
+  distanceAtMaxSpeed: 10000
 --- !u!1 &1774653526
 GameObject:
   m_ObjectHideFlags: 0

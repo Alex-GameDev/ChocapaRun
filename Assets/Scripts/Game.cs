@@ -142,6 +142,7 @@ public class Game : MonoBehaviour
         pauseAction.performed += OnPausePressed;
 
         player.Damaged += OnPlayerDamaged;
+        player.ScorePenaltyIncurred += OnScorePenaltyIncurred;
         player.CoinCollected += OnCoinCollected;
         player.MojitoCollected += OnMojitoCollected;
         player.SteeringWheelCollected += OnSteeringWheelCollected;
@@ -192,6 +193,8 @@ public class Game : MonoBehaviour
         Score += CoinScore;
         if (coinClip != null) effectsAudio.PlayOneShot(coinClip, coinVolumeScale);
     }
+
+    private void OnScorePenaltyIncurred(int penalty) => Score = Mathf.Max(0, Score - penalty);
 
     private void OnMojitoCollected()
     {
