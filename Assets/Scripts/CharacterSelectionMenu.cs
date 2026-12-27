@@ -10,6 +10,8 @@ public class CharacterSelectionMenu : MonoBehaviour
     private const int Rows = 2;
     private const int PreviewPixels = 256;
     private const float PreviewDepth = 10f;
+    private const float HorizontalMarginFraction = 0.15f;
+    private const float VerticalMarginPixels = 30f;
     private static readonly int WalkState = Animator.StringToHash("Base Layer.Run");
 
     [SerializeField] private CharacterSlot[] slots;
@@ -22,6 +24,9 @@ public class CharacterSelectionMenu : MonoBehaviour
     private RenderTexture atlas;
     private CharacterSlot selectedSlot;
     private AudioSource selectionAudio;
+    private Canvas canvas;
+    private RectTransform frame;
+    private RectTransform viewport;
 
     internal Button BeginButton => beginButton;
     internal Button BackButton => backButton;
@@ -29,6 +34,9 @@ public class CharacterSelectionMenu : MonoBehaviour
 
     private void Awake()
     {
+        canvas = GetComponentInParent<Canvas>();
+        frame = (RectTransform)transform;
+        viewport = (RectTransform)frame.parent;
         selectionAudio = gameObject.AddComponent<AudioSource>();
         selectionAudio.playOnAwake = false;
         selectionAudio.spatialBlend = 0f;
@@ -63,7 +71,14 @@ public class CharacterSelectionMenu : MonoBehaviour
         }
     }
 
-    private void OnEnable() => previewCamera.gameObject.SetActive(true);
+    private void OnEnable()
+    {
+        FitLayout();
+        previewCamera.gameObject.SetActive(true);
+    }
+
+    private void LateUpdate() => FitLayout();
+
     private void OnDisable()
     {
         if (previewCamera != null) previewCamera.gameObject.SetActive(false);
@@ -76,14 +91,19 @@ public class CharacterSelectionMenu : MonoBehaviour
         Destroy(atlas);
     }
 
-    internal void Show()
-    {
-        gameObject.SetActive(true);
-        Select(slots[0]);
-        slots[0].Button.Select();
-    }
+    internal void PrepareSelection() => Select(slots[0]);
 
-    internal void LockInput() => GetComponent<CanvasGroup>().interactable = false;
+    internal void FocusSelection() => selectedSlot.Button.Select();
+
+    private void FitLayout()
+    {
+        float availableWidth = viewport.rect.width * (1f - 2f * HorizontalMarginFraction);
+        float availableHeight = viewport.rect.height - 2f * VerticalMarginPixels / canvas.scaleFactor;
+        Vector2 designSize = frame.rect.size;
+        float scale = Mathf.Max(0f, Mathf.Min(availableWidth / designSize.x, availableHeight / designSize.y));
+        if (!Mathf.Approximately(frame.localScale.x, scale))
+            frame.localScale = Vector3.one * scale;
+    }
 
     private void ConfirmSelection(CharacterSlot slot)
     {

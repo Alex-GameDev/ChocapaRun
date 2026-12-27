@@ -1,10 +1,22 @@
+using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.UI;
+using UnityEngine.InputSystem.Utilities;
 using UnityEngine.UI;
 
 public class MainMenu : MonoBehaviour
 {
+    private enum View { Intro, Menu, Characters }
+
     [SerializeField] private string gameScene = "Run";
+    [SerializeField] private InputSystemUIInputModule uiInput;
+    [SerializeField] private RectTransform logo;
+    [SerializeField] private CanvasGroup startPrompt;
+    [SerializeField] private RectTransform startPromptBar;
+    [SerializeField, Min(0.01f)] private float slideDuration = 0.45f;
     [SerializeField] private CanvasGroup menuButtons;
     [SerializeField] private GameObject quitDialog;
     [SerializeField] private Button playButton;
@@ -12,10 +24,23 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private Button cancelQuitButton;
     [SerializeField] private Button confirmQuitButton;
     [SerializeField] private CharacterSelectionMenu characterSelection;
+    [SerializeField] private CanvasGroup characterSelectionBackdrop;
     [SerializeField] private SceneCurtain curtain;
+
+    private CanvasGroup characterButtons;
+    private RectTransform viewport;
+    private Vector2 promptBarPosition;
+    private IDisposable anyButtonListener;
+    private View currentView;
+    private bool startPressed;
+    private bool sliding;
+    private bool loadingGame;
 
     private void Awake()
     {
+        viewport = (RectTransform)transform;
+        promptBarPosition = startPromptBar.anchoredPosition;
+        characterButtons = characterSelection.GetComponent<CanvasGroup>();
         playButton.onClick.AddListener(Play);
         quitButton.onClick.AddListener(ShowQuitDialog);
         cancelQuitButton.onClick.AddListener(HideQuitDialog);
@@ -24,10 +49,166 @@ public class MainMenu : MonoBehaviour
         characterSelection.BackButton.onClick.AddListener(ReturnToMenu);
     }
 
-    private void Play()
+    private void OnEnable()
     {
-        menuButtons.gameObject.SetActive(false);
-        characterSelection.Show();
+        anyButtonListener = InputSystem.onAnyButtonPress.Call(_ =>
+        {
+            if (currentView == View.Intro && !sliding) startPressed = true;
+        });
+    }
+
+    private void OnDisable()
+    {
+        anyButtonListener?.Dispose();
+        startPressed = false;
+    }
+
+    private void LateUpdate()
+    {
+        if (sliding || loadingGame) return;
+
+        if (currentView == View.Intro)
+        {
+            if (!startPressed && !uiInput.leftClick.action.WasPressedThisFrame()) return;
+
+            startPressed = false;
+            StartCoroutine(SlideTo(View.Menu));
+            return;
+        }
+
+        if (!uiInput.cancel.action.WasPressedThisFrame()) return;
+
+        if (quitDialog.activeSelf)
+            HideQuitDialog();
+        else if (currentView == View.Characters)
+            ReturnToMenu();
+        else
+            StartCoroutine(SlideTo(View.Intro));
+    }
+
+    private void Play() => StartCoroutine(SlideTo(View.Characters));
+
+    private void ReturnToMenu() => StartCoroutine(SlideTo(View.Menu));
+
+    private IEnumerator SlideTo(View nextView)
+    {
+        if (sliding || loadingGame || nextView == currentView) yield break;
+
+        sliding = true;
+        SetInput(menuButtons, false);
+        SetInput(characterButtons, false);
+        EventSystem.current.SetSelectedGameObject(null);
+
+        RectTransform outgoing = GetView(currentView);
+        RectTransform incoming = GetView(nextView);
+        Vector2 outgoingPosition = outgoing.anchoredPosition;
+        Vector2 incomingPosition = incoming.anchoredPosition;
+
+        if (currentView == View.Characters || nextView == View.Characters)
+        {
+            bool enteringSelection = nextView == View.Characters;
+            Vector2 exitSide = enteringSelection ? Vector2.right : Vector2.down;
+            Vector2 entrySide = enteringSelection ? Vector2.down : Vector2.right;
+
+            yield return AnimateSlide(progress =>
+            {
+                outgoing.anchoredPosition = outgoingPosition + GetTravel(exitSide) * progress;
+                if (!enteringSelection) characterSelectionBackdrop.alpha = 1f - progress;
+            });
+            outgoing.gameObject.SetActive(false);
+
+            characterSelectionBackdrop.alpha = 0f;
+            characterSelectionBackdrop.gameObject.SetActive(enteringSelection);
+            ShowView(incoming, nextView, incomingPosition + GetTravel(entrySide));
+            yield return AnimateSlide(progress =>
+            {
+                incoming.anchoredPosition = incomingPosition + GetTravel(entrySide) * (1f - progress);
+                if (enteringSelection) characterSelectionBackdrop.alpha = progress;
+            });
+        }
+        else
+        {
+            bool returningToIntro = nextView == View.Intro;
+            Vector2 exitSide = returningToIntro ? Vector2.down : Vector2.up;
+            if (returningToIntro)
+            {
+                SetIntroPromptProgress(0f);
+                SetIntroPromptActive(true);
+            }
+
+            ShowView(incoming, nextView, incomingPosition - GetTravel(exitSide));
+            yield return AnimateSlide(progress =>
+            {
+                Vector2 travel = GetTravel(exitSide);
+                outgoing.anchoredPosition = outgoingPosition + travel * progress;
+                incoming.anchoredPosition = incomingPosition - travel * (1f - progress);
+                SetIntroPromptProgress(returningToIntro ? progress : 1f - progress);
+            });
+            outgoing.gameObject.SetActive(false);
+            if (!returningToIntro) SetIntroPromptActive(false);
+        }
+
+        outgoing.anchoredPosition = outgoingPosition;
+        incoming.anchoredPosition = incomingPosition;
+        currentView = nextView;
+        sliding = false;
+
+        switch (nextView)
+        {
+            case View.Menu:
+                SetInput(menuButtons, true);
+                playButton.Select();
+                break;
+            case View.Characters:
+                SetInput(characterButtons, true);
+                characterSelection.FocusSelection();
+                break;
+        }
+    }
+
+    private void SetIntroPromptProgress(float visibility)
+    {
+        startPrompt.alpha = visibility;
+        startPromptBar.anchoredPosition = promptBarPosition + GetTravel(Vector2.left) * (1f - visibility);
+    }
+
+    private void SetIntroPromptActive(bool active)
+    {
+        startPromptBar.gameObject.SetActive(active);
+        startPrompt.gameObject.SetActive(active);
+    }
+
+    private IEnumerator AnimateSlide(Action<float> apply)
+    {
+        for (float elapsed = 0f; elapsed < slideDuration; elapsed += Time.unscaledDeltaTime)
+        {
+            apply(Mathf.SmoothStep(0f, 1f, elapsed / slideDuration));
+            yield return null;
+        }
+
+        apply(1f);
+    }
+
+    private Vector2 GetTravel(Vector2 side) => Vector2.Scale(side, viewport.rect.size);
+
+    private void ShowView(RectTransform view, View destination, Vector2 position)
+    {
+        view.anchoredPosition = position;
+        view.gameObject.SetActive(true);
+        if (destination == View.Characters) characterSelection.PrepareSelection();
+    }
+
+    private RectTransform GetView(View view) => view switch
+    {
+        View.Intro => logo,
+        View.Menu => (RectTransform)menuButtons.transform,
+        _ => (RectTransform)characterSelection.transform
+    };
+
+    private static void SetInput(CanvasGroup group, bool enabled)
+    {
+        group.interactable = enabled;
+        group.blocksRaycasts = enabled;
     }
 
     private void BeginRun()
@@ -36,14 +217,8 @@ public class MainMenu : MonoBehaviour
         if (slot == null || !curtain.TryLoadScene(gameScene)) return;
 
         Player.RunCharacter = slot.Character;
-        characterSelection.LockInput();
-    }
-
-    private void ReturnToMenu()
-    {
-        characterSelection.gameObject.SetActive(false);
-        menuButtons.gameObject.SetActive(true);
-        playButton.Select();
+        loadingGame = true;
+        SetInput(characterButtons, false);
     }
 
     private void ShowQuitDialog()
