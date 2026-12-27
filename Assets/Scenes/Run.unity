@@ -1607,7 +1607,7 @@ Transform:
   m_GameObject: {fileID: 610890337}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 867.638, y: 636.76373, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1625,6 +1625,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: caf7a9b1434958547a0f63827148f0be, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game
+  obstacleTrials:
+  - {fileID: 3146996120487001226, guid: d30c49e326b64edab0ef2fa100c0ad7a, type: 3}
   player: {fileID: 207627771}
   gameOverMenu: {fileID: 1505249743}
   rankProgressBar: {fileID: 934458773}
@@ -4404,9 +4406,8 @@ MonoBehaviour:
   - {fileID: 1999998273}
   - {fileID: 6213623}
   - {fileID: 1353732876}
-  trials: []
-  heart: {fileID: 8998451536491286362, guid: 04f20634aa2d43bc8234ee7008d0b6ca, type: 3}
-  heartChance: 0.04
+  minPowerupInterval: 30
+  maxPowerupInterval: 120
   x_despawn_position: -40
   min_speed: 15
   max_speed: 40

@@ -1,5 +1,4 @@
 using System;
-using Assets.Scripts;
 using UnityEngine;
 
 [Flags]
@@ -48,7 +47,7 @@ public class ObstacleTrial : MonoBehaviour
         (row.transform.childCount > 0 || row.GetComponent<Renderer>() != null ||
             row.GetComponent<Collider2D>() != null || row.GetComponent<ObstacleResolver>() != null);
 
-    internal void Place(Lanes lanes, System.Random random, RunElement heart, float heartChance)
+    internal void Place(Lanes lanes, System.Random random, float healthFraction)
     {
         GenerationPattern allowed = pattern & GenerationPattern.Any;
         int[] mapping = LaneMappings[0].Lanes;
@@ -71,20 +70,12 @@ public class ObstacleTrial : MonoBehaviour
             foreach (var resolver in row.GetComponentsInChildren<ObstacleResolver>())
                 resolver.Generate(random);
 
-            if (heart != null && heartChance > 0f)
+            foreach (var coin in row.GetComponentsInChildren<CoinWithHeartChance>())
             {
-                foreach (var coin in row.GetComponentsInChildren<RunElement>())
-                {
-                    if (coin.Kind != RunElementKind.Coin || random.NextDouble() >= heartChance)
-                        continue;
+                if (!coin.isActiveAndEnabled) continue;
 
-                    var replacement = Instantiate(heart, coin.transform.parent, false);
-                    replacement.transform.SetLocalPositionAndRotation(
-                        coin.transform.localPosition, coin.transform.localRotation);
-                    replacement.transform.localScale = coin.transform.localScale;
-                    coin.gameObject.SetActive(false);
-                    Destroy(coin.gameObject);
-                }
+                GameObject pickup = coin.Resolve(healthFraction, random);
+                if (coin.gameObject == row) row = pickup;
             }
 
             // Prefab rows run top to bottom. Lanes indexes gameplay lanes bottom to top.

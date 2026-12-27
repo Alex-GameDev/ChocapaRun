@@ -1,13 +1,6 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using Assets.Scripts;
-#if UNITY_EDITOR
-using UnityEditor;
-using UnityEditor.Build;
-using UnityEditor.Build.Reporting;
-using UnityEngine.SceneManagement;
-#endif
 
 public class ObstacleSpawner : MonoBehaviour
 {
@@ -15,11 +8,6 @@ public class ObstacleSpawner : MonoBehaviour
     [SerializeField] private Game game;
     [SerializeField] private Lanes lanes;
     [SerializeField] private List<RoadScroller> roadScrollers;
-    [SerializeField, HideInInspector] private ObstacleTrial[] trials = Array.Empty<ObstacleTrial>();
-
-    [Header("Pickups")]
-    [SerializeField] private RunElement heart;
-    [SerializeField, Range(0f, 1f)] private float heartChance = .04f;
 
     [Header("Powerups")]
     [SerializeField, Min(0.1f)] private float minPowerupInterval = 30f;
@@ -34,6 +22,7 @@ public class ObstacleSpawner : MonoBehaviour
     public int RunSeed { get; private set; }
 
     private readonly List<ObstacleTrial> activeTrials = new();
+    private readonly List<ObstacleTrial> trials = new();
     private System.Random random;
     private ObstacleTrial nextTrial;
     private float distanceUntilNextTrial;
@@ -44,13 +33,15 @@ public class ObstacleSpawner : MonoBehaviour
 
     private void Start()
     {
-#if UNITY_EDITOR
-        trials = FindTrialPrefabs();
-#endif
         RunSeed = Guid.NewGuid().GetHashCode();
         random = new System.Random(RunSeed);
-        foreach (ObstacleTrial trial in trials)
+        foreach (ObstacleTrial trial in game.ObstacleTrials)
         {
+            if (trial == null || !trial.gameObject.activeSelf || !trial.enabled ||
+                !trial.HasContent || trial.SpawnWeight <= 0f || trials.Contains(trial))
+                continue;
+
+            trials.Add(trial);
             if (trial.IsPowerup)
                 powerupTrialWeight += trial.SpawnWeight;
             else
@@ -94,7 +85,7 @@ public class ObstacleSpawner : MonoBehaviour
         while (nextTrial != null && distanceUntilNextTrial <= 0f)
         {
             ObstacleTrial trial = Instantiate(nextTrial, transform);
-            trial.Place(lanes, random, heart, heartChance);
+            trial.Place(lanes, random, game.PlayerHealthFraction);
             Physics2D.SyncTransforms();
             var (left, right) = trial.GetHorizontalBounds();
 
@@ -152,45 +143,4 @@ public class ObstacleSpawner : MonoBehaviour
         return null;
     }
 
-#if UNITY_EDITOR
-    internal static ObstacleTrial[] FindTrialPrefabs()
-    {
-        var prefabs = new List<ObstacleTrial>();
-        string[] guids = AssetDatabase.FindAssets("t:Prefab", new[] { "Assets/Prefabs/Obstacles" });
-        Array.Sort(guids, StringComparer.Ordinal);
-        foreach (string guid in guids)
-        {
-            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GUIDToAssetPath(guid));
-            if (prefab != null && prefab.activeSelf &&
-                prefab.TryGetComponent(out ObstacleTrial trial) && trial.enabled && trial.HasContent && trial.SpawnWeight > 0f)
-                prefabs.Add(trial);
-        }
-
-        return prefabs.ToArray();
-    }
-
-    internal void SetBuildTrials(ObstacleTrial[] buildTrials) => trials = buildTrials;
-#endif
 }
-
-#if UNITY_EDITOR
-public sealed class ObstacleTrialBuildProcessor : IProcessSceneWithReport
-{
-    public int callbackOrder => 0;
-
-    public void OnProcessScene(Scene scene, BuildReport report)
-    {
-        if (report == null) return;
-
-        ObstacleTrial[] trials = null;
-        foreach (GameObject root in scene.GetRootGameObjects())
-        {
-            foreach (var spawner in root.GetComponentsInChildren<ObstacleSpawner>(true))
-            {
-                trials ??= ObstacleSpawner.FindTrialPrefabs();
-                spawner.SetBuildTrials(trials);
-            }
-        }
-    }
-}
-#endif

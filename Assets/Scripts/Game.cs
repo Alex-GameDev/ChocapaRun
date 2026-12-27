@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.EventSystems;
@@ -16,6 +17,9 @@ public class Game : MonoBehaviour
     private const int MasterScore = ((int)ScoreRank.Master - (int)ScoreRank.Iron) * DivisionsPerRank * PointsPerDivision;
     private const int GrandmasterPoints = 500;
     private const int ChallengerPoints = 1000;
+
+    [Header("Obstacle Trials")]
+    [SerializeField] private ObstacleTrial[] obstacleTrials = Array.Empty<ObstacleTrial>();
 
     [Header("Run Menus")]
     [SerializeField] private Player player;
@@ -81,6 +85,8 @@ public class Game : MonoBehaviour
     public int Score { get; private set; }
     internal double DistanceTraveled { get; private set; }
     internal bool IsRunSuspended => activeMenu is not null || hitFreeze != null;
+    internal IReadOnlyList<ObstacleTrial> ObstacleTrials => obstacleTrials;
+    internal float PlayerHealthFraction => (float)player.CurrentHealth / Player.MaxHealth;
 
     internal (ScoreRank Rank, int Division, int Points, float BarFill) GetRankProgress()
     {

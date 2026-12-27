@@ -15,4 +15,5 @@ MonoBehaviour:
   skinLabel: mangalex
   selectionClips:
   - {fileID: 8300000, guid: d5527b8760650a04aa20572ec67f1486, type: 3}
-  defeatClips: []
+  defeatClips:
+  - {fileID: 8300000, guid: 08ef130f4501817499458f5435aeeb28, type: 3}

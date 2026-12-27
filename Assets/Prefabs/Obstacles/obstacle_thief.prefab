@@ -50,15 +50,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4671227481426808583, guid: e3440cd7c264df04d917d9747b8a3def, type: 3}
       propertyPath: m_Size.x
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4671227481426808583, guid: e3440cd7c264df04d917d9747b8a3def, type: 3}
       propertyPath: m_Size.y
-      value: 3
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 4671227481426808583, guid: e3440cd7c264df04d917d9747b8a3def, type: 3}
       propertyPath: m_Offset.y
-      value: 1
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 6065438221071913503, guid: e3440cd7c264df04d917d9747b8a3def, type: 3}
       propertyPath: m_Size.x
@@ -82,7 +82,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7205424202737876799, guid: e3440cd7c264df04d917d9747b8a3def, type: 3}
       propertyPath: m_Name
-      value: pine_01
+      value: obstacle_thief
       objectReference: {fileID: 0}
     - target: {fileID: 9007188836836512176, guid: e3440cd7c264df04d917d9747b8a3def, type: 3}
       propertyPath: m_LocalScale.x
