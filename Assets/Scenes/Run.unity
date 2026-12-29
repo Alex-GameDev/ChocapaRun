@@ -1658,6 +1658,7 @@ MonoBehaviour:
   pauseRestartButton: {fileID: 1612667536}
   pauseMainMenuButton: {fileID: 442354551}
   pauseOptions: {fileID: 1157800103}
+  leaderboardSettings: {fileID: 11400000, guid: 97acae4bfb7043c7999e0a51e2705c9b, type: 2}
   soundtrackSource: {fileID: 610890340}
   soundtrack:
   - {fileID: 8300000, guid: 48c0ed0d064ad4a49b55be93af66f6c1, type: 3}

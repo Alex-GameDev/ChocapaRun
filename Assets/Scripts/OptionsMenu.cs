@@ -28,6 +28,8 @@ public sealed class OptionsMenu : MonoBehaviour
 
     private RectTransform panel;
     private RectTransform viewport;
+    private Toggle publishScores;
+    private InputField playerName;
     private bool settingsChanged;
 
     internal Button BackButton => backButton;
@@ -39,6 +41,7 @@ public sealed class OptionsMenu : MonoBehaviour
         Bind(music, MusicVolume);
         Bind(effects, EffectsVolume);
         Bind(voices, VoicesVolume);
+        BuildLeaderboardControls();
         creditsButton.onClick.AddListener(OpenCredits);
     }
 
@@ -47,6 +50,8 @@ public sealed class OptionsMenu : MonoBehaviour
         Refresh(music, MusicVolume);
         Refresh(effects, EffectsVolume);
         Refresh(voices, VoicesVolume);
+        publishScores.SetIsOnWithoutNotify(OnlineLeaderboard.PublishScores);
+        playerName.SetTextWithoutNotify(OnlineLeaderboard.PlayerName);
         creditsButton.interactable = TryGetCreditsUrl(out _);
         Navigation navigation = backButton.navigation;
         navigation.selectOnRight = creditsButton.interactable ? creditsButton : null;
@@ -71,6 +76,65 @@ public sealed class OptionsMenu : MonoBehaviour
         ApplyVolume(MusicVolume, GetVolume(MusicVolume));
         ApplyVolume(EffectsVolume, GetVolume(EffectsVolume));
         ApplyVolume(VoicesVolume, GetVolume(VoicesVolume));
+    }
+
+    private void BuildLeaderboardControls()
+    {
+        Font font = backButton.GetComponentInChildren<Text>(true).font;
+        LeaderboardMenu.CreateText(panel, font, "Clasificación en línea", 0, -89, 540, 40, 30, TextAnchor.MiddleLeft);
+
+        var toggleRect = LeaderboardMenu.CreateRect(panel, "Publicar puntuaciones", 0, -136, 540, 44);
+        var background = LeaderboardMenu.CreateRect(toggleRect, "Casilla", -250, 0, 34, 34).gameObject.AddComponent<Image>();
+        background.color = new Color32(214, 225, 247, 255);
+        var checkmark = LeaderboardMenu.CreateRect(toggleRect, "Marca", -250, 0, 20, 20).gameObject.AddComponent<Image>();
+        checkmark.color = new Color32(29, 65, 111, 255);
+        checkmark.raycastTarget = false;
+        Text toggleLabel = LeaderboardMenu.CreateText(toggleRect, font, "Publicar mis puntuaciones", 20, 0, 480, 44, 25,
+            TextAnchor.MiddleLeft);
+        toggleLabel.raycastTarget = true;
+        publishScores = toggleRect.gameObject.AddComponent<Toggle>();
+        publishScores.targetGraphic = background;
+        publishScores.graphic = checkmark;
+        publishScores.onValueChanged.AddListener(value =>
+        {
+            OnlineLeaderboard.PublishScores = value;
+            settingsChanged = true;
+        });
+
+        LeaderboardMenu.CreateText(panel, font, "Nombre público", -160, -185, 220, 42, 25, TextAnchor.MiddleLeft);
+        var inputRect = LeaderboardMenu.CreateRect(panel, "Nombre público", 112, -185, 316, 44);
+        var inputBackground = inputRect.gameObject.AddComponent<Image>();
+        inputBackground.color = new Color32(73, 91, 124, 255);
+        Text inputText = LeaderboardMenu.CreateText(inputRect, font, "", 0, 0, 292, 40, 25, TextAnchor.MiddleLeft);
+        inputText.resizeTextForBestFit = false;
+        playerName = inputRect.gameObject.AddComponent<InputField>();
+        playerName.targetGraphic = inputBackground;
+        playerName.textComponent = inputText;
+        playerName.characterLimit = OnlineLeaderboard.NameLimit;
+        playerName.onValueChanged.AddListener(value =>
+        {
+            OnlineLeaderboard.PlayerName = value;
+            settingsChanged = true;
+        });
+        playerName.onEndEdit.AddListener(_ => playerName.SetTextWithoutNotify(OnlineLeaderboard.PlayerName));
+
+        Navigation navigation = voices.slider.navigation;
+        navigation.selectOnDown = publishScores;
+        voices.slider.navigation = navigation;
+        publishScores.navigation = new Navigation
+        {
+            mode = Navigation.Mode.Explicit, selectOnUp = voices.slider, selectOnDown = playerName
+        };
+        playerName.navigation = new Navigation
+        {
+            mode = Navigation.Mode.Explicit, selectOnUp = publishScores, selectOnDown = backButton
+        };
+        navigation = backButton.navigation;
+        navigation.selectOnUp = playerName;
+        backButton.navigation = navigation;
+        navigation = creditsButton.navigation;
+        navigation.selectOnUp = playerName;
+        creditsButton.navigation = navigation;
     }
 
     private void Bind(VolumeControl control, string parameter)

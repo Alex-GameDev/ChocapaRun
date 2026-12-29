@@ -9,7 +9,7 @@ using UnityEngine.UI;
 
 public class MainMenu : MonoBehaviour
 {
-    private enum View { Intro, Menu, Characters, Options }
+    private enum View { Intro, Menu, Characters, Leaderboard, Options }
 
     [SerializeField] private string gameScene = "Run";
     [SerializeField] private InputSystemUIInputModule uiInput;
@@ -20,6 +20,8 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private CanvasGroup menuButtons;
     [SerializeField] private GameObject quitDialog;
     [SerializeField] private Button playButton;
+    [SerializeField] private Button leaderboardButton;
+    [SerializeField] private LeaderboardSettings leaderboardSettings;
     [SerializeField] private Button optionsButton;
     [SerializeField] private Button quitButton;
     [SerializeField] private Button cancelQuitButton;
@@ -31,6 +33,7 @@ public class MainMenu : MonoBehaviour
 
     private CanvasGroup characterButtons;
     private CanvasGroup optionsPanel;
+    private LeaderboardMenu leaderboardMenu;
     private RectTransform viewport;
     private Vector2 promptBarPosition;
     private IDisposable anyButtonListener;
@@ -45,7 +48,12 @@ public class MainMenu : MonoBehaviour
         promptBarPosition = startPromptBar.anchoredPosition;
         characterButtons = characterSelection.GetComponent<CanvasGroup>();
         optionsPanel = optionsMenu.GetComponent<CanvasGroup>();
+        if (leaderboardButton == null) leaderboardButton = CreateLeaderboardButton();
+        leaderboardMenu = new LeaderboardMenu(leaderboardSettings.CreateClient(), viewport, leaderboardButton,
+            optionsMenu.GetComponent<Image>().color);
         playButton.onClick.AddListener(Play);
+        leaderboardButton.onClick.AddListener(OpenLeaderboard);
+        leaderboardMenu.BackButton.onClick.AddListener(ReturnToMenu);
         optionsButton.onClick.AddListener(OpenOptions);
         optionsMenu.BackButton.onClick.AddListener(ReturnToMenu);
         quitButton.onClick.AddListener(ShowQuitDialog);
@@ -53,6 +61,36 @@ public class MainMenu : MonoBehaviour
         confirmQuitButton.onClick.AddListener(Quit);
         characterSelection.BeginButton.onClick.AddListener(BeginRun);
         characterSelection.BackButton.onClick.AddListener(ReturnToMenu);
+    }
+
+    private Button CreateLeaderboardButton()
+    {
+        var optionsRect = (RectTransform)optionsButton.transform;
+        var playRect = (RectTransform)playButton.transform;
+        var quitRect = (RectTransform)quitButton.transform;
+        float buttonStep = optionsRect.anchoredPosition.y - quitRect.anchoredPosition.y;
+        Vector2 position = optionsRect.anchoredPosition + Vector2.up * buttonStep;
+        playRect.anchoredPosition = position + Vector2.up * buttonStep;
+
+        Button button = Instantiate(optionsButton, optionsRect.parent);
+        button.name = "Leaderboard";
+        button.transform.SetSiblingIndex(optionsRect.GetSiblingIndex());
+        ((RectTransform)button.transform).anchoredPosition = position;
+        button.GetComponentInChildren<Text>(true).text = "Ver puntuaciones";
+
+        Navigation navigation = optionsButton.navigation;
+        button.navigation = new Navigation
+        {
+            mode = Navigation.Mode.Explicit,
+            selectOnUp = playButton, selectOnDown = optionsButton,
+            selectOnLeft = playButton, selectOnRight = optionsButton
+        };
+        navigation.selectOnUp = navigation.selectOnLeft = button;
+        optionsButton.navigation = navigation;
+        navigation = playButton.navigation;
+        navigation.selectOnDown = navigation.selectOnRight = button;
+        playButton.navigation = navigation;
+        return button;
     }
 
     private void Start() => optionsMenu.ApplySavedVolumes();
@@ -88,7 +126,7 @@ public class MainMenu : MonoBehaviour
 
         if (quitDialog.activeSelf)
             HideQuitDialog();
-        else if (currentView == View.Characters || currentView == View.Options)
+        else if (currentView == View.Characters || currentView == View.Options || currentView == View.Leaderboard)
             ReturnToMenu();
         else
             StartCoroutine(SlideTo(View.Intro));
@@ -97,6 +135,8 @@ public class MainMenu : MonoBehaviour
     private void Play() => StartCoroutine(SlideTo(View.Characters));
 
     private void OpenOptions() => StartCoroutine(SlideTo(View.Options));
+
+    private void OpenLeaderboard() => StartCoroutine(SlideTo(View.Leaderboard));
 
     private void ReturnToMenu() => StartCoroutine(SlideTo(View.Menu));
 
@@ -108,9 +148,11 @@ public class MainMenu : MonoBehaviour
         MenuSlide.SetInput(menuButtons, false);
         MenuSlide.SetInput(characterButtons, false);
         MenuSlide.SetInput(optionsPanel, false);
+        MenuSlide.SetInput(leaderboardMenu.Panel, false);
         EventSystem.current.SetSelectedGameObject(null);
 
-        bool returningFromOptions = currentView == View.Options;
+        View previousView = currentView;
+        if (previousView == View.Leaderboard) leaderboardMenu.CancelPageDisplay();
         RectTransform outgoing = GetView(currentView);
         RectTransform incoming = GetView(nextView);
         Vector2 outgoingPosition = outgoing.anchoredPosition;
@@ -142,7 +184,8 @@ public class MainMenu : MonoBehaviour
         {
             bool returningToIntro = nextView == View.Intro;
             bool introTransition = currentView == View.Intro || returningToIntro;
-            Vector2 exitSide = returningToIntro || returningFromOptions ? Vector2.down : Vector2.up;
+            Vector2 exitSide = returningToIntro || previousView == View.Options || previousView == View.Leaderboard
+                ? Vector2.down : Vector2.up;
             if (returningToIntro)
             {
                 SetIntroPromptProgress(0f);
@@ -170,7 +213,13 @@ public class MainMenu : MonoBehaviour
         {
             case View.Menu:
                 MenuSlide.SetInput(menuButtons, true);
-                (returningFromOptions ? optionsButton : playButton).Select();
+                Button selectedButton = previousView switch
+                {
+                    View.Options => optionsButton,
+                    View.Leaderboard => leaderboardButton,
+                    _ => playButton
+                };
+                selectedButton.Select();
                 break;
             case View.Characters:
                 MenuSlide.SetInput(characterButtons, true);
@@ -179,6 +228,10 @@ public class MainMenu : MonoBehaviour
             case View.Options:
                 MenuSlide.SetInput(optionsPanel, true);
                 optionsMenu.FocusFirstControl();
+                break;
+            case View.Leaderboard:
+                MenuSlide.SetInput(leaderboardMenu.Panel, true);
+                leaderboardMenu.LoadFirstPage();
                 break;
         }
     }
@@ -209,6 +262,7 @@ public class MainMenu : MonoBehaviour
         View.Intro => logo,
         View.Menu => (RectTransform)menuButtons.transform,
         View.Characters => (RectTransform)characterSelection.transform,
+        View.Leaderboard => (RectTransform)leaderboardMenu.Panel.transform,
         _ => (RectTransform)optionsMenu.transform
     };
 

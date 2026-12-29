@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.EventSystems;
@@ -37,6 +38,9 @@ public class Game : MonoBehaviour
     [SerializeField] private Button pauseRestartButton;
     [SerializeField] private Button pauseMainMenuButton;
     [SerializeField] private PauseOptionsMenu pauseOptions;
+
+    [Header("UGS Leaderboards")]
+    [SerializeField] private LeaderboardSettings leaderboardSettings;
 
     [Header("Soundtrack")]
     [SerializeField] private AudioSource soundtrackSource;
@@ -80,6 +84,8 @@ public class Game : MonoBehaviour
     private float mustangTimeRemaining;
     private float mustangSpeedMultiplier;
     private float mustangFadeDuration;
+    private OnlineLeaderboard leaderboard;
+    private LeaderboardMenu leaderboardMenu;
 
     private AudioSource BackgroundMusic => mustangTimeRemaining > 0f && mustangAudio.clip != null
         ? mustangAudio
@@ -146,6 +152,8 @@ public class Game : MonoBehaviour
         player.CoinCollected += OnCoinCollected;
         player.MojitoCollected += OnMojitoCollected;
         player.SteeringWheelCollected += OnSteeringWheelCollected;
+        leaderboard = leaderboardSettings.CreateClient();
+        leaderboardMenu = new LeaderboardMenu(leaderboard, restartButton, mainMenuButton, OpenLeaderboard);
         restartButton.onClick.AddListener(Restart);
         mainMenuButton.onClick.AddListener(ReturnToMainMenu);
         openPauseButton.onClick.AddListener(TogglePause);
@@ -316,7 +324,11 @@ public class Game : MonoBehaviour
     {
         if (sceneLoad != null) return;
 
-        if (activeMenu == pauseMenu)
+        if (activeMenu == gameOverMenu && leaderboardMenu.IsOpen)
+        {
+            leaderboardMenu.Close();
+        }
+        else if (activeMenu == pauseMenu)
         {
             if (!pauseOptions.TryHandlePause()) Resume();
         }
@@ -371,6 +383,8 @@ public class Game : MonoBehaviour
 
     private void ShowDefeat()
     {
+        if (activeMenu == gameOverMenu) return;
+
         ClearMojito();
         ClearMustang();
         var (rank, division, points, _) = GetRankProgress();
@@ -380,9 +394,39 @@ public class Game : MonoBehaviour
         resultDistanceLabel.text = HealthBar.FormatDistance((long)DistanceTraveled);
         ShowMenu(gameOverMenu, restartButton);
 
+        if (OnlineLeaderboard.PublishScores)
+            leaderboardMenu.Submission = SubmitScoreAsync(Score, OnlineLeaderboard.PlayerName);
+
         Character character = Player.RunCharacter;
         AudioClip clip = character != null ? character.PickDefeatClip() : null;
         if (clip != null) voicesAudio.PlayOneShot(clip);
+    }
+
+    private void OpenLeaderboard()
+    {
+        if (activeMenu == gameOverMenu && sceneLoad == null) leaderboardMenu.Open();
+    }
+
+    private async Task SubmitScoreAsync(int score, string playerName)
+    {
+        Text status = leaderboardMenu.SubmissionStatus;
+        if (!leaderboard.IsConfigured)
+        {
+            status.text = "La clasificación en línea no está configurada.";
+            return;
+        }
+
+        status.text = "Enviando puntuación…";
+        try
+        {
+            await leaderboard.SubmitAsync(score, playerName);
+            if (status != null) status.text = "Puntuación enviada.";
+        }
+        catch (Exception exception)
+        {
+            Debug.LogWarning($"No se pudo enviar la puntuación a UGS. {exception.Message}");
+            if (status != null) status.text = "No se pudo enviar la puntuación.";
+        }
     }
 
     private void ShowMenu(CanvasGroup menu, Button firstButton)
