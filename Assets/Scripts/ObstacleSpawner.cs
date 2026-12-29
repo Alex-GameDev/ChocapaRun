@@ -7,7 +7,7 @@ public class ObstacleSpawner : MonoBehaviour
     [Header("References")]
     [SerializeField] private Game game;
     [SerializeField] private Lanes lanes;
-    [SerializeField] private List<RoadScroller> roadScrollers;
+    [SerializeField] private List<ParallaxLayer> parallaxLayers;
 
     [Header("Powerups")]
     [SerializeField, Min(0.1f)] private float minPowerupInterval = 30f;
@@ -64,8 +64,8 @@ public class ObstacleSpawner : MonoBehaviour
         foreach (ObstacleTrial trial in activeTrials)
             trial.transform.position += distance * Vector3.left;
 
-        foreach (var roadScroller in roadScrollers)
-            roadScroller.Scroll(distance);
+        foreach (ParallaxLayer layer in parallaxLayers)
+            layer.SetRunDistance(game.DistanceTraveled);
     }
 
     private void LateUpdate()
