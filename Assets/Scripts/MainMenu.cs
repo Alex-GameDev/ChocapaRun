@@ -29,6 +29,7 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private CharacterSelectionMenu characterSelection;
     [SerializeField] private CanvasGroup characterSelectionBackdrop;
     [SerializeField] private OptionsMenu optionsMenu;
+    [SerializeField] private AudioSource backgroundMusic;
     [SerializeField] private SceneCurtain curtain;
 
     private CanvasGroup characterButtons;
@@ -93,7 +94,11 @@ public class MainMenu : MonoBehaviour
         return button;
     }
 
-    private void Start() => optionsMenu.ApplySavedVolumes();
+    private void Start()
+    {
+        optionsMenu.ApplySavedVolumes();
+        if (backgroundMusic != null) backgroundMusic.Play();
+    }
 
     private void OnEnable()
     {

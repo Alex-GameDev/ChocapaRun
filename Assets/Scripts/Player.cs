@@ -1,7 +1,9 @@
 using System;
+using System.Collections.Generic;
 using Assets.Scripts;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Tilemaps;
 using UnityEngine.U2D.Animation;
 
 public class Player : MonoBehaviour
@@ -50,9 +52,11 @@ public class Player : MonoBehaviour
     private float[] originalAlphas;
     private double invulnerabilityStartedAt;
     private double invulnerabilityEndsAt;
+    private readonly List<Collider2D> wallOverlapResults = new();
     private bool gameplayPaused;
     private bool drivingMustang;
     private Lane collisionLane;
+    private int obstacleLayers;
     private int currentLaneIndex = 1;
     private int previousLaneIndex;
 
@@ -117,6 +121,9 @@ public class Player : MonoBehaviour
     void Start()
     {
         PlayerAppearance.ApplySkin(spriteLibrary, SkinLabel);
+
+        for (int i = 0; i < lanes.Count; i++)
+            obstacleLayers |= 1 << lanes.GetLane(i).ObstacleLayer;
 
         UpdateLanePosition(0f);
     }
@@ -204,6 +211,11 @@ public class Player : MonoBehaviour
         double now = Time.timeAsDouble;
         if (now < invulnerabilityEndsAt) return;
 
+        TakeDamage(now);
+    }
+
+    private void TakeDamage(double now)
+    {
         CurrentHealth--;
 
         if (CurrentHealth == 0)
@@ -263,21 +275,41 @@ public class Player : MonoBehaviour
         if (bufferedJumpExpiresAt is double jumpExpiresAt && (Time.timeAsDouble >= jumpExpiresAt || TryJump()))
             bufferedJumpExpiresAt = null;
 
-        UpdateInvulnerabilityVisual();
+        UpdateInvulnerability();
     }
 
-    private void UpdateInvulnerabilityVisual()
+    private void UpdateInvulnerability()
     {
         if (invulnerabilityEndsAt == 0) return;
-        if (Time.timeAsDouble >= invulnerabilityEndsAt)
+        double now = Time.timeAsDouble;
+        if (now >= invulnerabilityEndsAt)
         {
             EndInvulnerability();
+            if (IsOverlappingWall()) TakeDamage(now);
             return;
         }
 
-        float elapsed = (float)(Time.timeAsDouble - invulnerabilityStartedAt);
+        float elapsed = (float)(now - invulnerabilityStartedAt);
         float opacity = Mathf.Lerp(.35f, .85f, .5f - .5f * Mathf.Cos(elapsed * 6f * Mathf.PI));
         SetCharacterOpacity(opacity);
+    }
+
+    private bool IsOverlappingWall()
+    {
+        if (drivingMustang || collisionLane == null || hitbox == null || !hitbox.isActiveAndEnabled)
+            return false;
+
+        var filter = new ContactFilter2D { useTriggers = true };
+        filter.SetLayerMask(1 << collisionLane.ObstacleLayer);
+
+        // The lane position and jump hitbox can move before the next physics step.
+        Physics2D.SyncTransforms();
+        hitbox.Overlap(filter, wallOverlapResults);
+        bool overlapsWall = wallOverlapResults.Exists(static other =>
+            other is TilemapCollider2D &&
+            other.GetComponentInParent<RunElement>() is { Kind: RunElementKind.Obstacle, ScorePenalty: 0 });
+        wallOverlapResults.Clear();
+        return overlapsWall;
     }
 
     private void EndInvulnerability()
@@ -331,7 +363,9 @@ public class Player : MonoBehaviour
         if (collisionLane != lane)
         {
             collisionLane = lane;
-            body.includeLayers = lane.ObstacleLayer;
+            int laneMask = 1 << lane.ObstacleLayer;
+            body.includeLayers = laneMask;
+            body.excludeLayers = obstacleLayers & ~laneMask;
         }
     }
 

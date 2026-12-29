@@ -54,7 +54,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1152447482009871225, guid: 142e3c3f09e7de14394df2948c9abe3d, type: 3}
       propertyPath: minDistanceAfter
-      value: 20
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 1152447482009871225, guid: 142e3c3f09e7de14394df2948c9abe3d, type: 3}
       propertyPath: minDistanceBefore

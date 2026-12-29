@@ -1510,6 +1510,8 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 8e74762973c2163438fd717ace21745a, type: 3}
   - {fileID: 8300000, guid: 5920073f0990c8f45a449d92696e33f0, type: 3}
   - {fileID: 8300000, guid: 5ba9d49e148d7a7419ddc6f53ac091f8, type: 3}
+  - {fileID: 8300000, guid: f8f707b2f40b10b4596e58582c4eb082, type: 3}
+  - {fileID: 8300000, guid: 1d2bb2d7fdc96294da70dbdb3360f5c6, type: 3}
   effectsOutput: {fileID: -1432318143534126646, guid: 61a3f7d07ca71da45aac49404d0f322c, type: 2}
   voicesOutput: {fileID: 5278102754140949310, guid: 61a3f7d07ca71da45aac49404d0f322c, type: 2}
   hitClips:

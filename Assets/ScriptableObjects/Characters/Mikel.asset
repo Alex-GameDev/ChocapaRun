@@ -13,6 +13,5 @@ MonoBehaviour:
   m_Name: Mikel
   m_EditorClassIdentifier: Assembly-CSharp::Character
   skinLabel: perikel
-  selectionClips:
-  - {fileID: 8300000, guid: b3b7940b8396ba04a974f0317c64164a, type: 3}
+  selectionClips: []
   defeatClips: []

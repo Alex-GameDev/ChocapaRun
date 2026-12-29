@@ -276,6 +276,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Assets.Scripts.RunElement
   item_tag: 
   kind: 0
+  scorePenalty: 0
 --- !u!1 &2518381251249945299
 GameObject:
   m_ObjectHideFlags: 0
@@ -552,6 +553,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Assets.Scripts.RunElement
   item_tag: 
   kind: 0
+  scorePenalty: 0
 --- !u!1001 &299737511621738557
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1286,9 +1288,13 @@ PrefabInstance:
       propertyPath: spawnWeight
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1152447482009871225, guid: 142e3c3f09e7de14394df2948c9abe3d, type: 3}
+      propertyPath: minDistanceAfter
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 5812166226396446154, guid: 142e3c3f09e7de14394df2948c9abe3d, type: 3}
       propertyPath: m_Name
-      value: lamppost_corridor
+      value: 10_side_to_side_v1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
